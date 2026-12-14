@@ -53,7 +53,7 @@ def business_schema():
      "image": BASE + "images/og-image.jpg", "logo": BASE + "images/icon-512.png",
      "address": {"@type": "PostalAddress", "streetAddress": "The Chase, Martlesham Heath", "addressLocality": "Ipswich", "postalCode": "IP5 3QT", "addressRegion": "Suffolk", "addressCountry": "GB"},
      "geo": {"@type": "GeoCoordinates", "latitude": 52.0620513, "longitude": 1.2738904},
-     "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS],
+     "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS] + [{"@type": "City", "name": "Colchester"}, {"@type": "AdministrativeArea", "name": "Essex"}],
      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": str(REVIEW_COUNT)},
      "sameAs": [GMAPS, INSTAGRAM],
      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}],
@@ -146,7 +146,7 @@ def footer():
     <div class="wrap footer-grid footer-grid-4">
       <div class="footer-brand">
         {brand(white=True)}
-        <p>Window, gutter, fascia, conservatory, render and solar panel cleaning from Martlesham Heath, across Felixstowe, Ipswich, Woodbridge and the villages in between.</p>
+        <p>Window, gutter, fascia, conservatory, render and solar panel cleaning from Martlesham Heath, across Felixstowe, Ipswich, Woodbridge and the villages in between, plus Colchester and north Essex.</p>
       </div>
       <div>
         <h2 class="footer-heading">Services</h2>
@@ -446,7 +446,7 @@ def area_map(highlight=None):
         </figure>'''
 
 def areas_section(intro=None, title="Where we work", current=None):
-    intro = intro or "Based at Martlesham Heath and covering Felixstowe, Ipswich, Woodbridge and the villages in between. Nearby but not on the list? Ask anyway and we’ll let you know."
+    intro = intro or "Based at Martlesham Heath and covering Felixstowe, Ipswich, Woodbridge and the villages in between, and Colchester and north Essex too. Nearby but not on the list? Ask anyway and we’ll let you know."
     lis = "".join(f'\n            <li><a href="window-cleaning-{t[0]}.html">{t[1]}</a></li>' for t in TOWNS if t[0] != current)
     return f'''    <section class="section areas" id="areas" aria-labelledby="areas-title">
       <div class="wrap areas-grid">

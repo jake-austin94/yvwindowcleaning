@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import *
 
-AREA_LINE = "Felixstowe, Ipswich, Woodbridge, Kesgrave and the villages in between"
+AREA_LINE = "Felixstowe, Ipswich, Woodbridge, Kesgrave, the villages in between and Colchester"
 
 # ================================================================= FAQs
 FAQ_GENERAL = [
@@ -62,7 +62,7 @@ def home():
           </li>'''
     faqs = FAQ_GENERAL + [FAQ_RENDER[1]]
     title = "Window Cleaner Felixstowe &amp; Ipswich | Y &amp; V Window Cleaning"
-    desc = f"Window, gutter, fascia, conservatory and render cleaning in Felixstowe, Ipswich, Woodbridge and Kesgrave. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes."
+    desc = f"Window, gutter, fascia, conservatory and render cleaning in Felixstowe, Ipswich, Woodbridge, Kesgrave and Colchester. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes."
     s = head("index.html", title, desc, "page-index", [business_schema(), faq_schema(faqs)])
     s += header()
     s += f'''
@@ -174,7 +174,7 @@ def service_page(key, crumb, title, desc, h1, lede, inc, card, middle, faqs, rev
     lead = lead or revs[0]
     rest = [r for r in revs if r != lead][:3]
     svc_schema = {"@context": "https://schema.org", "@type": "Service", "name": html.unescape(sv[3]), "serviceType": html.unescape(sv[3]), "url": BASE + page,
-                  "description": desc, "provider": {"@id": BASE + "#business"}, "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS]}
+                  "description": desc, "provider": {"@id": BASE + "#business"}, "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS] + [{"@type": "City", "name": "Colchester"}]}
     s = head(page, title, desc, f"page-{key}", [crumbs_schema(html.unescape(crumb), page), svc_schema, faq_schema(faqs)])
     s += header(page)
     s += "\n  <main id=\"main\">\n"
@@ -449,7 +449,7 @@ def privacy():
     </div>
 
     <h2>Who we are</h2>
-    <p>{esc(NAME)} cleans windows, gutters, fascias, conservatories, render and solar panels for homes and businesses around Felixstowe, Ipswich and Woodbridge, from Martlesham Heath. We are responsible for the information described on this page.</p>
+    <p>{esc(NAME)} cleans windows, gutters, fascias, conservatories, render and solar panels for homes and businesses around Felixstowe, Ipswich, Woodbridge and Colchester, from Martlesham Heath. We are responsible for the information described on this page.</p>
     <p>You can reach us at <a href="mailto:{EMAIL}">{EMAIL}</a> or on <a href="tel:{TEL}">{PHONE}</a>.</p>
 
     <h2>When you ask for a quote</h2>

@@ -534,8 +534,8 @@
   var PREVIEW = /^localhost$|^127\./.test(location.hostname);
   var loadedAt = Date.now();
 
-  // Postcode districts around Felixstowe, Ipswich and Woodbridge; anything else gets a gentle note, not a block
-  var COVERED = ["IP1", "IP2", "IP3", "IP4", "IP5", "IP6", "IP8", "IP9", "IP10", "IP11", "IP12", "IP13"];
+  // Postcode districts around Felixstowe, Ipswich, Woodbridge and Colchester; anything else gets a gentle note, not a block
+  var COVERED = ["IP1", "IP2", "IP3", "IP4", "IP5", "IP6", "IP8", "IP9", "IP10", "IP11", "IP12", "IP13", "CO1", "CO2", "CO3", "CO4", "CO5", "CO6", "CO7", "CO11"];
   var POSTCODE_RE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
