@@ -114,3 +114,6 @@ TOWNS = [
   "Grundisburgh, Burgh and the villages north of Woodbridge are covered from Martlesham Heath, around fifteen minutes away.",
   "Period cottages and homes around the village green get the same careful clean, with frames, sills and doors included."),
 ]
+
+# Job photos from Yeray's Google profile: name -> (width, height, generated widths)
+PHOTOS = {"job-gutter-vac": [765, 1020, [320, 480, 640, 765]], "job-gutter-before-after": [1020, 1020, [320, 480, 640, 800, 1020]], "job-render-before-after": [1275, 1020, [320, 480, 640, 800, 1024, 1275]], "job-van": [1360, 765, [320, 480, 640, 800, 1024, 1280, 1360]], "job-pole-sky": [1055, 1020, [320, 480, 640, 800, 1024, 1055]], "job-flats": [855, 1020, [320, 480, 640, 800, 855]], "job-pole-house": [765, 1020, [320, 480, 640, 765]], "job-back-garden": [1360, 1020, [320, 480, 640, 800, 1024, 1280, 1360]], "job-pole-townhouse": [765, 1020, [320, 480, 640, 765]], "job-lego": [636, 635, [320, 480, 636]], "bark-2021": [406, 380, [320, 406]]}

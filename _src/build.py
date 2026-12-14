@@ -31,6 +31,7 @@ def icon(key, cls="key-symbol"):
     return f'<svg class="{cls}" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">{ICONS[key]}</g></svg>'
 
 def picture(name, widths, w, h, alt, sizes, cls="", lazy=True, maxw=None):
+    if name in PHOTOS: w, h, widths = PHOTOS[name]
     ws = [x for x in widths]
     webp = ", ".join(f"images/{name}-{x}.webp {x}w" for x in ws)
     jpg = ", ".join(f"images/{name}-{x}.jpg {x}w" for x in ws)
@@ -230,6 +231,7 @@ def reviews_section(title, sub, lead, rest):
         <div class="section-head">
           <h2 id="reviews-title">{title}</h2>
           <p>{sub}</p>
+          <p class="award">{picture("bark-2021", [], 0, 0, "Bark 2021 Certificate of Excellence", "64px", "award-badge")}<span>Bark Certificate of Excellence, 2021</span></p>
         </div>
           <div class="reviews-links">
             <a class="btn btn-ink" href="reviews.html">Read the reviews</a>
@@ -501,7 +503,7 @@ def included(title, ticks, card_h, card_p, card_btn):
     </section>
 '''
 
-def pure(sec_id, title, lede, points, photo_name="van-side", alt="The Y & V Window Cleaning van", sub=None, sub_ticks=None, btn=None):
+def pure(sec_id, title, lede, points, photo_name="van-side", alt="The Y & V Window Cleaning van", sub=None, sub_ticks=None, btn=None, photo_cls=""):
     pts = "".join(f'''
             <div>
               <dt><span class="callout callout-tick" aria-hidden="true"></span>{a}</dt>
@@ -519,8 +521,31 @@ def pure(sec_id, title, lede, points, photo_name="van-side", alt="The Y & V Wind
           </dl>{extra}{b}
         </div>
         <figure class="pure-diagram">
-          <div class="pure-photo">{picture(photo_name, VAN_W, 1600, 1200, alt, "(max-width: 900px) 100vw, 560px")}</div>
+          <div class="pure-photo{(" " + photo_cls) if photo_cls else ""}">{picture(photo_name, VAN_W, 1600, 1200, alt, "(max-width: 900px) 100vw, 560px")}</div>
         </figure>
+      </div>
+    </section>
+'''
+
+GALLERY = [
+    ("job-gutter-vac", "Gutters cleared from the ground with a gutter vac"),
+    ("job-pole-townhouse", "Top-floor windows reached from the ground with a water-fed pole"),
+    ("job-flats", "Cleaning the windows on a block of flats with a water-fed pole"),
+    ("job-back-garden", "Windows and patio doors cleaned at the back of a family home"),
+    ("job-van", "The Y & V Window Cleaning van out on the round"),
+    ("job-lego", "The smallest member of the team, on the ladder"),
+]
+def gallery(title="Recent jobs", sub="A few photos from the round. More on Instagram."):
+    items = "".join(f'''
+          <li><figure>{picture(n, [], 0, 0, alt, "(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 380px")}<figcaption>{esc(alt)}</figcaption></figure></li>''' for n, alt in GALLERY)
+    return f'''    <section class="section gallery" id="recent-jobs" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="gallery-title">{title}</h2>
+          <p>{sub} <a href="{INSTAGRAM}" target="_blank" rel="noopener">@yvwindowcleaning</a></p>
+        </div>
+        <ul class="gallery-grid" role="list">{items}
+        </ul>
       </div>
     </section>
 '''

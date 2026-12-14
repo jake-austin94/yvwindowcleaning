@@ -154,9 +154,10 @@ def home():
       [("No high pressure", "Soft washing won’t blow out silicone render, crack paint or force water behind the walls."),
        ("Kills it at the root", "The treatment keeps working after the visit, so the wall often looks better still a few weeks later."),
        ("Every type of render", "K-Rend, silicone, monocouche, acrylic, painted render and pebble dash.")],
-      "van-ladders", "The Y & V Window Cleaning van with ladders, ready for a render clean",
-      btn=("render-cleaning.html", "Render cleaning"))}
+      "job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits",
+      btn=("render-cleaning.html", "Render cleaning"), photo_cls="pure-photo-natural")}
 {reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses across Ipswich, Felixstowe and Woodbridge. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Lily S."), pick(n=3))}
+{gallery()}
 {steps()}
 {areas_section()}
 {faq_section(faqs)}
@@ -183,6 +184,7 @@ def service_page(key, crumb, title, desc, h1, lede, inc, card, middle, faqs, rev
     s += included(*inc, *card)
     s += middle
     s += reviews_section(rev_title, f"Every one of Y &amp; V’s {REVIEW_COUNT} Google reviews averages out at five stars.", lead, rest)
+    s += gallery()
     s += steps()
     s += faq_section(faqs)
     s += quote_section(html.unescape(crumb) + " page", checked=key)
@@ -200,7 +202,8 @@ def services():
       pure("pure-water", "Pure water, no smears", "Upstairs windows are cleaned from the ground with a water-fed pole and purified water. With nothing left in the water to dry on the glass, windows dry clear without streaks or spots.",
            [("Safer than ladders", "No ladders against your walls or in your flower beds for most homes."),
             ("Bay windows and balconies", "Bay windows and windows behind Juliet balconies are reached easily from the ground."),
-            ("Put right if needed", "If a window isn’t right, Yeray comes back and cleans it again.")]),
+            ("Put right if needed", "If a window isn’t right, Yeray comes back and cleans it again.")],
+           "job-pole-house", "Cleaning upstairs windows from the ground with a water-fed pole", photo_cls="pure-photo-tall"),
       FAQ_WINDOWS, "What customers say about their windows", "windows", lead=SIMON)
 
     service_page("commercial", "Commercial",
@@ -213,7 +216,8 @@ def services():
       pure("schedule", "Set up for businesses", "Cleans are booked weekly, every four weeks, every eight weeks or one-off, at a time that suits your opening hours, and you get an invoice after each visit.",
            [("Heritage buildings too", "Yeray has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum."),
             ("Before inspections", "Landlords and agents can have homes cleaned just before an inspection or a new tenancy."),
-            ("Gutters and fascias as well", "Add gutter clearing, fascias or render cleaning to the same visit.")]),
+            ("Gutters and fascias as well", "Add gutter clearing, fascias or render cleaning to the same visit.")],
+           "job-flats", "Cleaning the windows on a four-storey block of flats with a water-fed pole", photo_cls="pure-photo-tall"),
       FAQ_COMM, "What business customers say", None)
 
     service_page("gutters", "Gutters &amp; fascias",
@@ -226,7 +230,8 @@ def services():
       pure("signs", "Signs your gutters need clearing", "Most homes need a clear once a year. These are the signs it’s overdue.",
            [("Overflowing in the rain", "Water spilling over the edge instead of running to the downpipe."),
             ("Plants and moss", "Grass, weeds or moss growing out of the gutter."),
-            ("Damp walls", "Stains, damp patches or green streaks on the walls below.")]),
+            ("Damp walls", "Stains, damp patches or green streaks on the walls below.")],
+           "job-gutter-before-after", "A gutter full of leaves and moss before clearing, and the same gutter clean afterwards", photo_cls="pure-photo-natural"),
       FAQ_GUTTERS, "What customers say about their gutters", "gutters")
 
     service_page("conservatory", "Conservatories",
@@ -239,7 +244,8 @@ def services():
       pure("light", "Let the light back in", "Algae and dirt on a conservatory roof filter the light and make the room feel dull. A proper clean lifts the whole space.",
            [("Gentle on roofs", "Soft brushes and pure water, so polycarbonate isn’t scratched or cracked."),
             ("Frames back to white", "uPVC frames and roof bars are cleaned, not just the glass."),
-            ("One visit", "Combine it with your windows, gutters and fascias in a single visit.")]),
+            ("One visit", "Combine it with your windows, gutters and fascias in a single visit.")],
+           "job-back-garden", "Windows and patio doors cleaned at the back of a family home"),
       FAQ_CONS, "What customers say", None)
 
     service_page("render", "Render cleaning",
@@ -254,7 +260,7 @@ def services():
            [("K-Rend and silicone", "Thin-coat silicone and K-Rend are treated gently so the finish and colour stay intact."),
             ("Monocouche and painted render", "Coloured through-render and painted sand and cement render are cleaned without stripping."),
             ("Pebble dash", "Pebble dash and textured finishes are cleaned right into the surface.")],
-           "van-ladders", "The Y & V Window Cleaning van", sub="Signs your render needs cleaning",
+           "job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits", photo_cls="pure-photo-natural", sub="Signs your render needs cleaning",
            sub_ticks=["Green patches, especially on north-facing walls", "Black spots or streaks under sills and gutters", "Orange or grey lichen spreading across the wall", "Render that looks darker than when it was new"]),
       FAQ_RENDER, "What customers say", None)
 
@@ -268,7 +274,8 @@ def services():
       pure("pure-solar", "Clean panels, nothing left behind", "Purified water leaves nothing on the glass to dry into spots, so panels are left completely clear.",
            [("No chemicals", "Nothing that could harm the panel coating or void a warranty."),
             ("Gentle", "Soft brushes designed for solar glass."),
-            ("Combined visits", "Clean the panels, windows and gutters in a single visit.")]),
+            ("Combined visits", "Clean the panels, windows and gutters in a single visit.")],
+           "job-pole-sky", "A carbon water-fed pole extended up against a blue sky", photo_cls="pure-photo-natural"),
       FAQ_SOLAR, "What customers say", None)
 
 # ================================================================= TOWN PAGES
@@ -350,6 +357,7 @@ def reviews():
 {wall}        </ul>
       </div>
     </section>
+{gallery()}
 {quote_section("Reviews page", checked="windows")}  </main>
 '''
     s += footer()
