@@ -1,0 +1,523 @@
+#!/usr/bin/env python3
+"""Builds the Y & V Window Cleaning static site into the output folder given as argv[1].
+Markup and class names follow Jake's KAT Window Cleaning template."""
+import html, json, math, os, sys, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from data import *
+
+OUT = sys.argv[1]
+TODAY = "14 December 2026"
+
+def esc(s): return html.escape(s, quote=True)
+
+def ver(path):
+    with open(os.path.join(OUT, path), "rb") as f: return hashlib.md5(f.read()).hexdigest()[:8]
+
+STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg>'
+STARS = '<span class="stars" role="img" aria-label="5 out of 5 stars">' + STAR * 5 + '</span>'
+PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+MAIL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17Z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8.3 19Z M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a4.5 4.5 0 0 1-2.3-2.3l.9-1-1-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+
+ICONS = {
+ "windows": '<path d="M12 54V30l20-16 20 16v24Z M26 54V40h12v14 M18 32h6v6h-6Z M40 32h6v6h-6Z"/>',
+ "commercial": '<path d="M10 54V22h44v32Z M10 22l6-10h32l6 10 M18 30h10v10H18Z M36 30h10v10H36Z M27 54V44h10v10"/>',
+ "gutters": '<path d="M10 20h44v6a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8Z M44 34v16 M44 54v2"/>',
+ "conservatory": '<path d="M8 54V32l24-18 24 18v22Z M8 32h48 M20 54V32 M32 54V14 M44 54V32 M8 43h48"/>',
+ "render": '<path d="M8 54V24l24-14 24 14v30Z M8 34h48 M8 44h48 M20 24v10 M44 24v10 M32 34v10 M20 44v10 M44 44v10"/>',
+ "solar": '<path d="M8 46 18 22h38L46 46Z M13 34h38 M24 22l-5 24 M37 22l-5 24 M30 46v8 M22 54h16"/>',
+}
+def icon(key, cls="key-symbol"):
+    return f'<svg class="{cls}" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">{ICONS[key]}</g></svg>'
+
+def picture(name, widths, w, h, alt, sizes, cls="", lazy=True, maxw=None):
+    ws = [x for x in widths]
+    webp = ", ".join(f"images/{name}-{x}.webp {x}w" for x in ws)
+    jpg = ", ".join(f"images/{name}-{x}.jpg {x}w" for x in ws)
+    mid = 800 if 800 in ws else ws[-1]
+    extra = ' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"'
+    c = f' class="{cls}"' if cls else ""
+    return (f'<picture><source type="image/webp" srcset="{webp}" sizes="{sizes}">'
+            f'<img{c} src="images/{name}-{mid}.jpg" srcset="{jpg}" sizes="{sizes}" alt="{esc(alt)}" width="{w}" height="{h}"{extra}></picture>')
+
+VAN_W = [320, 480, 640, 800, 1024, 1280, 1600]
+HERO_W = [320, 480, 640, 800, 960]
+def hero_photo(alt="The Y & V Window Cleaning van with ladders on the roof"):
+    return picture("hero-van", HERO_W, 960, 1200, alt, "(max-width: 520px) 270px, (max-width: 900px) 340px, 440px", "window-view", lazy=False)
+
+# ---------------------------------------------------------------- schema
+def business_schema():
+    return {
+     "@context": "https://schema.org", "@type": "LocalBusiness", "@id": BASE + "#business",
+     "name": NAME, "url": BASE, "telephone": TEL, "email": EMAIL,
+     "image": BASE + "images/og-image.jpg", "logo": BASE + "images/icon-512.png",
+     "address": {"@type": "PostalAddress", "streetAddress": "The Chase, Martlesham Heath", "addressLocality": "Ipswich", "postalCode": "IP5 3QT", "addressRegion": "Suffolk", "addressCountry": "GB"},
+     "geo": {"@type": "GeoCoordinates", "latitude": 52.0620513, "longitude": 1.2738904},
+     "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS],
+     "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": str(REVIEW_COUNT)},
+     "sameAs": [GMAPS],
+     "founder": {"@type": "Person", "name": "Yeray"},
+     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Cleaning services", "itemListElement": [
+        {"@type": "Offer", "itemOffered": {"@type": "Service", "name": html.unescape(s[3]), "url": BASE + s[1]}} for s in SERVICES]},
+    }
+
+def ld(obj): return f'  <script type="application/ld+json">{json.dumps(obj, ensure_ascii=False)}</script>\n'
+
+def crumbs_schema(label, page):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE},
+        {"@type": "ListItem", "position": 2, "name": label, "item": BASE + page}]}
+
+def faq_schema(faqs):
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": html.unescape(a)}} for q, a in faqs]}
+
+# ---------------------------------------------------------------- chrome
+def head(page, title, desc, body_class, schemas=(), robots=None):
+    canon = BASE + ("" if page == "index.html" else page)
+    s = f'''<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content="{esc(desc)}">
+  <link rel="canonical" href="{canon}">
+'''
+    if robots: s += f'  <meta name="robots" content="{robots}">\n'
+    s += f'''  <meta name="theme-color" content="#0B2340">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{esc(NAME)}">
+  <meta property="og:title" content="{title}">
+  <meta property="og:description" content="{esc(desc)}">
+  <meta property="og:url" content="{canon}">
+  <meta property="og:image" content="{BASE}images/og-image.jpg">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/manrope-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v={ver("css/styles.css")}">
+'''
+    for sc in schemas: s += ld(sc)
+    s += f'''</head>
+<body class="{body_class}">
+  <a class="skip-link" href="#main">Skip to content</a>
+'''
+    return s
+
+def brand(white=False):
+    src = "images/yv-logo-white.png" if white else "images/yv-logo.png"
+    lazy = ' loading="lazy"' if white else ""
+    return (f'<a class="brand" href="index.html" aria-label="{esc(NAME)}, home">\n'
+            f'        <img class="brand-logo" src="{src}" alt="" width="323" height="400"{lazy}>\n'
+            f'        <span class="brand-text"><span class="brand-name">Y &amp; V</span><span class="brand-sub">Window Cleaning</span></span>\n      </a>')
+
+def header(current=None):
+    items = [(s[1], s[2]) for s in SERVICES] + [("reviews.html", "Reviews"), ("contact.html", "Contact")]
+    nav = "".join(f'<li><a href="{p}"{" aria-current=\"page\"" if p == current else ""}>{l}</a></li>' for p, l in items)
+    return f'''
+  <header class="site-header" data-header>
+    <div class="wrap header-inner">
+      {brand()}
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>{nav}</ul>
+      </nav>
+      <div class="header-actions">
+        <a class="header-phone" href="tel:{TEL}" aria-label="Call {PHONE}">{PHONE_SVG}<span>{PHONE}</span></a>
+        <a class="btn btn-ink btn-sm header-cta" href="#quote">Get a free quote</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="visually-hidden">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+'''
+
+def footer():
+    svc = "".join(f'<li><a href="{s[1]}">{s[3]}</a></li>' for s in SERVICES)
+    towns = "".join(f'<li><a href="window-cleaning-{t[0]}.html">{t[1]}</a></li>' for t in TOWNS)
+    return f'''
+  <footer class="site-footer">
+    <div class="wrap footer-grid footer-grid-4">
+      <div class="footer-brand">
+        {brand(white=True)}
+        <p>Window, gutter, fascia, conservatory, render and solar panel cleaning from Martlesham Heath, across Felixstowe, Ipswich, Woodbridge and the villages in between.</p>
+      </div>
+      <div>
+        <h2 class="footer-heading">Services</h2>
+        <ul class="footer-links" role="list">{svc}</ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Where we work</h2>
+        <ul class="footer-links" role="list">{towns}</ul>
+      </div>
+      <div>
+        <h2 class="footer-heading">Get in touch</h2>
+        <ul class="footer-links" role="list">
+          <li><a href="tel:{TEL}">{PHONE}</a></li>
+          <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp Yeray</a></li>
+          <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+          <li><a href="contact.html">Free quote form</a></li>
+          <li><a href="reviews.html">Customer reviews</a></li>
+          <li><a href="faq.html">Questions and answers</a></li>
+          <li><a href="privacy.html">Privacy &amp; cookies</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-base">
+      <p>&copy; <span data-year>2026</span> {esc(NAME)}. Martlesham Heath, Ipswich, Suffolk.</p>
+    </div>
+  </footer>
+
+  <div class="action-bar" data-action-bar>
+    <a href="tel:{TEL}">{PHONE_SVG}Call</a>
+    <a href="{WA}" target="_blank" rel="noopener">{WA_SVG}WhatsApp</a>
+    <a class="action-bar-primary" href="#quote">Free quote</a>
+  </div>
+
+  <script src="js/analytics.js?v={ver("js/analytics.js")}" defer></script>
+
+  <script src="js/main.js?v={ver("js/main.js")}" defer></script>
+</body>
+</html>
+'''
+
+def cover_note():
+    return f'<p class="cover-note">{STARS} <a href="{GMAPS}" target="_blank" rel="noopener">5.0 from {REVIEW_COUNT} Google reviews</a>. Free quotes with no obligation, and a text the night before every visit.</p>'
+
+def cover_actions(primary="Get a free quote"):
+    return f'''<div class="cover-actions" data-hero-actions>
+            <a class="btn btn-ink btn-lg" href="#quote">{primary}</a>
+            <a class="btn btn-line btn-lg" href="tel:{TEL}">Call {PHONE}</a>
+          </div>'''
+
+def proof():
+    return f'''    <section class="proof" aria-label="Why customers trust Y &amp; V">
+      <ul class="wrap proof-list" role="list">
+        <li><strong>5.0 on Google</strong><span>from {REVIEW_COUNT} reviews</span></li>
+        <li><strong>A text the night before</strong><span>so you know when Yeray is coming</span></li>
+        <li><strong>Pay by bank transfer</strong><span>no need to find cash</span></li>
+        <li><strong>7+ years</strong><span>cleaning around Ipswich</span></li>
+      </ul>
+    </section>
+'''
+
+# ---------------------------------------------------------------- reviews
+def review_li(r, card=False):
+    name, year, tags, text = r
+    body = esc(text).replace("\n", "<br>")
+    if card:
+        return (f'          <li class="review review-card" data-tags="{tags}">\n            {STARS}\n'
+                f'            <blockquote><p>{body}</p></blockquote>\n'
+                f'            <p class="review-by">{esc(name)} <span class="review-when">· Google review, {year}</span></p>\n          </li>\n')
+    return f'<li class="review">{STARS}<blockquote><p>{body}</p></blockquote><p class="review-by">{esc(name)}, Google review</p></li>'
+
+def pick(tag=None, n=4, exclude=()):
+    out = [r for r in REVIEWS if (tag is None or tag in r[2].split()) and r[0] not in exclude]
+    return out[:n]
+
+def reviews_section(title, sub, lead, rest):
+    return f'''    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="wrap">
+        <div class="reviews-head">
+        <div class="section-head">
+          <h2 id="reviews-title">{title}</h2>
+          <p>{sub}</p>
+        </div>
+          <div class="reviews-links">
+            <a class="btn btn-ink" href="reviews.html">Read the reviews</a>
+            <a class="btn btn-line" href="{GMAPS}" target="_blank" rel="noopener">See all {REVIEW_COUNT} on Google</a>
+          </div>
+        </div>
+        <figure class="review review-lead">{STARS}<blockquote><p>{esc(lead[3]).replace(chr(10), "<br>")}</p></blockquote><figcaption class="review-by">{esc(lead[0])}, Google review</figcaption></figure>
+        <ul class="review-list" role="list">{"".join(review_li(r) for r in rest)}</ul>
+      </div>
+    </section>
+'''
+
+SIMON = next(r for r in REVIEWS if r[0] == "Simon C.")
+
+# ---------------------------------------------------------------- shared sections
+def steps():
+    return f'''    <section class="section steps" id="how-it-works" aria-labelledby="steps-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="steps-title">How it works</h2>
+          <p>From your first message to clean glass, in four stops.</p>
+        </div>
+        <ol class="route" role="list">
+          <li class="stop">
+            <span class="stop-mark" aria-hidden="true">1</span>
+            <h3>Ask for a quote</h3>
+            <p>Fill in the form, call, or send Yeray a WhatsApp with a photo of the house and what you need cleaned.</p>
+          </li>
+          <li class="stop">
+            <span class="stop-mark" aria-hidden="true">2</span>
+            <h3>Get your price</h3>
+            <p>Yeray quotes from photos or pops round to have a look. No obligation either way, and the price you’re quoted is the price you pay.</p>
+          </li>
+          <li class="stop">
+            <span class="stop-mark" aria-hidden="true">3</span>
+            <h3>Book in</h3>
+            <p>Choose a one-off clean or a regular round every four, six or eight weeks, on a day that suits you.</p>
+          </li>
+          <li class="stop">
+            <span class="stop-mark" aria-hidden="true">4</span>
+            <h3>Stay informed</h3>
+            <p>You get a text the night before each visit, so you can leave the gate open, and you pay by bank transfer afterwards.</p>
+          </li>
+        </ol>
+        <div class="steps-cta">
+          <a class="btn btn-ink btn-lg" href="#quote">Start with a free quote</a>
+          <p>or call <a href="tel:{TEL}">{PHONE}</a></p>
+        </div>
+      </div>
+    </section>
+'''
+
+def faq_section(faqs, title="Questions people ask"):
+    items = "".join(f'''
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>''' for q, a in faqs)
+    return f'''    <section class="section faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div class="section-head">
+          <h2 id="faq-title">{title}</h2>
+          <p>Anything else, just ask. A quick call or WhatsApp is usually the fastest way.</p>
+          <a class="btn btn-line faq-more" href="faq.html">All questions and answers</a>
+        </div>
+        <div class="faq-list">{items}
+        </div>
+      </div>
+    </section>
+'''
+
+PROPERTY = ["House or bungalow", "Flat or apartment", "Holiday let or rental", "Shop or business premises", "Office", "School, church or community building", "Other"]
+
+def quote_section(page_label, checked=None, title="Get a free quote", copy=None):
+    copy = copy or "Tell us a little about your home or building and what you’d like cleaned. Yeray will get back to you with a price, from photos or a quick visit. There’s no obligation."
+    chips = "".join(f'<label class="chip"><input type="checkbox" name="services" value="{s[5]}"{" checked" if s[0] == checked else ""}><span>{s[3]}</span></label>' for s in SERVICES)
+    opts = "".join(f"<option>{o}</option>" for o in PROPERTY)
+    return f'''    <section class="section quote" id="quote" aria-labelledby="quote-title">
+      <div class="wrap quote-grid">
+        <div class="quote-copy">
+          <h2 id="quote-title">{title}</h2>
+          <p>{copy}</p>
+          <div class="direct-contact">
+            <p class="direct-label">Rather talk?</p>
+            <a class="direct-link" href="tel:{TEL}">{PHONE_SVG}<span>Call {PHONE}</span></a>
+            <a class="direct-link" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp Yeray</span></a>
+            <a class="direct-link" href="mailto:{EMAIL}">{MAIL_SVG}<span>{EMAIL}</span></a>
+          </div>
+        </div>
+
+        <div class="quote-card" tabindex="-1">
+          <form class="quote-form" data-quote-form data-page="{page_label}" novalidate>
+            <p class="area-ok" data-area-ok role="status" hidden></p>
+            <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <fieldset class="field">
+              <legend>What would you like cleaned?</legend>
+              <div class="chips">{chips}</div>
+              <p class="field-error" id="f-services-error" hidden></p>
+            </fieldset>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required>
+                <p class="field-error" id="f-name-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-business">Business or organisation <span class="optional">(if any)</span></label>
+                <input id="f-business" name="business" type="text" autocomplete="organization">
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-email">Email</label>
+                <input id="f-email" name="email" type="email" autocomplete="email" required>
+                <p class="field-error" id="f-email-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-phone">Phone <span class="optional">(optional)</span></label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+                <p class="field-error" id="f-phone-error" hidden></p>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>How often?</legend>
+              <div class="chips"><label class="chip"><input type="radio" name="frequency" value="Every 4 weeks"><span>Every 4 weeks</span></label><label class="chip"><input type="radio" name="frequency" value="Every 8 weeks"><span>Every 8 weeks</span></label><label class="chip"><input type="radio" name="frequency" value="One-off"><span>One-off</span></label><label class="chip"><input type="radio" name="frequency" value="Not sure yet"><span>Not sure yet</span></label></div>
+            </fieldset>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-house">House number or name</label>
+                <input id="f-house" name="houseNumber" type="text" required>
+                <p class="field-error" id="f-houseNumber-error" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-street">Street name</label>
+                <input id="f-street" name="street" type="text" autocomplete="address-line1" required>
+                <p class="field-error" id="f-street-error" hidden></p>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-postcode">Postcode</label>
+                <input id="f-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" required>
+                <p class="field-error" id="f-postcode-error" hidden></p>
+                <p class="field-hint" id="f-postcode-hint" hidden></p>
+              </div>
+              <div class="field">
+                <label for="f-property">Type of property</label>
+                <div class="select-wrap">
+                  <select id="f-property" name="property" required>
+                    <option value="">Choose one</option>
+                    {opts}
+                  </select>
+                </div>
+                <p class="field-error" id="f-property-error" hidden></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="f-message">Tell us about the job</label>
+              <textarea id="f-message" name="message" rows="4" required placeholder="Number of bedrooms, conservatory or extension, render colour, access, best time to call…"></textarea>
+              <p class="field-error" id="f-message-error" hidden></p>
+            </div>
+            <button class="btn btn-ink btn-lg btn-block" type="submit" data-submit><span class="btn-label">Send my quote request</span></button>
+            <p class="form-status" data-form-status role="alert" hidden></p>
+            <p class="form-privacy">We’ll only use your details to reply about your quote. <a href="privacy.html">Privacy</a></p>
+          </form>
+          <div class="quote-success" data-success hidden tabindex="-1">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h3 data-success-title>Thanks. Your request is in.</h3>
+            <p data-success-body>Yeray will be in touch soon with a price.</p>
+            <p>If it’s urgent, call <a href="tel:{TEL}">{PHONE}</a>.</p>
+            <button type="button" class="link-button" data-reset>Send another request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+'''
+
+# ---------------------------------------------------------------- area map
+def area_map(highlight=None):
+    lat0, lon0 = HOME
+    k = math.cos(math.radians(lat0))
+    lats = [t[2] for t in TOWNS]; lons = [t[3] for t in TOWNS]
+    W, H, pad = 720, 640, 70
+    span_x = (max(lons) - min(lons)) * k; span_y = max(lats) - min(lats)
+    scale = min((W - 2 * pad - 120) / span_x, (H - 2 * pad) / span_y)
+    mx = (max(lons) + min(lons)) / 2; my = (max(lats) + min(lats)) / 2
+    def xy(lat, lon): return W / 2 + (lon - mx) * k * scale, H / 2 - (lat - my) * scale
+    cx, cy = (round(v) for v in xy(lat0, lon0))
+    mile_px = scale / 69.0
+    parts = []
+    for miles in (2, 5, 8):
+        r = miles * mile_px
+        parts.append(f'<circle class="a-ring" cx="{cx}" cy="{cy}" r="{r:.0f}"/><text class="a-ring-label" x="{cx}" y="{cy + r + 16:.0f}" text-anchor="middle">{miles} miles</text>')
+    labels = {"felixstowe": "start", "walton": "start", "trimley-st-mary": "end", "trimley-st-martin": "start", "ipswich": "middle",
+              "woodbridge": "start", "kesgrave": "middle", "rushmere-st-andrew": "end", "nacton": "end", "bucklesham": "start", "grundisburgh": "middle"}
+    for slug, name, lat, lon, *_ in TOWNS:
+        if slug == "martlesham-heath": continue
+        x, y = xy(lat, lon)
+        a = labels.get(slug, "middle")
+        tx = x + (14 if a == "start" else -14 if a == "end" else 0)
+        ty = y + (26 if a == "middle" else 5)
+        if slug == "kesgrave": ty = y - 14
+        big = " a-town-big" if slug in ("felixstowe", "ipswich", "woodbridge") or slug == highlight else ""
+        parts.append(f'<a href="window-cleaning-{slug}.html"><g class="a-town{big}"><circle cx="{x:.0f}" cy="{y:.0f}" r="6"/><text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{a}">{name}</text></g></a>')
+    parts.append(f'<g class="a-town a-home"><circle class="a-home-ring" cx="{cx}" cy="{cy}" r="18"/><circle cx="{cx}" cy="{cy}" r="9"/><text x="{cx + 26}" y="{cy + 7}" text-anchor="start">Martlesham Heath</text></g>')
+    return f'''        <figure class="area-map">
+<svg class="area-map-svg" viewBox="0 0 720 640" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Map of the area we cover</title>
+<desc id="map-desc">Martlesham Heath in the middle, with Ipswich to the west, Woodbridge and Grundisburgh to the north, and Felixstowe, Walton and the Trimleys to the south east, shown at their real positions with rings at two, five and eight miles.</desc>
+<defs><radialGradient id="area-glow" cx="{cx}" cy="{cy}" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12A6DC" stop-opacity=".16"/><stop offset="1" stop-color="#12A6DC" stop-opacity="0"/></radialGradient></defs>
+<circle cx="{cx}" cy="{cy}" r="360" fill="url(#area-glow)"/>
+{chr(10).join(parts)}
+</svg>
+        </figure>'''
+
+def areas_section(intro=None, title="Where we work", current=None):
+    intro = intro or "Based at Martlesham Heath and covering Felixstowe, Ipswich, Woodbridge and the villages in between. Nearby but not on the list? Ask anyway and we’ll let you know."
+    lis = "".join(f'\n            <li><a href="window-cleaning-{t[0]}.html">{t[1]}</a></li>' for t in TOWNS if t[0] != current)
+    return f'''    <section class="section areas" id="areas" aria-labelledby="areas-title">
+      <div class="wrap areas-grid">
+        <div class="areas-copy">
+          <h2 id="areas-title">{title}</h2>
+          <p>{intro}</p>
+          <ul class="town-list" role="list">{lis}
+          </ul>
+          <a class="btn btn-ink" href="#quote">Check we cover you</a>
+        </div>
+{area_map(current)}
+      </div>
+    </section>
+'''
+
+def write(name, content):
+    with open(os.path.join(OUT, name), "w", encoding="utf-8") as f: f.write(content)
+
+def page_hero(crumb, h1, lede, extra="", photo_alt=None, photo=None):
+    ph = photo or hero_photo(photo_alt or "The Y & V Window Cleaning van with ladders on the roof")
+    return f'''    <section class="hero page-hero" id="top" aria-labelledby="page-title">
+      <div class="wrap hero-grid">
+        <div class="cover">
+          <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> {crumb}</p>
+          <h1 id="page-title">{h1}</h1>
+          <p class="lede">{lede}</p>
+          {extra}{cover_actions()}
+          {cover_note()}
+        </div>
+        <figure class="hero-window page-photo">
+          <div class="window-stage">{ph}</div>
+        </figure>
+      </div>
+    </section>
+'''
+
+def included(title, ticks, card_h, card_p, card_btn):
+    t = "".join(f"<li>{x}</li>" for x in ticks)
+    return f'''    <section class="section included" aria-labelledby="inc-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="inc-title">{title}</h2>
+          <ul class="ticks" role="list">{t}</ul>
+          <a class="btn btn-ink" href="#quote">Get a free quote</a>
+        </div>
+        <aside class="season-card">
+          <h3>{card_h}</h3>
+          <p>{card_p}</p>
+          <a class="btn btn-ink" href="#quote">{card_btn}</a>
+        </aside>
+      </div>
+    </section>
+'''
+
+def pure(sec_id, title, lede, points, photo_name="van-side", alt="The Y & V Window Cleaning van", sub=None, sub_ticks=None, btn=None):
+    pts = "".join(f'''
+            <div>
+              <dt><span class="callout callout-tick" aria-hidden="true"></span>{a}</dt>
+              <dd>{b}</dd>
+            </div>''' for a, b in points)
+    extra = ""
+    if sub: extra = f'\n          <h3 class="pure-sub">{sub}</h3>\n          <ul class="ticks" role="list">{"".join(f"<li>{x}</li>" for x in sub_ticks)}</ul>'
+    b = f'\n          <a class="btn btn-ink btn-lg" href="{btn[0]}">{btn[1]}</a>' if btn else ""
+    return f'''    <section class="section pure" id="{sec_id}" aria-labelledby="{sec_id}-title">
+      <div class="wrap pure-grid">
+        <div class="pure-copy">
+          <h2 id="{sec_id}-title">{title}</h2>
+          <p class="pure-lede">{lede}</p>
+          <dl class="pure-points">{pts}
+          </dl>{extra}{b}
+        </div>
+        <figure class="pure-diagram">
+          <div class="pure-photo">{picture(photo_name, VAN_W, 1600, 1200, alt, "(max-width: 900px) 100vw, 560px")}</div>
+        </figure>
+      </div>
+    </section>
+'''

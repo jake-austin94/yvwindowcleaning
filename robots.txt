@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jake-austin94.github.io/yvwindowcleaning/sitemap.xml

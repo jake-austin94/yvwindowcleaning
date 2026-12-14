@@ -1,0 +1,114 @@
+# Content data for the Y & V Window Cleaning site generator
+BASE = "https://jake-austin94.github.io/yvwindowcleaning/"
+NAME = "Y & V Window Cleaning"
+PHONE = "07770 148 543"
+TEL = "+447770148543"
+WA = "https://wa.me/447770148543"
+EMAIL = "yvwindowcleaning@gmail.com"
+GMAPS = "https://www.google.com/maps?cid=6921421867341435876"
+REVIEW_COUNT = 110
+HOME = (52.0620, 1.2739)  # Martlesham Heath
+
+# Real Google reviews (5 star, local, none naming anyone other than Yeray), text verbatim.
+# (name, year, tags, text)
+REVIEWS = [
+ ("Karl M.", 2026, "windows", "Very professional, friendly and fast. I would highly recommend Y & V Window Cleaning"),
+ ("Carly F.", 2026, "windows", "Really friendly person, always gets the job done, reasonably priced, very happy with the service, 5☆"),
+ ("Maria B.", 2026, "", "Very helpful and accommodating.\nDid a great job! Will be using again!"),
+ ("Stephen S.", 2026, "", "Very nice Chap does an excellent job"),
+ ("Kirsty S.", 2026, "windows gutters", "Great service cleaning our gutters and our windows. Would recommend."),
+ ("Kalpen J.", 2026, "windows gutters", "Short notice appointment to clean gutters and windows after recent wave of rain was supported."),
+ ("Tim R.", 2026, "", "The work was done without any inconvenience or mess, very happy with the results."),
+ ("John S.", 2024, "windows gutters", "Top service , reliable and friendly. Windows and gutters cleaned regularly. No hesitation in recommending"),
+ ("Joylie B.", 2024, "windows fascias", "Had Y & V Window Cleaning undertake a full house clean, being windows & fascias. Carlos was very professional and the job was amazing.  House now looks fresh and new again. Will now be using this firm again & again."),
+ ("Hazel E.", 2025, "windows fascias", "Amazing job on the facia’s and windows.\nThis hardworking and very professional man has always done a great job always polite and respectful\nThank you.\nThe coach house."),
+ ("Lily S.", 2023, "windows gutters", "Great service, very professional and good value for money - our windows and gutters are sparkling clean! Very quick to respond to my initial enquiry and very smooth process from start to finish. Huge thanks!"),
+ ("Simon C.", 2023, "windows", "Yeray has serviced my property for many years with additional works also carried out. A great gentleman. Polite, professional and very detailed, taking immense pride on this work. Sadly I have moved and have had to source another provider. I wouldn’t hesitate to recommend Yeray and his services. Thank you Yeray."),
+ ("Laura H.", 2019, "windows", "We were so happy with the company’s work during our rental tenure in Ipswich. Very polite, good communication, very reasonable rates and sparkling windows every time! I would not hesitate to recommend them."),
+ ("Paul G.", 2021, "gutters", "Great service, gave a price over the phone and attended within a couple of days to fix our blocked guttering. Blockage fixed using some pretty impressive equipment and paid the price that was quoted. Very happy and will deal again."),
+ ("F.O.G.", 2018, "windows", "Great service, always let me know (by text) the day before they're coming, and unlike my previous window cleaner, this one always closes my back gate when he's finished!  Would highly recommend"),
+ ("Helen B.", 2022, "windows", "Excellent service. We requested for our windows and frames to be cleaned and within less than 24hrs they were sparkling clean. Thank you so much."),
+ ("Fiona B.", 2023, "", "Very good service and always turned up when they advised they would. Respected my property. Bank transfer payment system made everything easier as well. Recommend"),
+ ("R.", 2024, "gutters", "Excellent service in cleaning our gutters! Very professional, friendly, and helpful with explanations. We highly recommend them!"),
+ ("Bernice K.", 2025, "windows", "Great clean, thank you guys and especially for scheduling our clean  just before our inspection. Appreciate the thoughtfulness and thorough clean."),
+ ("Kit H.", 2020, "windows", "Excellent service & good price. All sills & frames left lovely & clean along with streak free windows. Highly recommended."),
+ ("Adam B.", 2025, "windows", "Excellent window cleaner, I used him for years at multiple properties. I would definitely recommend"),
+ ("Christine D.", 2021, "windows", "Very happy with my windows, would definitely recommend this company, always polite and cheerful and does a brilliant job."),
+ ("Jon F.", 2021, "windows", "Excellent window cleaner, friendly, very respectful and careful of property, reliable, reasonably priced and does a great job!"),
+ ("Clare S.", 2025, "", "Excellent and reliable service ! Great communication always. Highly recommend !"),
+ ("Alan C.", 2021, "windows", "Friendly, prompt, good communication and good value. Moving out of area but can highly recommend to anyone in the Ipswich area."),
+ ("Karen B.", 2020, "windows fascias", "Very friendly, helpful and did a great job on the windows a fascias. Highly recommend"),
+ ("Susan F.", 2020, "", "Always so reliable professional and really good value. Would not hesitate to recommend."),
+ ("John M.", 2018, "", "Lovely people.  Do a great job. 100% reliable. Definitely recommend."),
+ ("Janet K.", 2025, "windows", "Have been happy with Y&V when  cleaning my windows job well done...."),
+ ("Mr B.", 2022, "windows", "Used for a one off clean before moving out, friendly service and excellent quality, would recommend"),
+ ("Brian M.", 2018, "windows", "At last we've got a reliable window cleaner who does a good job and is good value for a big house."),
+ ("Roger C.", 2021, "", "Responsive, professional and transparent on pricing. Very happy with the results and would recommend to others."),
+ ("Jackie W.", 2020, "", "Very polite and punctual.  Was informed by text of eta which was very helpful.   Good standard of work."),
+ ("Alexander B.", 2021, "", "Brilliant service. Reliable. Flexible and very good standard. Highly recommended."),
+ ("Annette S.", 2024, "", "Quick response, polite and friendly. Did a good job, I would recommend."),
+ ("Ceirnan L.", 2025, "", "Amazing service, timely, and good value"),
+ ("Sue C.", 2025, "", "Does a good job, always polite and friendly."),
+ ("Georgina B.", 2023, "windows", "Brilliant window cleaning service! Highly recommend"),
+ ("Claudia D.", 2019, "", "Great service at a very good price. Very happy."),
+ ("Sarah S.", 2024, "", "Great service and a job well done!"),
+ ("A. A.", 2019, "", "A responsive, reliable and good value for money service. Thank you."),
+ ("Siobhan C.", 2024, "", "Great job, professional friendly service"),
+ ("M. M.", 2021, "windows", "Prompt and professional. Leaves windows clean without water marks"),
+ ("Naomi", 2018, "", "Great service at a reasonable price."),
+ ("Emily N.", 2025, "windows", "Nice clean windows, quick response"),
+ ("Charlie C.", 2024, "", "Did a tricky job well - thanks"),
+ ("Monika K.", 2024, "", "Very professional service, done a great job 👏"),
+]
+# Joylie's review names Carlos: drop it (Jake: name only Yeray).
+REVIEWS = [r for r in REVIEWS if "Carlos" not in r[3]]
+
+SERVICES = [
+ # key, page, nav label, title, short blurb, form value
+ ("windows", "window-cleaning.html", "Windows", "Window cleaning", "Regular or one-off cleans for houses, bungalows and flats. Glass, frames and sills done every visit, with a text the night before.", "Window cleaning"),
+ ("commercial", "commercial-window-cleaning.html", "Commercial", "Commercial window cleaning", "Shops, offices, schools, holiday lets and rental portfolios on a schedule that suits you.", "Commercial window cleaning"),
+ ("gutters", "gutter-cleaning.html", "Gutters", "Gutters, fascias &amp; soffits", "Gutters cleared and checked, then fascias and soffits washed back to clean white.", "Gutters, fascias and soffits"),
+ ("conservatory", "conservatory-cleaning.html", "Conservatories", "Conservatory cleaning", "Glass, frames and polycarbonate or glass roofs cleaned of moss, algae and bird mess.", "Conservatory cleaning"),
+ ("render", "render-cleaning.html", "Render", "Render cleaning", "Green algae, black mould and lichen soft washed off K-Rend, silicone, monocouche and painted render.", "Render cleaning"),
+ ("solar", "solar-panels.html", "Solar", "Solar panel cleaning", "Dirt, salt film and bird mess removed with pure water, so your panels work as hard as they can.", "Solar panel cleaning"),
+]
+
+# Towns: slug, name, lat, lon, district, unique intro, nearby
+TOWNS = [
+ ("felixstowe", "Felixstowe", 51.963, 1.351, "IP11",
+  "Felixstowe takes the full force of the North Sea. Salt spray and sand leave a film on glass that ordinary rain never shifts, which is why homes along the seafront and up through Old Felixstowe and Walton tend to need a regular clean more than most.",
+  "Customers have used Yeray at their Felixstowe home and kept him on when they moved to Ipswich, so the round has run between the two for years."),
+ ("ipswich", "Ipswich", 52.059, 1.155, "IP1 to IP4",
+  "From Victorian terraces around Christchurch Park to newer estates at Ravenswood and the flats along the Waterfront, Ipswich has every kind of window and gutter there is. Yeray covers the whole town, including Kesgrave and Rushmere on the east side.",
+  "Many of Y &amp; V’s reviews come from Ipswich homes and rentals, some of them going back more than seven years."),
+ ("woodbridge", "Woodbridge", 52.094, 1.318, "IP12",
+  "Woodbridge’s period houses, riverside cottages along the Deben and newer homes out towards Melton all get cleaned on the same round. Tall sash windows and old cast-iron gutters are handled with care.",
+  "Yeray has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum, and some Melton customers have been with him for around six years."),
+ ("kesgrave", "Kesgrave", 52.063, 1.233, "IP5",
+  "Kesgrave and Grange Farm are a few minutes from Yeray’s base at Martlesham Heath, so they are some of the easiest places to fit in a regular clean or a quick gutter clear after a storm.",
+  "Modern estates mean lots of uPVC, so fascias, soffits and conservatory roofs that have gone green are some of the most popular jobs here."),
+ ("martlesham-heath", "Martlesham Heath", 52.062, 1.274, "IP5",
+  "Y &amp; V Window Cleaning is based at Martlesham Heath, so Martlesham, Martlesham Heath and Brightwell are home ground. Short-notice cleans before a house viewing or an inspection are usually easy to fit in here.",
+  "Bay windows and windows behind Juliet balconies are no trouble with a water-fed pole from the ground."),
+ ("trimley-st-martin", "Trimley St Martin", 51.993, 1.318, "IP11",
+  "Trimley St Martin sits between Ipswich and Felixstowe on the A14 side of the peninsula, and is covered on the same days as the Felixstowe round.",
+  "Homes here catch the wind and salt off the estuary, so a regular clean every four to eight weeks keeps glass and frames looking right."),
+ ("trimley-st-mary", "Trimley St Mary", 51.979, 1.317, "IP11",
+  "Trimley St Mary, from the village centre down towards the Orwell foreshore, is covered on the same round as Felixstowe and Trimley St Martin.",
+  "Bungalows and family homes here are ideal for a combined window, gutter and fascia clean in one visit."),
+ ("walton", "Walton", 51.970, 1.335, "IP11",
+  "Walton, on the north side of Felixstowe, is part of the regular Felixstowe round, so a clean is easy to fit around your week.",
+  "Older houses and newer estates alike get frames and sills wiped every visit, not just the glass."),
+ ("rushmere-st-andrew", "Rushmere St Andrew", 52.067, 1.208, "IP4 and IP5",
+  "Rushmere St Andrew sits between Ipswich and Kesgrave, right on the route from Yeray’s base, so it is one of the easiest areas to book.",
+  "Large detached homes and bungalows here often add a gutter clear or a conservatory roof clean to their window round."),
+ ("nacton", "Nacton", 52.020, 1.237, "IP10",
+  "Nacton and the homes along the Orwell south of the A14 are covered on the way to the Felixstowe round.",
+  "Rural and tree-lined properties mean gutters fill up quickly, so an autumn gutter clear is a popular add-on here."),
+ ("bucklesham", "Bucklesham", 52.022, 1.274, "IP10",
+  "Bucklesham and the nearby villages of Levington, Kirton and Brightwell are a short drive from Martlesham Heath and covered regularly.",
+  "Farmhouses and larger rural homes are quoted individually, from photos or a free visit."),
+ ("grundisburgh", "Grundisburgh", 52.111, 1.245, "IP13",
+  "Grundisburgh, Burgh and the villages north of Woodbridge are covered from Martlesham Heath, around fifteen minutes away.",
+  "Period cottages and homes around the village green get the same careful clean, with frames, sills and doors included."),
+]
