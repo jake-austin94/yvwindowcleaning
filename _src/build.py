@@ -55,7 +55,8 @@ def business_schema():
      "geo": {"@type": "GeoCoordinates", "latitude": 52.0620513, "longitude": 1.2738904},
      "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS],
      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": str(REVIEW_COUNT)},
-     "sameAs": [GMAPS],
+     "sameAs": [GMAPS, INSTAGRAM],
+     "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}],
      "founder": {"@type": "Person", "name": "Yeray"},
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Cleaning services", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": html.unescape(s[3]), "url": BASE + s[1]}} for s in SERVICES]},
@@ -161,6 +162,8 @@ def footer():
           <li><a href="tel:{TEL}">{PHONE}</a></li>
           <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp Yeray</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+          <li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li>
+          <li>{HOURS}</li>
           <li><a href="contact.html">Free quote form</a></li>
           <li><a href="reviews.html">Customer reviews</a></li>
           <li><a href="faq.html">Questions and answers</a></li>
@@ -201,7 +204,7 @@ def proof():
         <li><strong>5.0 on Google</strong><span>from {REVIEW_COUNT} reviews</span></li>
         <li><strong>A text the night before</strong><span>so you know when Yeray is coming</span></li>
         <li><strong>Pay by bank transfer</strong><span>no need to find cash</span></li>
-        <li><strong>7+ years</strong><span>cleaning around Ipswich</span></li>
+        <li><strong>10+ years</strong><span>in the trade</span></li>
       </ul>
     </section>
 '''
@@ -310,7 +313,7 @@ def quote_section(page_label, checked=None, title="Get a free quote", copy=None)
           <h2 id="quote-title">{title}</h2>
           <p>{copy}</p>
           <div class="direct-contact">
-            <p class="direct-label">Rather talk?</p>
+            <p class="direct-label">Rather talk? Lines are open {HOURS}.</p>
             <a class="direct-link" href="tel:{TEL}">{PHONE_SVG}<span>Call {PHONE}</span></a>
             <a class="direct-link" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp Yeray</span></a>
             <a class="direct-link" href="mailto:{EMAIL}">{MAIL_SVG}<span>{EMAIL}</span></a>

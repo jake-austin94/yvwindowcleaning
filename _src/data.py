@@ -7,6 +7,8 @@ WA = "https://wa.me/447770148543"
 EMAIL = "yvwindowcleaning@gmail.com"
 GMAPS = "https://www.google.com/maps?cid=6921421867341435876"
 REVIEW_COUNT = 110
+INSTAGRAM = "https://www.instagram.com/yvwindowcleaning/"
+HOURS = "Monday to Friday, 9am to 5pm"
 HOME = (52.0620, 1.2739)  # Martlesham Heath
 
 # Real Google reviews (5 star, local, none naming anyone other than Yeray), text verbatim.
