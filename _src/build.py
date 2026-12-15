@@ -367,7 +367,7 @@ def faq_section(faqs, title="Questions people ask"):
     </section>
 '''
 
-PROPERTY = ["House or bungalow", "Flat or apartment", "Holiday let or rental", "Shop or business premises", "Office", "School, church or community building", "Other"]
+PROPERTY = ["House or bungalow", "Flat or apartment", "Holiday let or rental", "Shop or business premises", "Office", "School or community building", "Other"]
 
 def quote_section(page_label, checked=None, title="Get a free quote", copy=None):
     copy = copy or "Tell us a little about your home or building and what you’d like cleaned. Yeray will get back to you with a price, from photos or a quick visit. There’s no obligation."

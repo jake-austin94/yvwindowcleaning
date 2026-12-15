@@ -41,7 +41,7 @@ FAQ_SOLAR = [
  ("How often should solar panels be cleaned?", "Once or twice a year suits most homes. Panels near the coast or under trees may need it more often."),
 ]
 FAQ_COMM = [
- ("Do you clean shops and offices?", "Yes. Shop fronts, offices, schools, churches, holiday lets and rental properties, on a regular schedule or as a one-off."),
+ ("Do you clean shops and offices?", "Yes. Shop fronts, offices, schools, holiday lets and rental properties, on a regular schedule or as a one-off."),
  ("Can you look after several properties?", "Yes. Landlords and letting agents can have every property on one round, cleaned before inspections or between tenants."),
  ("How do invoices work?", "Businesses get an invoice after each clean and pay by bank transfer."),
 ]
@@ -178,8 +178,8 @@ def services():
       "Commercial Window Cleaning Ipswich &amp; Felixstowe | Y &amp; V",
       "Window cleaning for shops, offices, schools, holiday lets and rental properties in Ipswich, Felixstowe and Woodbridge. Regular schedules and invoices.",
       "Commercial window cleaning in Ipswich, Felixstowe &amp; Woodbridge",
-      "Shop fronts, offices, schools, churches, holiday lets and rental portfolios kept clean on a schedule that suits you, with an invoice after every visit.",
-      ("Who we work for", ["Shops and shop fronts", "Offices and business units", "Schools, churches and community buildings", "Holiday lets and Airbnbs between guests", "Landlords and letting agents, before inspections", "Museums and heritage buildings"]),
+      "Shop fronts, offices, schools, holiday lets and rental portfolios kept clean on a schedule that suits you, with an invoice after every visit.",
+      ("Who we work for", ["Shops and shop fronts", "Offices and business units", "Schools and community buildings", "Holiday lets and Airbnbs between guests", "Landlords and letting agents, before inspections", "Museums and heritage buildings"]),
       ("Looking after several properties?", "Put every property on one round and get one point of contact, with cleans timed around tenancies and inspections.", "Ask about a schedule"),
       pure("schedule", "Set up for businesses", "Cleans are booked weekly, every four weeks, every eight weeks or one-off, at a time that suits your opening hours, and you get an invoice after each visit.",
            [("Heritage buildings too", "Yeray has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum."),
