@@ -94,8 +94,8 @@
 
   /* ------------------------------------------------------------------
      2. Hero window
-     The photo, the grime canvas and the squeegee layer share one 640 x 360
-     coordinate space, so the canvas uses the same coordinates as the SVG.
+     All three layers share the viewBox -20 0 440 640, so the canvas uses
+     the same coordinates as the SVG artwork.
   ------------------------------------------------------------------ */
   var windowEl = document.querySelector("[data-window]");
   if (windowEl) initWindow(windowEl);
@@ -115,8 +115,8 @@
     var waterCanvas = root.querySelector("[data-water]");
     var wctx = waterCanvas && waterCanvas.getContext ? waterCanvas.getContext("2d") : null;
     var rinseFrame = 0;
-    var VB_X = 0, VB_W = 640, VB_H = 360;
-    var GLASS = "M0 0H640V360H0Z";
+    var VB_X = -20, VB_W = 440, VB_H = 640;
+    var GLASS = "M24 200A176 176 0 0 1 376 200V596H24Z";
     var glassPath = typeof Path2D === "function" ? new Path2D(GLASS) : null;
     var BLADE = 44; // half the squeegee blade length
     var scale = 1;
@@ -127,8 +127,9 @@
     var CLEAN_ENOUGH = 0.9; // share of the glass wiped before we call it clean
 
     // Serpentine "fanning" passes over the whole window, like a real window cleaner.
-    // x of 0 / 640 means "edge of the glass"; the squeegee itself is clamped inside the arch.
-    var PASSES = [[0, 40], [640, 40], [640, 120], [0, 120], [0, 200], [640, 200], [640, 280], [0, 280], [0, 330], [640, 330]];
+    // x of 0 / 400 means "edge of the glass"; the squeegee itself is clamped inside the arch.
+    var PASSES = [[0, 64], [400, 64], [400, 146], [0, 146], [0, 228], [400, 228], [400, 310], [0, 310], [0, 372], [400, 372],
+      [400, 458], [0, 458], [0, 540], [400, 540], [400, 576], [0, 576]];
 
     squeegee.style.transition = "opacity .35s ease";
 
@@ -163,18 +164,18 @@
       ctx.save();
       if (glassPath) ctx.clip(glassPath);
 
-      var haze = ctx.createLinearGradient(0, 0, 0, VB_H);
-      haze.addColorStop(0, "rgba(176, 166, 146, 0.76)");
-      haze.addColorStop(0.55, "rgba(160, 147, 124, 0.8)");
-      haze.addColorStop(1, "rgba(132, 117, 94, 0.88)");
+      var haze = ctx.createLinearGradient(0, 0, 0, 640);
+      haze.addColorStop(0, "rgba(176, 166, 146, 0.80)");
+      haze.addColorStop(0.55, "rgba(160, 147, 124, 0.84)");
+      haze.addColorStop(1, "rgba(132, 117, 94, 0.9)");
       ctx.fillStyle = haze;
-      ctx.fillRect(0, 0, VB_W, VB_H);
+      ctx.fillRect(0, 0, 400, 640);
 
       var r = rng(grimeSeed);
       var i;
       // grit and dust
-      for (i = 0; i < 2500; i++) {
-        var x = r() * VB_W, y = r() * VB_H, rad = 0.4 + r() * 1.6;
+      for (i = 0; i < 2200; i++) {
+        var x = 24 + r() * 352, y = 20 + r() * 580, rad = 0.4 + r() * 1.6;
         ctx.fillStyle = r() > 0.35
           ? "rgba(86, 72, 54," + (0.15 + r() * 0.4).toFixed(2) + ")"
           : "rgba(235, 229, 216," + (0.15 + r() * 0.3).toFixed(2) + ")";
@@ -183,7 +184,7 @@
       // dried water spots
       ctx.lineWidth = 0.9;
       for (i = 0; i < 80; i++) {
-        var sx = 10 + r() * (VB_W - 20), sy = 10 + r() * (VB_H - 20), sr = 2.5 + r() * 7;
+        var sx = 30 + r() * 340, sy = 40 + r() * 550, sr = 2.5 + r() * 7;
         ctx.fillStyle = "rgba(118, 102, 80, 0.16)";
         ctx.strokeStyle = "rgba(244, 240, 232, 0.32)";
         ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -191,20 +192,20 @@
       // rain streaks
       ctx.lineCap = "round";
       for (i = 0; i < 30; i++) {
-        var tx = 10 + r() * (VB_W - 20), ty = 10 + r() * (VB_H - 140), len = 40 + r() * 100;
+        var tx = 30 + r() * 340, ty = 30 + r() * 420, len = 40 + r() * 140;
         ctx.strokeStyle = "rgba(104, 88, 66, 0.22)";
         ctx.lineWidth = 1.5 + r() * 2.5;
         ctx.beginPath(); ctx.moveTo(tx, ty);
         ctx.bezierCurveTo(tx + (r() - 0.5) * 8, ty + len * 0.33, tx + (r() - 0.5) * 8, ty + len * 0.66, tx + (r() - 0.5) * 6, ty + len);
         ctx.stroke();
       }
-      // grime gathers along the bottom edge of the pane
-      [[VB_H - 60, VB_H]].forEach(function (band) {
+      // grime gathers along the bottom of each sash
+      [[360, 396], [556, 596]].forEach(function (band) {
         var g = ctx.createLinearGradient(0, band[0], 0, band[1]);
         g.addColorStop(0, "rgba(96, 80, 60, 0)");
         g.addColorStop(1, "rgba(96, 80, 60, 0.38)");
         ctx.fillStyle = g;
-        ctx.fillRect(0, band[0], VB_W, band[1] - band[0]);
+        ctx.fillRect(0, band[0], 400, band[1] - band[0]);
       });
       ctx.restore();
     }
@@ -231,7 +232,7 @@
     function erasePasses(passes) {
       for (var i = 0; i < passes.length; i++) {
         var y = passes[i][1];
-        eraseRect(0, y - BLADE, VB_W, y + BLADE);
+        eraseRect(0, y - BLADE, 400, y + BLADE);
       }
     }
 
@@ -244,8 +245,12 @@
     }
 
     // Where the squeegee can sit at height y without poking outside the glass
-    function glassSpan() {
-      return [14, VB_W - 14];
+    function glassSpan(y) {
+      var top = Math.max(y - BLADE + 6, 24);
+      if (top >= 200) return [28, 372];
+      var dy = 200 - top;
+      var dx = Math.sqrt(Math.max(176 * 176 - dy * dy, 0));
+      return [Math.max(200 - dx + 4, 28), Math.min(200 + dx - 4, 372)];
     }
 
     function placeSqueegee(x, y, dir) {
@@ -297,7 +302,7 @@
         for (var k = 0; k < segs.length; k++) {
           if (segs[k].start + segs[k].len < dist && !segs[k].done) {
             segs[k].done = true;
-            if (segs[k].a[1] === segs[k].b[1]) eraseRect(0, segs[k].a[1] - BLADE, VB_W, segs[k].a[1] + BLADE);
+            if (segs[k].a[1] === segs[k].b[1]) eraseRect(0, segs[k].a[1] - BLADE, 400, segs[k].a[1] + BLADE);
           }
         }
         prev = { x: x, y: y };
@@ -330,8 +335,8 @@
       var drops = [];
       for (var i = 0; i < 46; i++) {
         drops.push({
-          x: 10 + r() * (VB_W - 20),
-          y0: 10 + r() * (VB_H * 0.5),
+          x: 34 + r() * 332,
+          y0: 30 + r() * 300,
           delay: r() * 420,
           speed: 0.18 + r() * 0.32,
           wob: (r() - 0.5) * 6,
@@ -350,20 +355,20 @@
         var fade = t > DURATION - 600 ? Math.max((DURATION - t) / 600, 0) : 1;
         // a light sheen of water over the whole pane, drying from the top
         var dry = Math.min(t / DURATION, 1);
-        var sheen = wctx.createLinearGradient(0, 0, 0, VB_H);
+        var sheen = wctx.createLinearGradient(0, 0, 0, 640);
         sheen.addColorStop(0, "rgba(220, 238, 250, 0)");
         sheen.addColorStop(Math.min(dry + 0.01, 1), "rgba(220, 238, 250, 0)");
         sheen.addColorStop(Math.min(dry + 0.2, 1), "rgba(200, 228, 248, " + (0.22 * fade).toFixed(3) + ")");
         sheen.addColorStop(1, "rgba(200, 228, 248, " + (0.28 * fade).toFixed(3) + ")");
         wctx.fillStyle = sheen;
-        wctx.fillRect(0, 0, VB_W, VB_H);
+        wctx.fillRect(0, 0, 400, 640);
         wctx.lineCap = "round";
         for (var i = 0; i < drops.length; i++) {
           var d = drops[i];
           var dt = t - d.delay;
           if (dt <= 0) continue;
           var y = d.y0 + d.speed * dt + 0.00018 * dt * dt;
-          if (y > VB_H - 4) y = VB_H - 4;
+          if (y > 600) y = 600;
           var x = d.x + Math.sin(dt / 140) * d.wob * 0.3;
           var top = Math.max(d.y0, y - 70);
           var trail = wctx.createLinearGradient(0, top, 0, y);
@@ -416,13 +421,13 @@
       rinse(runGleam);
     }
 
-    // Let us do it: squeegee the whole window, top to bottom
+    // Let Yeray do it: squeegee the whole window, top to bottom
     function finish() {
       if (state !== "dirty") return;
       if (reduceMotion) { toClean(); return; }
       state = "animating";
       stage.classList.remove("is-wipeable");
-      setCaption("Top to bottom, frames included.", null);
+      setCaption("Pure water, top to bottom.", null);
       runPasses(PASSES, 3600, toClean);
     }
 
@@ -442,8 +447,9 @@
     var samples = [];
     function buildSamples() {
       samples = [];
-      for (var y = 10; y < 490; y += 8) {
-        for (var x = 10; x < 390; x += 8) {
+      for (var y = 28; y < 594; y += 8) {
+        for (var x = 28; x < 374; x += 8) {
+          if (y < 200 && (x - 200) * (x - 200) + (200 - y) * (200 - y) > 170 * 170) continue;
           var px = Math.round((x - VB_X) * scale), py = Math.round(y * scale);
           samples.push((py * canvas.width + px) * 4 + 3);
         }
@@ -474,7 +480,7 @@
       // a mouse wipes on hover; a finger wipes while it's down
       if (e.pointerType !== "mouse" && !e.buttons && e.type !== "pointerdown") return;
       var pt = viewPoint(e);
-      pt.y = Math.min(Math.max(pt.y, 30), 470);
+      pt.y = Math.min(Math.max(pt.y, 40), 580);
       var dir = lastWipe && pt.x < lastWipe.x ? -1 : 1;
       if (lastWipe) eraseStroke(lastWipe, pt);
       else eraseStroke(pt, pt);

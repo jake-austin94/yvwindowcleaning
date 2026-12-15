@@ -42,9 +42,73 @@ def picture(name, widths, w, h, alt, sizes, cls="", lazy=True, maxw=None):
             f'<img{c} src="images/{name}-{mid}.jpg" srcset="{jpg}" sizes="{sizes}" alt="{esc(alt)}" width="{w}" height="{h}"{extra}></picture>')
 
 VAN_W = [320, 480, 640, 800, 1024, 1280, 1600]
-HERO_W = [480, 640, 800, 960, 1280, 1600]
-def hero_photo(alt="The Y & V Window Cleaning van with ladders on the roof"):
-    return picture("hero-van-wide", HERO_W, 1600, 900, alt, "(max-width: 900px) 100vw, 620px", "window-view", lazy=False)
+ARCH = "M24 200A176 176 0 0 1 376 200V596H24Z"
+def arch_window(interactive=False, alt="Yeray cleaning upstairs windows with a water-fed pole"):
+    """The arched sash window from the TM site, with Yeray's photo as the view through the glass."""
+    uid = "h" if interactive else "p"
+    view = f'''<svg class="window-view" viewBox="-20 0 440 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{esc(alt)}">
+              <defs><clipPath id="glass-clip-{uid}"><path d="{ARCH}"/></clipPath></defs>
+              <g clip-path="url(#glass-clip-{uid})">
+                <rect x="0" y="0" width="400" height="640" fill="#9FC3DF"/>
+                <image href="images/hero-arch-765.jpg" x="24" y="20" width="352" height="580" preserveAspectRatio="xMidYMid slice"/>
+              </g>
+            </svg>'''
+    canv = '''
+            <canvas class="window-grime" data-grime aria-hidden="true"></canvas>
+            <canvas class="window-water" data-water aria-hidden="true"></canvas>''' if interactive else ""
+    squeegee = '''
+              <g class="squeegee" data-squeegee opacity="0">
+                <g data-squeegee-flip>
+                  <rect x="-62" y="-7" width="54" height="14" rx="7" fill="#0A78BD"/>
+                  <rect x="-66" y="-5" width="8" height="10" rx="3" fill="#0E2A47"/>
+                  <rect x="-10" y="-46" width="10" height="92" rx="2" fill="#C7D2DD"/>
+                  <rect x="0" y="-46" width="4" height="92" rx="1.5" fill="#0E2A47"/>
+                </g>
+              </g>''' if interactive else ""
+    gleam = ' class="gleam" data-gleam' if interactive else ' class="gleam"'
+    frame = f'''<svg class="window-frame" viewBox="-20 0 440 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <defs>
+                <linearGradient id="gleam-{uid}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="reflection-{uid}" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+                  <stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".12"/>
+                  <stop offset=".78" stop-color="#fff" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="glass-clip2-{uid}"><path d="{ARCH}"/></clipPath>
+              </defs>
+              <g clip-path="url(#glass-clip2-{uid})">
+                <rect x="0" y="0" width="400" height="640" fill="url(#reflection-{uid})"/>
+                <rect{gleam} x="-400" y="-200" width="1200" height="1040" fill="url(#gleam-{uid})"/>
+              </g>
+              <path d="M0 200A200 200 0 0 1 400 200V620H0ZM24 200V596H376V200A176 176 0 0 0 24 200Z" fill="#FFFFFF" fill-rule="evenodd"/>
+              <path d="{ARCH}" fill="none" stroke="#C9D6E3" stroke-width="2.5"/>
+              <g stroke="#FFFFFF" stroke-width="6" fill="none">
+                <path d="M144 200a56 56 0 0 1 112 0"/>
+                <path d="M151.5 172 47.6 112M172 151.5 112 47.6M200 144V24M228 151.5 288 47.6M248.5 172 352.4 112"/>
+              </g>
+              <g fill="#FFFFFF">
+                <rect x="24" y="196" width="352" height="9"/>
+                <rect x="138" y="200" width="7" height="200"/>
+                <rect x="255" y="200" width="7" height="200"/>
+                <rect x="24" y="297" width="352" height="7"/>
+                <rect x="20" y="394" width="360" height="22"/>
+                <rect x="138" y="414" width="7" height="182"/>
+                <rect x="255" y="414" width="7" height="182"/>
+                <rect x="24" y="502" width="352" height="7"/>
+              </g>
+              <rect x="20" y="413" width="360" height="3" fill="#DADAD4"/>
+              <g><rect x="186" y="398" width="28" height="9" rx="3" fill="#B9C6D3"/><circle cx="200" cy="402.5" r="2.2" fill="#6E7F91"/></g>
+              <rect x="-16" y="616" width="432" height="20" rx="2" fill="#E3EAF1"/>
+              <rect x="-16" y="616" width="432" height="4" fill="#F7FAFC"/>{squeegee}
+            </svg>'''
+    return f'''<div class="window-stage">
+            {view}{canv}
+            {frame}
+          </div>'''
 
 # ---------------------------------------------------------------- schema
 def business_schema():
@@ -468,7 +532,6 @@ def write(name, content):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f: f.write(content)
 
 def page_hero(crumb, h1, lede, extra="", photo_alt=None, photo=None):
-    ph = photo or hero_photo(photo_alt or "The Y & V Window Cleaning van with ladders on the roof")
     return f'''    <section class="hero page-hero" id="top" aria-labelledby="page-title">
       <div class="wrap hero-grid">
         <div class="cover">
@@ -478,8 +541,8 @@ def page_hero(crumb, h1, lede, extra="", photo_alt=None, photo=None):
           {extra}{cover_actions()}
           {cover_note()}
         </div>
-        <figure class="hero-window page-photo">
-          <div class="window-stage">{ph}</div>
+        <figure class="hero-window">
+          {arch_window()}
         </figure>
       </div>
     </section>

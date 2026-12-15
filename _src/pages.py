@@ -90,40 +90,8 @@ def home():
           <p class="cover-places">Felixstowe · Ipswich · Woodbridge · Kesgrave · Martlesham · the Trimleys and the surrounding villages</p>
         </div>
 
-        <figure class="hero-window hero-photo" data-window>
-          <div class="window-stage">
-            {hero_photo()}
-            <canvas class="window-grime" data-grime aria-hidden="true"></canvas>
-            <canvas class="window-water" data-water aria-hidden="true"></canvas>
-            <svg class="window-frame" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="gleam" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-                  <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
-                  <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
-                  <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
-                  <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-                </linearGradient>
-                <linearGradient id="reflection" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#fff" stop-opacity=".16"/>
-                  <stop offset=".35" stop-color="#fff" stop-opacity="0"/>
-                  <stop offset=".62" stop-color="#fff" stop-opacity="0"/>
-                  <stop offset=".7" stop-color="#fff" stop-opacity=".08"/>
-                  <stop offset=".78" stop-color="#fff" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <rect x="0" y="0" width="640" height="360" fill="url(#reflection)"/>
-              <rect class="gleam" data-gleam x="-640" y="-180" width="1920" height="720" fill="url(#gleam)"/>
-              <g class="squeegee" data-squeegee opacity="0">
-                <g data-squeegee-flip>
-                  <rect x="-62" y="-7" width="54" height="14" rx="7" fill="#0A78BD"/>
-                  <rect x="-66" y="-5" width="8" height="10" rx="3" fill="#0E2A47"/>
-                  <rect x="-10" y="-46" width="10" height="92" rx="2" fill="#C7D2DD"/>
-                  <rect x="0" y="-46" width="4" height="92" rx="1.5" fill="#0E2A47"/>
-                </g>
-              </g>
-            </svg>
-          </div>
+        <figure class="hero-window" data-window>
+          {arch_window(interactive=True)}
 
           <figcaption class="window-caption" data-window-caption aria-live="polite">
             <span data-caption-text>Run your cursor over the glass to clean it.</span>
