@@ -94,7 +94,7 @@
 
   /* ------------------------------------------------------------------
      2. Hero window
-     The photo, the grime canvas and the squeegee layer share one 400 x 500
+     The photo, the grime canvas and the squeegee layer share one 640 x 360
      coordinate space, so the canvas uses the same coordinates as the SVG.
   ------------------------------------------------------------------ */
   var windowEl = document.querySelector("[data-window]");
@@ -115,8 +115,8 @@
     var waterCanvas = root.querySelector("[data-water]");
     var wctx = waterCanvas && waterCanvas.getContext ? waterCanvas.getContext("2d") : null;
     var rinseFrame = 0;
-    var VB_X = 0, VB_W = 400, VB_H = 500;
-    var GLASS = "M0 0H400V500H0Z";
+    var VB_X = 0, VB_W = 640, VB_H = 360;
+    var GLASS = "M0 0H640V360H0Z";
     var glassPath = typeof Path2D === "function" ? new Path2D(GLASS) : null;
     var BLADE = 44; // half the squeegee blade length
     var scale = 1;
@@ -127,9 +127,8 @@
     var CLEAN_ENOUGH = 0.9; // share of the glass wiped before we call it clean
 
     // Serpentine "fanning" passes over the whole window, like a real window cleaner.
-    // x of 0 / 400 means "edge of the glass"; the squeegee itself is clamped inside the arch.
-    var PASSES = [[0, 40], [400, 40], [400, 120], [0, 120], [0, 200], [400, 200], [400, 280], [0, 280], [0, 360], [400, 360],
-      [400, 440], [0, 440], [0, 470], [400, 470]];
+    // x of 0 / 640 means "edge of the glass"; the squeegee itself is clamped inside the arch.
+    var PASSES = [[0, 40], [640, 40], [640, 120], [0, 120], [0, 200], [640, 200], [640, 280], [0, 280], [0, 330], [640, 330]];
 
     squeegee.style.transition = "opacity .35s ease";
 
@@ -164,18 +163,18 @@
       ctx.save();
       if (glassPath) ctx.clip(glassPath);
 
-      var haze = ctx.createLinearGradient(0, 0, 0, 500);
+      var haze = ctx.createLinearGradient(0, 0, 0, VB_H);
       haze.addColorStop(0, "rgba(176, 166, 146, 0.76)");
       haze.addColorStop(0.55, "rgba(160, 147, 124, 0.8)");
       haze.addColorStop(1, "rgba(132, 117, 94, 0.88)");
       ctx.fillStyle = haze;
-      ctx.fillRect(0, 0, 400, 500);
+      ctx.fillRect(0, 0, VB_W, VB_H);
 
       var r = rng(grimeSeed);
       var i;
       // grit and dust
-      for (i = 0; i < 2200; i++) {
-        var x = r() * 400, y = r() * 500, rad = 0.4 + r() * 1.6;
+      for (i = 0; i < 2500; i++) {
+        var x = r() * VB_W, y = r() * VB_H, rad = 0.4 + r() * 1.6;
         ctx.fillStyle = r() > 0.35
           ? "rgba(86, 72, 54," + (0.15 + r() * 0.4).toFixed(2) + ")"
           : "rgba(235, 229, 216," + (0.15 + r() * 0.3).toFixed(2) + ")";
@@ -184,7 +183,7 @@
       // dried water spots
       ctx.lineWidth = 0.9;
       for (i = 0; i < 80; i++) {
-        var sx = 10 + r() * 380, sy = 10 + r() * 480, sr = 2.5 + r() * 7;
+        var sx = 10 + r() * (VB_W - 20), sy = 10 + r() * (VB_H - 20), sr = 2.5 + r() * 7;
         ctx.fillStyle = "rgba(118, 102, 80, 0.16)";
         ctx.strokeStyle = "rgba(244, 240, 232, 0.32)";
         ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -192,7 +191,7 @@
       // rain streaks
       ctx.lineCap = "round";
       for (i = 0; i < 30; i++) {
-        var tx = 10 + r() * 380, ty = 10 + r() * 360, len = 40 + r() * 140;
+        var tx = 10 + r() * (VB_W - 20), ty = 10 + r() * (VB_H - 140), len = 40 + r() * 100;
         ctx.strokeStyle = "rgba(104, 88, 66, 0.22)";
         ctx.lineWidth = 1.5 + r() * 2.5;
         ctx.beginPath(); ctx.moveTo(tx, ty);
@@ -200,12 +199,12 @@
         ctx.stroke();
       }
       // grime gathers along the bottom edge of the pane
-      [[430, 500]].forEach(function (band) {
+      [[VB_H - 60, VB_H]].forEach(function (band) {
         var g = ctx.createLinearGradient(0, band[0], 0, band[1]);
         g.addColorStop(0, "rgba(96, 80, 60, 0)");
         g.addColorStop(1, "rgba(96, 80, 60, 0.38)");
         ctx.fillStyle = g;
-        ctx.fillRect(0, band[0], 400, band[1] - band[0]);
+        ctx.fillRect(0, band[0], VB_W, band[1] - band[0]);
       });
       ctx.restore();
     }
@@ -232,7 +231,7 @@
     function erasePasses(passes) {
       for (var i = 0; i < passes.length; i++) {
         var y = passes[i][1];
-        eraseRect(0, y - BLADE, 400, y + BLADE);
+        eraseRect(0, y - BLADE, VB_W, y + BLADE);
       }
     }
 
@@ -246,7 +245,7 @@
 
     // Where the squeegee can sit at height y without poking outside the glass
     function glassSpan() {
-      return [14, 386];
+      return [14, VB_W - 14];
     }
 
     function placeSqueegee(x, y, dir) {
@@ -298,7 +297,7 @@
         for (var k = 0; k < segs.length; k++) {
           if (segs[k].start + segs[k].len < dist && !segs[k].done) {
             segs[k].done = true;
-            if (segs[k].a[1] === segs[k].b[1]) eraseRect(0, segs[k].a[1] - BLADE, 400, segs[k].a[1] + BLADE);
+            if (segs[k].a[1] === segs[k].b[1]) eraseRect(0, segs[k].a[1] - BLADE, VB_W, segs[k].a[1] + BLADE);
           }
         }
         prev = { x: x, y: y };
@@ -331,8 +330,8 @@
       var drops = [];
       for (var i = 0; i < 46; i++) {
         drops.push({
-          x: 10 + r() * 380,
-          y0: 10 + r() * 240,
+          x: 10 + r() * (VB_W - 20),
+          y0: 10 + r() * (VB_H * 0.5),
           delay: r() * 420,
           speed: 0.18 + r() * 0.32,
           wob: (r() - 0.5) * 6,
@@ -351,20 +350,20 @@
         var fade = t > DURATION - 600 ? Math.max((DURATION - t) / 600, 0) : 1;
         // a light sheen of water over the whole pane, drying from the top
         var dry = Math.min(t / DURATION, 1);
-        var sheen = wctx.createLinearGradient(0, 0, 0, 500);
+        var sheen = wctx.createLinearGradient(0, 0, 0, VB_H);
         sheen.addColorStop(0, "rgba(220, 238, 250, 0)");
         sheen.addColorStop(Math.min(dry + 0.01, 1), "rgba(220, 238, 250, 0)");
         sheen.addColorStop(Math.min(dry + 0.2, 1), "rgba(200, 228, 248, " + (0.22 * fade).toFixed(3) + ")");
         sheen.addColorStop(1, "rgba(200, 228, 248, " + (0.28 * fade).toFixed(3) + ")");
         wctx.fillStyle = sheen;
-        wctx.fillRect(0, 0, 400, 500);
+        wctx.fillRect(0, 0, VB_W, VB_H);
         wctx.lineCap = "round";
         for (var i = 0; i < drops.length; i++) {
           var d = drops[i];
           var dt = t - d.delay;
           if (dt <= 0) continue;
           var y = d.y0 + d.speed * dt + 0.00018 * dt * dt;
-          if (y > 496) y = 496;
+          if (y > VB_H - 4) y = VB_H - 4;
           var x = d.x + Math.sin(dt / 140) * d.wob * 0.3;
           var top = Math.max(d.y0, y - 70);
           var trail = wctx.createLinearGradient(0, top, 0, y);

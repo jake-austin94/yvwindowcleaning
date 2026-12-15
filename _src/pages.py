@@ -95,7 +95,7 @@ def home():
             {hero_photo()}
             <canvas class="window-grime" data-grime aria-hidden="true"></canvas>
             <canvas class="window-water" data-water aria-hidden="true"></canvas>
-            <svg class="window-frame" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="window-frame" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
               <defs>
                 <linearGradient id="gleam" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0" stop-color="#fff" stop-opacity="0"/>
@@ -112,8 +112,8 @@ def home():
                   <stop offset=".78" stop-color="#fff" stop-opacity="0"/>
                 </linearGradient>
               </defs>
-              <rect x="0" y="0" width="400" height="500" fill="url(#reflection)"/>
-              <rect class="gleam" data-gleam x="-400" y="-250" width="1200" height="1000" fill="url(#gleam)"/>
+              <rect x="0" y="0" width="640" height="360" fill="url(#reflection)"/>
+              <rect class="gleam" data-gleam x="-640" y="-180" width="1920" height="720" fill="url(#gleam)"/>
               <g class="squeegee" data-squeegee opacity="0">
                 <g data-squeegee-flip>
                   <rect x="-62" y="-7" width="54" height="14" rx="7" fill="#0A78BD"/>

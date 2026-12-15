@@ -42,9 +42,9 @@ def picture(name, widths, w, h, alt, sizes, cls="", lazy=True, maxw=None):
             f'<img{c} src="images/{name}-{mid}.jpg" srcset="{jpg}" sizes="{sizes}" alt="{esc(alt)}" width="{w}" height="{h}"{extra}></picture>')
 
 VAN_W = [320, 480, 640, 800, 1024, 1280, 1600]
-HERO_W = [320, 480, 640, 800, 960]
+HERO_W = [480, 640, 800, 960, 1280, 1600]
 def hero_photo(alt="The Y & V Window Cleaning van with ladders on the roof"):
-    return picture("hero-van", HERO_W, 960, 1200, alt, "(max-width: 520px) 270px, (max-width: 900px) 340px, 440px", "window-view", lazy=False)
+    return picture("hero-van-wide", HERO_W, 1600, 900, alt, "(max-width: 900px) 100vw, 620px", "window-view", lazy=False)
 
 # ---------------------------------------------------------------- schema
 def business_schema():
