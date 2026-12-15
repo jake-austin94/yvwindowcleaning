@@ -185,7 +185,7 @@ def services():
            [("Heritage buildings too", "Yeray has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum."),
             ("Before inspections", "Landlords and agents can have homes cleaned just before an inspection or a new tenancy."),
             ("Gutters and fascias as well", "Add gutter clearing, fascias or render cleaning to the same visit.")],
-           "job-flats", "Cleaning the windows on a four-storey block of flats with a water-fed pole", photo_cls="pure-photo-tall"),
+           "job-flats", "Clearing the gutters on a four-storey block of flats from the ground with a gutter vac", photo_cls="pure-photo-tall"),
       FAQ_COMM, "What business customers say", None)
 
     service_page("gutters", "Gutters &amp; fascias",

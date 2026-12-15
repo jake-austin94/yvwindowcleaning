@@ -593,7 +593,7 @@ def pure(sec_id, title, lede, points, photo_name="van-side", alt="The Y & V Wind
 GALLERY = [
     ("job-gutter-vac", "Gutters cleared from the ground with a gutter vac"),
     ("job-pole-townhouse", "Top-floor windows reached from the ground with a water-fed pole"),
-    ("job-flats", "Cleaning the windows on a block of flats with a water-fed pole"),
+    ("job-flats", "Clearing the gutters on a four-storey block of flats from the ground"),
     ("job-back-garden", "Windows and patio doors cleaned at the back of a family home"),
     ("job-van", "The Y & V Window Cleaning van out on the round"),
     ("job-lego", "The smallest member of the team, on the ladder"),
