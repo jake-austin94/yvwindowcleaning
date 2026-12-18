@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /mockup/
 
 Sitemap: https://jake-austin94.github.io/yvwindowcleaning/sitemap.xml
