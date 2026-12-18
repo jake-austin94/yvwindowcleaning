@@ -72,18 +72,65 @@ def home():
              ("render", "render-cleaning.html", "Render cleaning", "job-render-before-after", "Render on a house gable before and after a soft wash")]
     collage = "".join(f'''
             <li class="collage-tile collage-{k}"><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 900px) 50vw, 300px", lazy=False)}<span class="collage-label">{label}<span aria-hidden="true"> →</span></span></a></li>''' for k, href, label, img, alt in tiles)
+    TILES = [("window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole", "Regular rounds or one-off cleans, frames and sills included"),
+             ("gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before and after clearing", "Gutters emptied and downpipes unblocked"),
+             ("gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning gutters and fascias on a brick house", "Washed back to clean white"),
+             ("conservatory-cleaning.html", "Conservatories", "job-back-garden", "Glass doors and windows at the back of a family home", "Roofs, glass and frames, without walking on them"),
+             ("render-cleaning.html", "Render cleaning", "job-render-before-after", "Render before and after a soft wash", "Algae and black mould soft washed away")]
     s = head("index.html", title, desc, "page-index", [business_schema(), faq_schema(faqs)])
     s += header()
     s += f'''
   <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero hero-home" id="top" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
+    <!-- ============ HERO: full-width photo ============ -->
+    <section class="hero hero-photo-bg" id="top" aria-labelledby="hero-title">
+      {picture("job-pole-house", [], 0, 0, "", "100vw", "hero-bg", lazy=False)}
+      <div class="wrap">
         <div class="cover">
           <p class="hero-brand"><img src="images/yv-logo-white.png" alt="" width="323" height="400"><span>Y &amp; V <span>Window Cleaning</span></span></p>
-          <h1 id="hero-title">Your home, cleaned from the roof line down.</h1>
-          <p class="lede">Windows, gutters, fascias, conservatories and render, cleaned for homes and businesses in {AREA_LINE}. Choose a service to see what’s included, or check we cover your postcode.</p>
+          <h1 id="hero-title">Window, gutter &amp; render cleaning you can rely on</h1>
+          <p class="hero-towns">Felixstowe | Woodbridge | Martlesham | Kesgrave | Colchester</p>
+          <p class="lede">Windows, gutters, fascias, conservatories and render, cleaned for homes and businesses by Carlos and the Y &amp; V van. A text the night before every visit, and you pay by bank transfer.</p>
+          <p class="hero-trust">{STARS} 5.0 from {REVIEW_COUNT} Google reviews | 10+ years in the trade | Bark Certificate of Excellence</p>
+          <div class="cover-actions" data-hero-actions>
+            <a class="btn btn-ink btn-lg" href="#quote">Request your free quote</a>
+            <a class="btn btn-line btn-lg" href="tel:{TEL}">Call or text {PHONE}</a>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ============ BADGE STRIP ============ -->
+    <section class="badge-strip" aria-label="Why customers trust Y &amp; V">
+      <ul class="wrap" role="list">
+        <li><span class="badge-big">5.0</span>{STARS}<span>Google, {REVIEW_COUNT} reviews</span></li>
+        <li>{picture("bark-2021", [], 0, 0, "Bark 2021 Certificate of Excellence", "56px", "badge-img")}<span>Bark Certificate of Excellence</span></li>
+        <li><span class="badge-big">10+</span><span>years in the trade</span></li>
+        <li><span class="badge-icon" aria-hidden="true">✉</span><span>A text the night before</span></li>
+        <li><span class="badge-icon" aria-hidden="true">£</span><span>Pay by bank transfer</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ BLUE BAND ============ -->
+    <section class="blue-band" aria-labelledby="band-title">
+      <div class="wrap band-grid">
+        <h2 id="band-title">Felixstowe’s window cleaner for over 10 years</h2>
+        <ul role="list">
+          <li>Regular rounds in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester</li>
+          <li>Every window cleaned with a water-fed pole and pure water</li>
+          <li>Gutters in Ipswich too, and render cleaning up to an hour away</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVICE TILES ============ -->
+    <nav class="tiles" aria-label="Our services">
+      <ul role="list">{"".join(f'''
+        <li><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 700px) 100vw, 20vw")}<span class="tile-box"><span class="tile-title">{label}</span><span class="tile-text">{blurb}</span><span class="tile-more">Read more</span></span></a></li>''' for href, label, img, alt, blurb in TILES)}
+      </ul>
+    </nav>
+
+    <section class="section section-tight postcode-band" aria-label="Check your postcode">
+      <div class="wrap">
           <form class="check" data-check novalidate>
             <label class="check-label" for="c-postcode">Is your home in our area?</label>
             <div class="check-row">
@@ -92,19 +139,8 @@ def home():
             </div>
             <p class="check-result" id="c-result" data-check-result aria-live="polite"></p>
           </form>
-
-          {cover_actions()}
-          {cover_note()}
-        </div>
-
-        <nav class="collage" aria-label="Our services">
-          <ul role="list">{collage}
-          </ul>
-        </nav>
       </div>
     </section>
-
-{proof()}
     <section class="section services" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-head">

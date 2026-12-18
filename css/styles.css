@@ -1054,3 +1054,49 @@ h3 { font-weight: 700; font-size: 1.22rem; line-height: 1.3; letter-spacing: -0.
 @media (max-width: 380px) { .action-bar svg { display: none; } }
 .hero-home .cover h1 { max-width: 15ch; font-size: clamp(2.4rem, 4.6vw, 3.9rem); }
 @media (max-width: 420px) { .site-header .brand-name { font-size: 1.15rem; } .site-header .brand-sub { font-size: .66rem; } .site-header .brand-logo { height: 40px; } }
+
+/* =========================================================
+   Mock-up: homepage in the style of roofandrendercleaning.com
+   ========================================================= */
+.hero-photo-bg { position: relative; padding-block: clamp(4rem, 9vw, 7.5rem); background: var(--navy-900); }
+.hero-photo-bg .hero-bg, .hero-photo-bg picture { position: absolute; inset: 0; }
+.hero-photo-bg .hero-bg { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.hero-photo-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7, 26, 46, .92) 0%, rgba(7, 26, 46, .78) 45%, rgba(7, 26, 46, .35) 100%); }
+.hero-photo-bg .wrap { position: relative; z-index: 1; }
+.hero-photo-bg .cover { max-width: 44rem; }
+.hero-photo-bg h1 { color: #fff; max-width: 18ch; font-size: clamp(2.3rem, 4.6vw, 3.8rem); }
+.hero-towns { margin-top: 1rem; font-weight: 800; font-size: clamp(1.02rem, 1.6vw, 1.25rem); color: var(--sky); letter-spacing: .01em; }
+.hero-trust { margin-top: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; font-size: .95rem; color: var(--on-dark-muted); }
+.hero-trust .stars svg { width: 16px; height: 16px; }
+
+.badge-strip { background: #fff; border-bottom: 1px solid var(--line); }
+.badge-strip ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; padding-block: 1.3rem; }
+.badge-strip li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; text-align: center; font-weight: 700; font-size: .9rem; color: var(--navy-800); }
+.badge-big { font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--blue); }
+.badge-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sky-pale); color: var(--blue); font-size: 1.2rem; }
+.badge-img { width: 48px; height: auto; }
+@media (max-width: 760px) { .badge-strip ul { grid-template-columns: repeat(2, 1fr); } .badge-strip li:last-child { grid-column: 1 / -1; } }
+
+.blue-band { color: #fff; background: linear-gradient(100deg, #1F5FA8 0%, #2B8BD6 55%, #3FA8E3 100%); padding-block: clamp(2.5rem, 5vw, 3.75rem); }
+.band-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
+.band-grid h2 { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2.1rem); padding-right: clamp(1rem, 3vw, 3rem); border-right: 2px solid rgba(255, 255, 255, .7); }
+.band-grid ul { list-style: none; display: grid; gap: .65rem; font-size: 1.08rem; }
+.band-grid li { padding-left: 1.6rem; position: relative; }
+.band-grid li::before { content: "✓"; position: absolute; left: 0; font-weight: 800; color: #fff; }
+@media (max-width: 760px) { .band-grid { grid-template-columns: 1fr; } .band-grid h2 { border-right: 0; padding: 0 0 1rem; border-bottom: 2px solid rgba(255, 255, 255, .7); } }
+
+.tiles ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: #fff; }
+.tiles a { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; color: #fff; text-decoration: none; }
+.tiles picture, .tiles img { display: block; width: 100%; height: 100%; }
+.tiles img { object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.tiles a:hover img { transform: scale(1.05); }
+.tile-box { position: absolute; left: 1rem; right: 1rem; bottom: 1.2rem; padding: 1rem 1.1rem; border-radius: 12px; background: rgba(14, 42, 71, .72); backdrop-filter: blur(3px); }
+.tile-title { display: block; font-weight: 800; font-size: 1.2rem; }
+.tile-text { display: block; margin-top: .35rem; font-size: .88rem; line-height: 1.4; color: rgba(255, 255, 255, .88); }
+.tile-more { display: block; margin-top: .6rem; font-weight: 700; font-size: .88rem; color: var(--sky); }
+@media (max-width: 1100px) { .tiles ul { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .tiles ul { grid-template-columns: 1fr 1fr; } .tiles li:first-child { grid-column: 1 / -1; } .tiles li:first-child a { aspect-ratio: 16 / 10; } .tile-box { left: .6rem; right: .6rem; bottom: .6rem; padding: .7rem .8rem; } .tile-text { display: none; } }
+
+.postcode-band { padding-block: 2.5rem; background: var(--navy-900); }
+.postcode-band .check { margin: 0 auto; }
+@media (max-width: 760px) { .hero-photo-bg::after { background: rgba(7, 26, 46, .84); } }
