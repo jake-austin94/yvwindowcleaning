@@ -124,7 +124,7 @@ def home():
        ("Every type of render", "K-Rend, silicone, monocouche, acrylic, painted render and pebble dash.")],
       "job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits",
       btn=("render-cleaning.html", "Render cleaning"), photo_cls="pure-photo-natural")}
-{reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses in Felixstowe, Woodbridge and beyond. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Joylie B."), [r for r in REVIEWS if r[0] not in ("Joylie B.", "Laura H.", "Alan C.")][:9])}
+{reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses in Felixstowe, Woodbridge and beyond. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Joylie B."), [r for r in REVIEWS if r[0] != "Joylie B."][:9])}
 {gallery()}
 {steps()}
 {areas_section()}
@@ -168,8 +168,8 @@ def services():
       ("What’s included", ["Glass cleaned streak free, inside the frame edges", "Frames and sills wiped every visit", "Doors and glass panels included", "All windows cleaned with a water-fed pole", "A text the night before, so you can leave the gate open", "Pay by bank transfer afterwards"]),
       ("Before a viewing or inspection?", "Short-notice cleans are often possible, especially in Felixstowe, Martlesham and Kesgrave. Call, text or WhatsApp and ask.", "Ask about a one-off clean"),
       pure("pure-water", "Pure water, no smears", "Every window, upstairs and down, is cleaned with a water-fed pole and purified water. With nothing left in the water to dry on the glass, windows dry clear without streaks or spots.",
-           [("Safer than ladders", "No ladders against your walls or in your flower beds for most homes."),
-            ("Bay windows and balconies", "Bay windows and windows behind Juliet balconies are reached easily from the ground."),
+           [("Safer than ladders", "Every window is done with the pole, so there are no ladders against your walls or in your flower beds."),
+            ("Bay windows and balconies", "Bay windows and windows behind Juliet balconies are easy to reach with the pole."),
             ("Put right if needed", "If a window isn’t right, Carlos comes back and cleans it again.")],
            "job-pole-house", "Cleaning windows with a water-fed pole", photo_cls="pure-photo-tall"),
       FAQ_WINDOWS, "What customers say about their windows", "windows", lead=JOYLIE, figure=window_figure())
@@ -185,9 +185,9 @@ def services():
            [("Heritage buildings too", "Carlos has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum."),
             ("Holiday lets", "Glass cleaned between guests, so every stay starts with a clear view."),
             ("Gutters and fascias as well", "Add gutter clearing, fascias or render cleaning to the same visit.")],
-           "job-pole-townhouse", "Top-floor windows reached from the ground with a water-fed pole", photo_cls="pure-photo-tall"),
+           "job-pole-townhouse", "Windows on a three-storey house cleaned with a water-fed pole", photo_cls="pure-photo-tall"),
       FAQ_COMM, "What business customers say", None,
-      figure=hero_photo("job-flats", "Cleaning a four-storey block of flats from the ground with a water-fed pole"))
+      figure=hero_photo("job-flats", "Cleaning windows on a four-storey block of flats with a water-fed pole"))
 
     service_page("gutters", "Gutters &amp; fascias",
       "Gutter Cleaning Felixstowe, Woodbridge &amp; Ipswich | Fascias &amp; Soffits | Y &amp; V",
@@ -453,7 +453,7 @@ def privacy():
     </div>
 
     <h2>Who we are</h2>
-    <p>{esc(NAME)} cleans windows, gutters, fascias, conservatories, render and solar panels for homes and businesses around Felixstowe, Woodbridge, Ipswich and Colchester, from Felixstowe. We are responsible for the information described on this page.</p>
+    <p>{esc(NAME)} cleans windows, gutters, fascias, conservatories, render and solar panels for homes and businesses around Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester, with gutters in Ipswich and render cleaning further afield. We are based in Felixstowe. We are responsible for the information described on this page.</p>
     <p>You can reach us at <a href="mailto:{EMAIL}">{EMAIL}</a> or on <a href="tel:{TEL}">{PHONE}</a>.</p>
 
     <h2>When you ask for a quote</h2>
