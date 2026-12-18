@@ -125,18 +125,32 @@ PHOTOS = {"job-gutter-vac": [765, 1020, [320, 480, 640, 765]], "job-gutter-befor
     "job-conservatory-ba": [1200, 1200, [320, 480, 640, 800, 1024, 1200]], "job-gutter-grass-ba": [640, 635, [320, 480, 640]],
     "job-office-glass": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-highrise": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
     "job-conservatory-main": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-gutters-main": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
-    "job-solar-main": [1600, 934, [320, 480, 640, 800, 1024, 1280, 1600]]}
+    "job-solar-main": [1600, 934, [320, 480, 640, 800, 1024, 1280, 1600]],
+    "job-windows-cottage": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-highrise-close": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
+    "job-office-window": [1200, 1600, [320, 480, 640, 800, 1024, 1200]]}
 
 # Carlos's newer photos (Dec 2026) replace older ones, matched by alt text so each spot gets its own photo.
 PHOTO_SWAP = {
     "A carbon water-fed pole reaching up against a blue sky": ("job-solar-main", "A row of solar panels on a roof, cleaned and gleaming in the sun"),
     "Render on a house gable before and after a soft wash, cleaned in two visits": ("job-render-clean", "Render on a house gable before and after a soft wash, cleaned in two visits"),
     "Render on a house gable before and after a soft wash": ("job-render-clean", "Render on a house gable before and after a soft wash"),
-    "Cleaning windows on a four-storey block of flats with a water-fed pole": ("job-woodyard", "Carlos cleaning the upstairs windows of a café and flats with a water-fed pole"),
-    "Windows on a three-storey house cleaned with a water-fed pole": ("job-office-glass", "Cleaning the glass front of an office building with a water-fed pole"),
+    "Cleaning windows on a four-storey block of flats with a water-fed pole": ("job-office-glass", "Cleaning the glass front of an office building with a water-fed pole"),
+    "Windows on a three-storey house cleaned with a water-fed pole": ("job-woodyard", "Carlos cleaning the upstairs windows of a café and flats with a water-fed pole"),
     "Clearing gutters from the ground with a gutter vac": ("job-gutter-reach", "Reaching awkward gutters above a porch roof with a gutter vac"),
     "Glass doors and windows cleaned at the back of a family home": ("job-conservatory-ba", "A conservatory roof ridge green with algae before cleaning, and bright white afterwards"),
 }
+# Window cleaning page: a wider mix of window jobs, homes through to tall blocks.
+WINDOW_GALLERY = [
+    ("job-carlos-red-door", "Carlos cleaning the upstairs windows of a family home"),
+    ("job-windows-cottage", "Cleaning an upstairs window above a cottage porch"),
+    ("job-pole-townhouse", "Reaching the top floor of a three-storey townhouse with the pole"),
+    ("job-back-garden", "Back windows and patio doors cleaned on a family home"),
+    ("job-pole-sky", "The carbon water-fed pole at full stretch"),
+    ("job-flats", "Cleaning windows on a four-storey block of flats"),
+    ("job-highrise", "Cleaning the windows of a seven-storey block with a water-fed pole"),
+    ("job-highrise-close", "Working up the side of a tall block of flats"),
+    ("job-office-window", "Cleaning a glass office front with a water-fed pole"),
+]
 GALLERY_PHOTOS = [
     ("job-gutter-plants", "Plants pulled out of a blocked gutter"),
     ("job-gutter-grass-ba", "A gutter full of grass and moss before and after clearing"),
