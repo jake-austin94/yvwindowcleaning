@@ -32,7 +32,7 @@ def icon(key, cls="key-symbol"):
     return f'<svg class="{cls}" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">{ICONS[key]}</g></svg>'
 
 def picture(name, widths, w, h, alt, sizes, cls="", lazy=True, maxw=None):
-    if MOCK["on"] and alt in MOCK_SWAP: name, alt = MOCK_SWAP[alt]
+    if alt in PHOTO_SWAP: name, alt = PHOTO_SWAP[alt]
     if name in PHOTOS: w, h, widths = PHOTOS[name]
     ws = [x for x in widths]
     webp = ", ".join(f"images/{name}-{x}.webp {x}w" for x in ws)
@@ -575,8 +575,11 @@ def page_hero(crumb, h1, lede, extra="", figure=None):
     </section>
 '''
 
-def included(title, ticks, card_h, card_p, card_btn):
+def included(title, ticks, card_h, card_p, card_btn, winter=None):
+    """winter: optional (heading, text) that js/main.js shows from November to January."""
     t = "".join(f"<li>{x}</li>" for x in ticks)
+    season = f' data-season data-winter-h="{esc(winter[0])}" data-winter-p="{esc(winter[1])}"' if winter else ""
+    hs, ps = (" data-season-h", " data-season-p") if winter else ("", "")
     return f'''    <section class="section included" aria-labelledby="inc-title">
       <div class="wrap split">
         <div>
@@ -584,9 +587,9 @@ def included(title, ticks, card_h, card_p, card_btn):
           <ul class="ticks" role="list">{t}</ul>
           <a class="btn btn-ink" href="#quote">Get a free quote</a>
         </div>
-        <aside class="season-card">
-          <h3>{card_h}</h3>
-          <p>{card_p}</p>
+        <aside class="season-card"{season}>
+          <h3{hs}>{card_h}</h3>
+          <p{ps}>{card_p}</p>
           <a class="btn btn-ink" href="#quote">{card_btn}</a>
         </aside>
       </div>
@@ -617,17 +620,10 @@ def pure(sec_id, title, lede, points, photo_name="van-side", alt="The Y & V Wind
     </section>
 '''
 
-GALLERY = [
-    ("job-gutter-vac", "Gutters cleared from the ground with a gutter vac"),
-    ("job-pole-townhouse", "Windows on a three-storey house cleaned with a water-fed pole"),
-    ("job-flats", "Clearing the gutters on a four-storey block of flats from the ground"),
-    ("job-back-garden", "Windows and patio doors cleaned at the back of a family home"),
-    ("job-van", "The Y & V Window Cleaning van out on the round"),
-    ("job-lego", "The smallest member of the team, on the ladder"),
-]
+GALLERY = GALLERY_PHOTOS
 def gallery(title="Recent jobs", sub="A few photos from the round. More on Instagram."):
     items = "".join(f'''
-          <li><figure>{picture(n, [], 0, 0, alt, "(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 380px")}<figcaption>{esc(alt)}</figcaption></figure></li>''' for n, alt in (MOCK_GALLERY if MOCK["on"] else GALLERY))
+          <li><figure>{picture(n, [], 0, 0, alt, "(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 380px")}<figcaption>{esc(alt)}</figcaption></figure></li>''' for n, alt in GALLERY)
     return f'''    <section class="section gallery" id="recent-jobs" aria-labelledby="gallery-title">
       <div class="wrap">
         <div class="section-head">
