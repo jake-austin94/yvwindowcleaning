@@ -67,6 +67,8 @@ REVIEWS = [
  ("Monika K.", 2024, "", "Very professional service, done a great job 👏"),
 ]
 REVIEWS = [r for r in REVIEWS if "Yeray" not in r[3]]
+# These two describe window cleaning in Ipswich, which Carlos no longer offers, so they stay off the site.
+REVIEWS = [r for r in REVIEWS if r[0] not in ("Laura H.", "Alan C.")]
 
 SERVICES = [
  # key, page, nav label, title, short blurb, form value

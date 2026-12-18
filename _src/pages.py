@@ -124,7 +124,7 @@ def home():
        ("Every type of render", "K-Rend, silicone, monocouche, acrylic, painted render and pebble dash.")],
       "job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits",
       btn=("render-cleaning.html", "Render cleaning"), photo_cls="pure-photo-natural")}
-{reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses in Felixstowe, Woodbridge and beyond. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Joylie B."), [r for r in REVIEWS if r[0] not in ("Joylie B.", "Laura H.", "Alan C.")][:9])}
+{reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses in Felixstowe, Woodbridge and beyond. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Joylie B."), [r for r in REVIEWS if r[0] != "Joylie B."][:9])}
 {gallery()}
 {steps()}
 {areas_section()}
@@ -453,7 +453,7 @@ def privacy():
     </div>
 
     <h2>Who we are</h2>
-    <p>{esc(NAME)} cleans windows, gutters, fascias, conservatories, render and solar panels for homes and businesses around Felixstowe, Woodbridge, Ipswich and Colchester, from Felixstowe. We are responsible for the information described on this page.</p>
+    <p>{esc(NAME)} cleans windows, gutters, fascias, conservatories, render and solar panels for homes and businesses around Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester, with gutters in Ipswich and render cleaning further afield. We are based in Felixstowe. We are responsible for the information described on this page.</p>
     <p>You can reach us at <a href="mailto:{EMAIL}">{EMAIL}</a> or on <a href="tel:{TEL}">{PHONE}</a>.</p>
 
     <h2>When you ask for a quote</h2>
