@@ -159,16 +159,17 @@ def home_mockup():
             <li class="collage-tile collage-{k}"><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 900px) 50vw, 300px", lazy=False)}<span class="collage-label">{label}<span aria-hidden="true"> →</span></span></a></li>''' for k, href, label, img, alt in tiles)
     TILES = [("window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole", "Regular rounds or one-off cleans, frames and sills included"),
              ("gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before and after clearing", "Gutters emptied and downpipes unblocked"),
-             ("gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning gutters and fascias on a brick house", "Washed back to clean white"),
-             ("conservatory-cleaning.html", "Conservatories", "job-back-garden", "Glass doors and windows at the back of a family home", "Roofs, glass and frames, without walking on them"),
-             ("render-cleaning.html", "Render cleaning", "job-render-before-after", "Render before and after a soft wash", "Algae and black mould soft washed away")]
+             ("gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-reach", "Reaching awkward gutters above a porch roof", "Washed back to clean white"),
+             ("conservatory-cleaning.html", "Conservatories", "job-conservatory-ba", "A conservatory roof before and after cleaning", "Roofs, glass and frames, without walking on them"),
+             ("render-cleaning.html", "Render cleaning", "job-render-clean", "Render before and after a soft wash", "Algae and black mould soft washed away"),
+             ("commercial-window-cleaning.html", "Commercial", "job-woodyard", "Carlos cleaning the windows of a café and flats", "Holiday lets, gyms, shops and letting agents")]
     s = head("index.html", title, desc, "page-index", [business_schema(), faq_schema(faqs)])
     s += header()
     s += f'''
   <main id="main">
     <!-- ============ HERO: full-width photo ============ -->
     <section class="hero hero-photo-bg" id="top" aria-labelledby="hero-title">
-      {picture("job-pole-house", [], 0, 0, "", "100vw", "hero-bg", lazy=False)}
+      {picture("job-carlos-red-door", [], 0, 0, "", "100vw", "hero-bg", lazy=False)}
       <div class="wrap">
         <div class="cover">
           <p class="hero-brand"><img src="images/yv-logo-white.png" alt="" width="323" height="400"><span>Y &amp; V <span>Window Cleaning</span></span></p>
@@ -632,6 +633,12 @@ home(); services(); towns(); reviews(); faq_page(); contact(); notfound(); priva
 import build as _b
 os.makedirs(os.path.join(OUT, "mockup"), exist_ok=True)
 _real_write = _b.write
+AUTUMN_CARD = """<aside class="season-card">
+          <h3>Autumn is the time to book</h3>
+          <p>Once the leaves are down, a clear keeps rainwater flowing through the winter instead of spilling down your walls.</p>"""
+SEASON_CARD = """<aside class="season-card" data-season data-winter-h="Winter is the time to book" data-winter-p="With the leaves down, a clear now keeps rainwater flowing through the wet months instead of spilling down your walls.">
+          <h3 data-season-h>Book a clear once a year</h3>
+          <p data-season-p>Most homes need their gutters cleared once a year, and twice if they sit under trees. Book any time and Carlos will fit you in on his next visit to your area.</p>"""
 def _mock_write(name, content):
     if name.endswith(".xml") or name.endswith(".txt") or name.startswith(".") or name == "404.html": return
     c = content.replace('<script src="js/analytics.js', '<script data-off src="js/analytics.js')
@@ -639,6 +646,9 @@ def _mock_write(name, content):
     c = c.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex, nofollow">', 1)
     c = re.sub(r'(?<=[\s",(])(css|js|images|assets)/', r'../\1/', c)
     c = c.replace('="favicon.ico"', '="../favicon.ico"')
+    # Seasonal gutter card: an all-year line by default, swapped to winter wording by js/main.js (Nov to Jan).
+    c = c.replace(AUTUMN_CARD, SEASON_CARD)
+    c = c.replace("ideally after the autumn leaves are down", "ideally once the leaves have dropped")
     _real_write(os.path.join("mockup", name), c)
 _b.write = _mock_write
 MOCK["on"] = True

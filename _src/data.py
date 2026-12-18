@@ -118,7 +118,29 @@ MAP_SKIP = {"colchester"}  # too far west to sit on the map; mentioned underneat
 IPSWICH = ("ipswich", "Ipswich", 52.059, 1.155, "IP1 to IP4")
 
 # Job photos from Carlos's Google profile: name -> (width, height, generated widths)
-PHOTOS = {"job-gutter-vac": [765, 1020, [320, 480, 640, 765]], "job-gutter-before-after": [1020, 1020, [320, 480, 640, 800, 1020]], "job-render-before-after": [1275, 1020, [320, 480, 640, 800, 1024, 1275]], "job-render-clean": [1275, 665, [320, 480, 640, 800, 1024, 1275]], "job-van": [1360, 765, [320, 480, 640, 800, 1024, 1280, 1360]], "job-pole-sky": [1055, 1020, [320, 480, 640, 800, 1024, 1055]], "job-flats": [855, 1020, [320, 480, 640, 800, 855]], "job-pole-house": [765, 1020, [320, 480, 640, 765]], "job-back-garden": [1360, 1020, [320, 480, 640, 800, 1024, 1280, 1360]], "job-pole-townhouse": [765, 1020, [320, 480, 640, 765]], "job-lego": [636, 635, [320, 480, 636]], "bark-2021": [406, 380, [320, 406]]}
+PHOTOS = {"job-gutter-vac": [765, 1020, [320, 480, 640, 765]], "job-gutter-before-after": [1020, 1020, [320, 480, 640, 800, 1020]], "job-render-before-after": [1275, 1020, [320, 480, 640, 800, 1024, 1275]], "job-render-clean": [1275, 665, [320, 480, 640, 800, 1024, 1275]], "job-van": [1360, 765, [320, 480, 640, 800, 1024, 1280, 1360]], "job-pole-sky": [1055, 1020, [320, 480, 640, 800, 1024, 1055]], "job-flats": [855, 1020, [320, 480, 640, 800, 855]], "job-pole-house": [765, 1020, [320, 480, 640, 765]], "job-back-garden": [1360, 1020, [320, 480, 640, 800, 1024, 1280, 1360]], "job-pole-townhouse": [765, 1020, [320, 480, 640, 765]], "job-lego": [636, 635, [320, 480, 636]], "bark-2021": [406, 380, [320, 406]],
+    # Carlos's newer photos (Dec 2026), used on the /mockup/ preview only for now.
+    "job-carlos-red-door": [1600, 1200, [320, 480, 640, 800, 1024, 1280, 1600]], "job-woodyard": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
+    "job-gutter-plants": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-gutter-reach": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
+    "job-conservatory-ba": [1200, 1200, [320, 480, 640, 800, 1024, 1200]], "job-gutter-grass-ba": [640, 635, [320, 480, 640]],
+    "job-office-glass": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-highrise": [1200, 1600, [320, 480, 640, 800, 1024, 1200]]}
 
 # Set by pages.py while it writes the /mockup/ preview: swaps in the photos and homepage under review.
 MOCK = {"on": False}
+# Mock-up only: a photo is swapped by its alt text, so each spot on a page gets its own replacement.
+MOCK_SWAP = {
+    "Render on a house gable before and after a soft wash, cleaned in two visits": ("job-render-clean", "Render on a house gable before and after a soft wash, cleaned in two visits"),
+    "Render on a house gable before and after a soft wash": ("job-render-clean", "Render on a house gable before and after a soft wash"),
+    "Cleaning windows on a four-storey block of flats with a water-fed pole": ("job-woodyard", "Carlos cleaning the upstairs windows of a café and flats with a water-fed pole"),
+    "Windows on a three-storey house cleaned with a water-fed pole": ("job-office-glass", "Cleaning the glass front of an office building with a water-fed pole"),
+    "Clearing gutters from the ground with a gutter vac": ("job-gutter-reach", "Reaching awkward gutters above a porch roof with a gutter vac"),
+    "Glass doors and windows cleaned at the back of a family home": ("job-conservatory-ba", "A conservatory roof ridge green with algae before cleaning, and bright white afterwards"),
+}
+MOCK_GALLERY = [
+    ("job-gutter-plants", "Plants pulled out of a blocked gutter"),
+    ("job-gutter-grass-ba", "A gutter full of grass and moss before and after clearing"),
+    ("job-highrise", "Cleaning the windows of a seven-storey block with a water-fed pole"),
+    ("job-pole-townhouse", "A three-storey townhouse, every window cleaned with a water-fed pole"),
+    ("job-van", "The Y & V Window Cleaning van out on the round"),
+    ("job-lego", "The smallest member of the team, on the ladder"),
+]

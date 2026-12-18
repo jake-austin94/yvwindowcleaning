@@ -895,3 +895,14 @@
     });
   }
 })();
+
+/* Seasonal wording: cards marked data-season show their winter text from November to January. */
+(function () {
+  var m = new Date().getMonth();
+  if (m !== 10 && m !== 11 && m !== 0) return;
+  document.querySelectorAll("[data-season]").forEach(function (el) {
+    var h = el.querySelector("[data-season-h]"), p = el.querySelector("[data-season-p]");
+    if (h && el.dataset.winterH) h.textContent = el.dataset.winterH;
+    if (p && el.dataset.winterP) p.textContent = el.dataset.winterP;
+  });
+})();
