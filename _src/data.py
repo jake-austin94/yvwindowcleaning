@@ -123,10 +123,13 @@ PHOTOS = {"job-gutter-vac": [765, 1020, [320, 480, 640, 765]], "job-gutter-befor
     "job-carlos-red-door": [1600, 1200, [320, 480, 640, 800, 1024, 1280, 1600]], "job-woodyard": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
     "job-gutter-plants": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-gutter-reach": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
     "job-conservatory-ba": [1200, 1200, [320, 480, 640, 800, 1024, 1200]], "job-gutter-grass-ba": [640, 635, [320, 480, 640]],
-    "job-office-glass": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-highrise": [1200, 1600, [320, 480, 640, 800, 1024, 1200]]}
+    "job-office-glass": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-highrise": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
+    "job-conservatory-main": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-gutters-main": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
+    "job-solar-main": [1600, 934, [320, 480, 640, 800, 1024, 1280, 1600]]}
 
 # Carlos's newer photos (Dec 2026) replace older ones, matched by alt text so each spot gets its own photo.
 PHOTO_SWAP = {
+    "A carbon water-fed pole reaching up against a blue sky": ("job-solar-main", "A row of solar panels on a roof, cleaned and gleaming in the sun"),
     "Render on a house gable before and after a soft wash, cleaned in two visits": ("job-render-clean", "Render on a house gable before and after a soft wash, cleaned in two visits"),
     "Render on a house gable before and after a soft wash": ("job-render-clean", "Render on a house gable before and after a soft wash"),
     "Cleaning windows on a four-storey block of flats with a water-fed pole": ("job-woodyard", "Carlos cleaning the upstairs windows of a café and flats with a water-fed pole"),
