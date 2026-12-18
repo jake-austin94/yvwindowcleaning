@@ -73,9 +73,9 @@ def home():
     collage = "".join(f'''
             <li class="collage-tile collage-{k}"><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 900px) 50vw, 300px", lazy=False)}<span class="collage-label">{label}<span aria-hidden="true"> →</span></span></a></li>''' for k, href, label, img, alt in tiles)
     TILES = [("window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole", "Regular rounds or one-off cleans, frames and sills included"),
-             ("gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before and after clearing", "Gutters emptied and downpipes unblocked"),
+             ("gutter-cleaning.html", "Gutter cleaning", "job-gutters-main", "A gutter full of leaves waiting to be cleared", "Gutters emptied and downpipes unblocked"),
              ("gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-reach", "Reaching awkward gutters above a porch roof", "Washed back to clean white"),
-             ("conservatory-cleaning.html", "Conservatories", "job-conservatory-ba", "A conservatory roof before and after cleaning", "Roofs, glass and frames, without walking on them"),
+             ("conservatory-cleaning.html", "Conservatories", "job-conservatory-main", "A clean white conservatory roof with sparkling glass", "Roofs, glass and frames, without walking on them"),
              ("render-cleaning.html", "Render cleaning", "job-render-clean", "Render before and after a soft wash", "Algae and black mould soft washed away"),
              ("commercial-window-cleaning.html", "Commercial", "job-woodyard", "Carlos cleaning the windows of a café and flats", "Holiday lets, gyms, shops and letting agents")]
     s = head("index.html", title, desc, "page-index", [business_schema(), faq_schema(faqs)])
@@ -114,7 +114,7 @@ def home():
     <!-- ============ BLUE BAND ============ -->
     <section class="blue-band" aria-labelledby="band-title">
       <div class="wrap band-grid">
-        <h2 id="band-title">Felixstowe’s window cleaner for over 10 years</h2>
+        <h2 id="band-title">Your local Felixstowe window cleaner</h2>
         <ul role="list">
           <li>Regular rounds in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester</li>
           <li>Every window cleaned with a water-fed pole and pure water</li>
