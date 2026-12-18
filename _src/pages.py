@@ -114,8 +114,9 @@ def home():
     <!-- ============ BLUE BAND ============ -->
     <section class="blue-band" aria-labelledby="band-title">
       <div class="wrap band-grid">
-        <h2 id="band-title">Felixstowe’s window cleaner for over 10 years</h2>
+        <h2 id="band-title">Your local Felixstowe window cleaner</h2>
         <ul role="list">
+          <li>Over 10 years’ experience in the trade</li>
           <li>Regular rounds in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester</li>
           <li>Every window cleaned with a water-fed pole and pure water</li>
           <li>Gutters in Ipswich too, and render cleaning up to an hour away</li>
