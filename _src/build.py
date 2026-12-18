@@ -32,6 +32,7 @@ def icon(key, cls="key-symbol"):
     return f'<svg class="{cls}" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">{ICONS[key]}</g></svg>'
 
 def picture(name, widths, w, h, alt, sizes, cls="", lazy=True, maxw=None):
+    if MOCK["on"] and name == "job-render-before-after": name = "job-render-clean"
     if name in PHOTOS: w, h, widths = PHOTOS[name]
     ws = [x for x in widths]
     webp = ", ".join(f"images/{name}-{x}.webp {x}w" for x in ws)

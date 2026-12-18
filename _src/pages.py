@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Writes every page of the Y & V site. Usage: python3 -I pages.py OUTPUT_DIR"""
-import os, sys
+import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import *
 
@@ -105,6 +105,127 @@ def home():
     </section>
 
 {proof()}
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="services-title">What we clean</h2>
+          <p>Most customers start with their windows and add the rest when it needs doing. Tick anything you’d like priced and it goes straight onto your quote.</p>
+        </div>
+        <div class="key-panel">
+          <ul class="key key-links" role="list">{keys}
+          </ul>
+        </div>
+      </div>
+    </section>
+{pure("render", "Green or black render? It can look new again.",
+      "Algae, black mould and lichen take hold on render all along the Suffolk and Essex coast. Carlos soft washes it off with low pressure and a biocide that kills the growth at the root, so the walls stay clean for years, not weeks.",
+      [("No high pressure", "Soft washing won’t blow out silicone render, crack paint or force water behind the walls."),
+       ("Kills it at the root", "The treatment keeps working after the visit, so the wall often looks better still a few weeks later."),
+       ("Every type of render", "K-Rend, silicone, monocouche, acrylic, painted render and pebble dash.")],
+      "job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits",
+      btn=("render-cleaning.html", "Render cleaning"), photo_cls="pure-photo-natural")}
+{reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses in Felixstowe, Woodbridge and beyond. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Joylie B."), [r for r in REVIEWS if r[0] != "Joylie B."][:9])}
+{gallery()}
+{steps()}
+{areas_section()}
+{faq_section(faqs)}
+{quote_section("Home page", checked="windows")}  </main>
+'''
+    s += footer()
+    write("index.html", s)
+
+def home_mockup():
+    keys = ""
+    for i, s in enumerate(SERVICES):
+        keys += f'''
+          <li class="key-row{" key-lead" if i == 0 else ""}">
+            {icon(s[0])}
+            <div class="key-text">
+              <h3>{s[3]}</h3>
+              <p>{s[4]}</p>
+              <a class="key-more" href="{s[1]}">Find out more<span aria-hidden="true"> →</span></a>
+            </div>
+            <button type="button" class="key-add" data-service="{s[5]}" aria-pressed="{"true" if i == 0 else "false"}"><span class="key-box" aria-hidden="true"></span><span class="key-add-label">{"On my quote" if i == 0 else "Add to my quote"}</span></button>
+          </li>'''
+    faqs = FAQ_GENERAL + [FAQ_RENDER[1]]
+    title = "Window, Gutter &amp; Render Cleaning Felixstowe &amp; Woodbridge | Y &amp; V Window Cleaning"
+    desc = f"Y & V Window Cleaning: windows, gutters, fascias, conservatories and render cleaned in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes."
+    tiles = [("windows", "window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole"),
+             ("gutters", "gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before clearing, and clean afterwards"),
+             ("fascias", "gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning the gutters and fascias of a brick house from the ground"),
+             ("conservatory", "conservatory-cleaning.html", "Conservatories", "job-back-garden", "Glass doors and windows at the back of a family home"),
+             ("render", "render-cleaning.html", "Render cleaning", "job-render-before-after", "Render on a house gable before and after a soft wash")]
+    collage = "".join(f'''
+            <li class="collage-tile collage-{k}"><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 900px) 50vw, 300px", lazy=False)}<span class="collage-label">{label}<span aria-hidden="true"> →</span></span></a></li>''' for k, href, label, img, alt in tiles)
+    TILES = [("window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole", "Regular rounds or one-off cleans, frames and sills included"),
+             ("gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before and after clearing", "Gutters emptied and downpipes unblocked"),
+             ("gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning gutters and fascias on a brick house", "Washed back to clean white"),
+             ("conservatory-cleaning.html", "Conservatories", "job-back-garden", "Glass doors and windows at the back of a family home", "Roofs, glass and frames, without walking on them"),
+             ("render-cleaning.html", "Render cleaning", "job-render-before-after", "Render before and after a soft wash", "Algae and black mould soft washed away")]
+    s = head("index.html", title, desc, "page-index", [business_schema(), faq_schema(faqs)])
+    s += header()
+    s += f'''
+  <main id="main">
+    <!-- ============ HERO: full-width photo ============ -->
+    <section class="hero hero-photo-bg" id="top" aria-labelledby="hero-title">
+      {picture("job-pole-house", [], 0, 0, "", "100vw", "hero-bg", lazy=False)}
+      <div class="wrap">
+        <div class="cover">
+          <p class="hero-brand"><img src="images/yv-logo-white.png" alt="" width="323" height="400"><span>Y &amp; V <span>Window Cleaning</span></span></p>
+          <h1 id="hero-title">Window, gutter &amp; render cleaning you can rely on</h1>
+          <p class="hero-towns">Felixstowe | Woodbridge | Martlesham | Kesgrave | Colchester</p>
+          <p class="lede">Windows, gutters, fascias, conservatories and render, cleaned for homes and businesses by Carlos and the Y &amp; V van. A text the night before every visit, and you pay by bank transfer.</p>
+          <p class="hero-trust">{STARS} 5.0 from {REVIEW_COUNT} Google reviews | 10+ years in the trade | Bark Certificate of Excellence</p>
+          <div class="cover-actions" data-hero-actions>
+            <a class="btn btn-ink btn-lg" href="#quote">Request your free quote</a>
+            <a class="btn btn-line btn-lg" href="tel:{TEL}">Call or text {PHONE}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BADGE STRIP ============ -->
+    <section class="badge-strip" aria-label="Why customers trust Y &amp; V">
+      <ul class="wrap" role="list">
+        <li><span class="badge-big">5.0</span>{STARS}<span>Google, {REVIEW_COUNT} reviews</span></li>
+        <li>{picture("bark-2021", [], 0, 0, "Bark 2021 Certificate of Excellence", "56px", "badge-img")}<span>Bark Certificate of Excellence</span></li>
+        <li><span class="badge-big">10+</span><span>years in the trade</span></li>
+        <li><span class="badge-icon" aria-hidden="true">✉</span><span>A text the night before</span></li>
+        <li><span class="badge-icon" aria-hidden="true">£</span><span>Pay by bank transfer</span></li>
+      </ul>
+    </section>
+
+    <!-- ============ BLUE BAND ============ -->
+    <section class="blue-band" aria-labelledby="band-title">
+      <div class="wrap band-grid">
+        <h2 id="band-title">Felixstowe’s window cleaner for over 10 years</h2>
+        <ul role="list">
+          <li>Regular rounds in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester</li>
+          <li>Every window cleaned with a water-fed pole and pure water</li>
+          <li>Gutters in Ipswich too, and render cleaning up to an hour away</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ SERVICE TILES ============ -->
+    <nav class="tiles" aria-label="Our services">
+      <ul role="list">{"".join(f'''
+        <li><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 700px) 100vw, 20vw")}<span class="tile-box"><span class="tile-title">{label}</span><span class="tile-text">{blurb}</span><span class="tile-more">Read more</span></span></a></li>''' for href, label, img, alt, blurb in TILES)}
+      </ul>
+    </nav>
+
+    <section class="section section-tight postcode-band" aria-label="Check your postcode">
+      <div class="wrap">
+          <form class="check" data-check novalidate>
+            <label class="check-label" for="c-postcode">Is your home in our area?</label>
+            <div class="check-row">
+              <input id="c-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. IP11 7AB" aria-describedby="c-result">
+              <button class="btn btn-ink" type="submit">Check</button>
+            </div>
+            <p class="check-result" id="c-result" data-check-result aria-live="polite"></p>
+          </form>
+      </div>
+    </section>
     <section class="section services" id="services" aria-labelledby="services-title">
       <div class="wrap">
         <div class="section-head">
@@ -500,8 +621,29 @@ def extras():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for p in pages: sm += f"  <url><loc>{BASE}{p}</loc><lastmod>2026-12-18</lastmod></url>\n"
     write("sitemap.xml", sm + "</urlset>\n")
-    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /mockup/\n\nSitemap: {BASE}sitemap.xml\n")
     write(".nojekyll", "")
 
 home(); services(); towns(); reviews(); faq_page(); contact(); notfound(); privacy(); extras()
+
+# ================================================================= /mockup/ preview
+# The proposed homepage (and cleaned-up render photo) under /mockup/, hidden from search
+# and unlinked, so Jake and Carlos can look at it on the real address before it goes live.
+import build as _b
+os.makedirs(os.path.join(OUT, "mockup"), exist_ok=True)
+_real_write = _b.write
+def _mock_write(name, content):
+    if name.endswith(".xml") or name.endswith(".txt") or name.startswith(".") or name == "404.html": return
+    c = content.replace('<script src="js/analytics.js', '<script data-off src="js/analytics.js')
+    c = re.sub(r'<script data-off src="js/analytics.js[^>]*></script>\n?', '', c)
+    c = c.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex, nofollow">', 1)
+    c = re.sub(r'(?<=[\s",(])(css|js|images|assets)/', r'../\1/', c)
+    c = c.replace('="favicon.ico"', '="../favicon.ico"')
+    _real_write(os.path.join("mockup", name), c)
+_b.write = _mock_write
+MOCK["on"] = True
+globals()["write"] = _mock_write
+home_mockup(); services(); towns(); reviews(); faq_page(); contact(); privacy()
+_b.write = _real_write
+
 print("built", len([f for f in os.listdir(OUT) if f.endswith(".html")]), "pages")

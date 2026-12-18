@@ -535,8 +535,8 @@
   var statusEl = document.querySelector("[data-form-status]");
   var submitBtn = document.querySelector("[data-submit]");
   var ENDPOINT = "https://foner.app.n8n.cloud/webhook/yv-contact-form-5c2e81b4";
-  // Preview copy: the form checks everything but sends nothing. Only localhost is treated as a preview.
-  var PREVIEW = /^localhost$|^127\./.test(location.hostname);
+  // Preview copy: the form checks everything but sends nothing, on localhost and on the hidden /mockup/ pages.
+  var PREVIEW = /^localhost$|^127\./.test(location.hostname) || /\/mockup\//.test(location.pathname);
   var loadedAt = Date.now();
 
   // Where each service is covered. Anything outside gets a gentle note, never a block:
