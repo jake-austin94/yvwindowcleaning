@@ -4,24 +4,26 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from build import *
 
-AREA_LINE = "Felixstowe, Ipswich, Woodbridge, Kesgrave, the villages in between and Colchester"
+AREA_LINE = "Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester"
+WIN_AREA = "Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester"
+GUT_AREA = "Felixstowe, Woodbridge, Ipswich, Martlesham, Kesgrave and Colchester"
 
 # ================================================================= FAQs
 FAQ_GENERAL = [
- ("Do you need to be home?", "No. As long as Yeray can get to the windows, and through a side gate if there is one, you don’t need to be in. You get a text the night before so you can leave the gate unlocked."),
+ ("Do you need to be home?", "No. As long as Carlos can get to the windows, and through a side gate if there is one, you don’t need to be in. You get a text the night before so you can leave the gate unlocked."),
  ("How do I pay?", "By bank transfer after the clean, so there’s no need to have cash ready."),
- ("How often should windows be cleaned?", "Most homes go for every four or eight weeks. Homes near the coast in Felixstowe and the Trimleys often prefer four, because salt spray builds up faster."),
- ("Do you give prices over the phone?", "Usually, yes. Send a photo or describe the house and Yeray can often give you a price straight away. Bigger or unusual jobs get a quick visit first, free of charge."),
+ ("How often should windows be cleaned?", "Most customers are on a regular round, cleaned every few weeks. How often depends on the area and your home, so Carlos will suggest what suits you when he quotes. One-off cleans are fine too."),
+ ("Do you give prices over the phone?", "Usually, yes. Text or WhatsApp a photo, or describe the house, and Carlos can often give you a price straight away. Bigger or unusual jobs get a quick visit first, free of charge."),
 ]
 FAQ_WINDOWS = [
  ("Do you clean the frames and sills too?", "Yes. Frames and sills are wiped on every visit, not just the glass."),
- ("What if I’m not happy with the clean?", "Tell Yeray and he’ll come back and put it right. Customers mention this in their reviews."),
+ ("What if I’m not happy with the clean?", "Tell Carlos and he’ll come back and put it right."),
 ] + FAQ_GENERAL[:3]
 FAQ_GUTTERS = [
  ("How often should gutters be cleared?", "At least once a year for most homes, ideally after the autumn leaves are down. Homes near trees may need it twice."),
  ("Can you clear a blocked downpipe?", "Yes. Blocked downpipes and gutter outlets are cleared as part of the job."),
  ("Do you clean fascias and soffits too?", "Yes. Fascias, soffits and the outside of the gutters can be washed at the same visit, so the whole roofline looks clean."),
- ("Can I see the results?", "Yes. Ask for before and after photos and Yeray will send them over."),
+ ("Can I see the results?", "Yes. Ask for before and after photos and Carlos will send them over."),
 ]
 FAQ_CONS = [
  ("Can you clean a polycarbonate roof?", "Yes. Polycarbonate and glass conservatory roofs are cleaned gently, without walking on them, to clear moss, algae and dirt."),
@@ -41,7 +43,7 @@ FAQ_SOLAR = [
  ("How often should solar panels be cleaned?", "Once or twice a year suits most homes. Panels near the coast or under trees may need it more often."),
 ]
 FAQ_COMM = [
- ("Do you clean shops and offices?", "Yes. Shop fronts, offices, schools, holiday lets and rental properties, on a regular schedule or as a one-off."),
+ ("What kind of businesses do you clean for?", "Holiday lets, gyms, letting agents and local businesses, on a regular schedule or as a one-off."),
  ("Can you look after several properties?", "Yes. Landlords and letting agents can have every property on one round, cleaned before inspections or between tenants."),
  ("How do invoices work?", "Businesses get an invoice after each clean and pay by bank transfer."),
 ]
@@ -61,19 +63,26 @@ def home():
             <button type="button" class="key-add" data-service="{s[5]}" aria-pressed="{"true" if i == 0 else "false"}"><span class="key-box" aria-hidden="true"></span><span class="key-add-label">{"On my quote" if i == 0 else "Add to my quote"}</span></button>
           </li>'''
     faqs = FAQ_GENERAL + [FAQ_RENDER[1]]
-    title = "Window Cleaner Felixstowe &amp; Ipswich | Y &amp; V Window Cleaning"
-    desc = f"Window, gutter, fascia, conservatory and render cleaning in Felixstowe, Ipswich, Woodbridge, Kesgrave and Colchester. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes."
+    title = "Window, Gutter &amp; Render Cleaning Felixstowe &amp; Woodbridge | Y &amp; V Window Cleaning"
+    desc = f"Y & V Window Cleaning: windows, gutters, fascias, conservatories and render cleaned in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes."
+    tiles = [("windows", "window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole"),
+             ("gutters", "gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before clearing, and clean afterwards"),
+             ("fascias", "gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning the gutters and fascias of a brick house from the ground"),
+             ("conservatory", "conservatory-cleaning.html", "Conservatories", "job-back-garden", "Glass doors and windows at the back of a family home"),
+             ("render", "render-cleaning.html", "Render cleaning", "job-render-before-after", "Render on a house gable before and after a soft wash")]
+    collage = "".join(f'''
+            <li class="collage-tile collage-{k}"><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 900px) 50vw, 300px", lazy=False)}<span class="collage-label">{label}<span aria-hidden="true"> →</span></span></a></li>''' for k, href, label, img, alt in tiles)
     s = head("index.html", title, desc, "page-index", [business_schema(), faq_schema(faqs)])
     s += header()
     s += f'''
   <main id="main">
     <!-- ============ HERO ============ -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
+    <section class="hero hero-home" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="cover">
-          <p class="eyebrow">Window cleaning in Felixstowe, Ipswich &amp; Woodbridge</p>
-          <h1 id="hero-title">Sparkling windows, without the hassle.</h1>
-          <p class="lede">Yeray cleans windows, gutters, fascias, conservatories and render for homes and businesses across {AREA_LINE}. You get a text the night before, and you pay by bank transfer.</p>
+          <p class="hero-brand"><img src="images/yv-logo-white.png" alt="" width="323" height="400"><span>Y &amp; V <span>Window Cleaning</span></span></p>
+          <h1 id="hero-title">Your home, cleaned from the roof line down.</h1>
+          <p class="lede">Windows, gutters, fascias, conservatories and render, cleaned for homes and businesses in {AREA_LINE}. Choose a service to see what’s included, or check we cover your postcode.</p>
 
           <form class="check" data-check novalidate>
             <label class="check-label" for="c-postcode">Is your home in our area?</label>
@@ -86,21 +95,12 @@ def home():
 
           {cover_actions()}
           {cover_note()}
-
-          <p class="cover-places">Felixstowe · Ipswich · Woodbridge · Kesgrave · Martlesham · the Trimleys and the surrounding villages</p>
         </div>
 
-        <figure class="hero-window" data-window>
-          {arch_window(interactive=True)}
-
-          <figcaption class="window-caption" data-window-caption aria-live="polite">
-            <span data-caption-text>Run your cursor over the glass to clean it.</span>
-            <button type="button" class="link-button" data-finish hidden>let Yeray do it</button>
-            <span class="window-reset">
-              <button type="button" class="btn btn-line btn-sm" data-dirty hidden>Make it dirty again</button>
-            </span>
-          </figcaption>
-        </figure>
+        <nav class="collage" aria-label="Our services">
+          <ul role="list">{collage}
+          </ul>
+        </nav>
       </div>
     </section>
 
@@ -118,13 +118,13 @@ def home():
       </div>
     </section>
 {pure("render", "Green or black render? It can look new again.",
-      "Algae, black mould and lichen take hold on render all along the Suffolk coast. Yeray soft washes it off with low pressure and a biocide that kills the growth at the root, so the walls stay clean for years, not weeks.",
+      "Algae, black mould and lichen take hold on render all along the Suffolk and Essex coast. Carlos soft washes it off with low pressure and a biocide that kills the growth at the root, so the walls stay clean for years, not weeks.",
       [("No high pressure", "Soft washing won’t blow out silicone render, crack paint or force water behind the walls."),
        ("Kills it at the root", "The treatment keeps working after the visit, so the wall often looks better still a few weeks later."),
        ("Every type of render", "K-Rend, silicone, monocouche, acrylic, painted render and pebble dash.")],
       "job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits",
       btn=("render-cleaning.html", "Render cleaning"), photo_cls="pure-photo-natural")}
-{reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses across Ipswich, Felixstowe and Woodbridge. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Lily S."), pick(n=3))}
+{reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses in Felixstowe, Woodbridge and beyond. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Joylie B."), [r for r in REVIEWS if r[0] not in ("Joylie B.", "Laura H.", "Alan C.")][:9])}
 {gallery()}
 {steps()}
 {areas_section()}
@@ -135,7 +135,7 @@ def home():
     write("index.html", s)
 
 # ================================================================= SERVICE PAGES
-def service_page(key, crumb, title, desc, h1, lede, inc, card, middle, faqs, rev_title, rev_tag, lead=None):
+def service_page(key, crumb, title, desc, h1, lede, inc, card, middle, faqs, rev_title, rev_tag, lead=None, figure=None, areas=None):
     sv = next(x for x in SERVICES if x[0] == key)
     page = sv[1]
     revs = pick(rev_tag, n=5) if rev_tag else pick(n=5)
@@ -143,11 +143,11 @@ def service_page(key, crumb, title, desc, h1, lede, inc, card, middle, faqs, rev
     lead = lead or revs[0]
     rest = [r for r in revs if r != lead][:3]
     svc_schema = {"@context": "https://schema.org", "@type": "Service", "name": html.unescape(sv[3]), "serviceType": html.unescape(sv[3]), "url": BASE + page,
-                  "description": desc, "provider": {"@id": BASE + "#business"}, "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS] + [{"@type": "City", "name": "Colchester"}]}
+                  "description": desc, "provider": {"@id": BASE + "#business"}, "areaServed": areas or [{"@type": "City", "name": t[1]} for t in TOWNS]}
     s = head(page, title, desc, f"page-{key}", [crumbs_schema(html.unescape(crumb), page), svc_schema, faq_schema(faqs)])
     s += header(page)
     s += "\n  <main id=\"main\">\n"
-    s += page_hero(crumb, h1, lede)
+    s += page_hero(crumb, h1, lede, figure=figure)
     s += proof()
     s += included(*inc, *card)
     s += middle
@@ -161,66 +161,70 @@ def service_page(key, crumb, title, desc, h1, lede, inc, card, middle, faqs, rev
 
 def services():
     service_page("windows", "Window cleaning",
-      "Window Cleaning Felixstowe, Ipswich &amp; Woodbridge | Y &amp; V",
-      f"Regular and one-off window cleaning in Felixstowe, Ipswich, Woodbridge and Kesgrave. Frames and sills every visit, text the night before. 5.0 from {REVIEW_COUNT} reviews.",
-      "Window cleaning in Felixstowe, Ipswich &amp; Woodbridge",
-      "A regular round every four or eight weeks, or a one-off before a viewing, an inspection or a special occasion. Glass, frames and sills are cleaned every visit, and you get a text the night before.",
-      ("What’s included", ["Glass cleaned streak free, inside the frame edges", "Frames and sills wiped every visit", "Doors and glass panels included", "Upstairs windows from the ground with a water-fed pole", "A text the night before, so you can leave the gate open", "Pay by bank transfer afterwards"]),
-      ("Before a viewing or inspection?", "Short-notice cleans are often possible, especially around Martlesham, Kesgrave and Ipswich. Call or WhatsApp and ask.", "Ask about a one-off clean"),
-      pure("pure-water", "Pure water, no smears", "Upstairs windows are cleaned from the ground with a water-fed pole and purified water. With nothing left in the water to dry on the glass, windows dry clear without streaks or spots.",
+      "Window Cleaning Felixstowe &amp; Woodbridge | Y &amp; V Window Cleaning",
+      f"Regular and one-off window cleaning in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester. Frames and sills every visit, a text the night before. 5.0 from {REVIEW_COUNT} reviews.",
+      "Window cleaning in Felixstowe &amp; Woodbridge",
+      f"A regular window cleaning service in {WIN_AREA}, or a one-off before a viewing, an inspection or a special occasion. Glass, frames and sills are cleaned every visit, and you get a text the night before.",
+      ("What’s included", ["Glass cleaned streak free, inside the frame edges", "Frames and sills wiped every visit", "Doors and glass panels included", "All windows cleaned with a water-fed pole", "A text the night before, so you can leave the gate open", "Pay by bank transfer afterwards"]),
+      ("Before a viewing or inspection?", "Short-notice cleans are often possible, especially in Felixstowe, Martlesham and Kesgrave. Call, text or WhatsApp and ask.", "Ask about a one-off clean"),
+      pure("pure-water", "Pure water, no smears", "Every window, upstairs and down, is cleaned with a water-fed pole and purified water. With nothing left in the water to dry on the glass, windows dry clear without streaks or spots.",
            [("Safer than ladders", "No ladders against your walls or in your flower beds for most homes."),
             ("Bay windows and balconies", "Bay windows and windows behind Juliet balconies are reached easily from the ground."),
-            ("Put right if needed", "If a window isn’t right, Yeray comes back and cleans it again.")],
-           "job-pole-house", "Cleaning upstairs windows from the ground with a water-fed pole", photo_cls="pure-photo-tall"),
-      FAQ_WINDOWS, "What customers say about their windows", "windows", lead=SIMON)
+            ("Put right if needed", "If a window isn’t right, Carlos comes back and cleans it again.")],
+           "job-pole-house", "Cleaning windows with a water-fed pole", photo_cls="pure-photo-tall"),
+      FAQ_WINDOWS, "What customers say about their windows", "windows", lead=JOYLIE, figure=window_figure())
 
     service_page("commercial", "Commercial",
-      "Commercial Window Cleaning Ipswich &amp; Felixstowe | Y &amp; V",
-      "Window cleaning for shops, offices, schools, holiday lets and rental properties in Ipswich, Felixstowe and Woodbridge. Regular schedules and invoices.",
-      "Commercial window cleaning in Ipswich, Felixstowe &amp; Woodbridge",
-      "Shop fronts, offices, schools, holiday lets and rental portfolios kept clean on a schedule that suits you, with an invoice after every visit.",
-      ("Who we work for", ["Shops and shop fronts", "Offices and business units", "Schools and community buildings", "Holiday lets and Airbnbs between guests", "Landlords and letting agents, before inspections", "Museums and heritage buildings"]),
+      "Commercial Window Cleaning Felixstowe &amp; Woodbridge | Y &amp; V",
+      "Window cleaning for holiday lets, gyms, letting agents and local businesses in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester. Regular schedules and invoices.",
+      "Commercial window cleaning in Felixstowe &amp; Woodbridge",
+      "Holiday lets, gyms, rental properties and business premises kept clean on a schedule that suits you, with an invoice after every visit.",
+      ("Who we work for", ["Holiday lets, including a large luxury let", "Gyms and leisure premises", "Letting agents and landlords, before inspections", "Shops, offices and business units", "Heritage buildings, like the Woodbridge Tide Mill Museum", "Gutters, fascias and render on the same visit"]),
       ("Looking after several properties?", "Put every property on one round and get one point of contact, with cleans timed around tenancies and inspections.", "Ask about a schedule"),
-      pure("schedule", "Set up for businesses", "Cleans are booked weekly, every four weeks, every eight weeks or one-off, at a time that suits your opening hours, and you get an invoice after each visit.",
-           [("Heritage buildings too", "Yeray has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum."),
-            ("Before inspections", "Landlords and agents can have homes cleaned just before an inspection or a new tenancy."),
+      pure("schedule", "Set up for businesses", "Cleans are booked on a regular schedule or as a one-off, at a time that suits your opening hours or changeover days, and you get an invoice after each visit.",
+           [("Heritage buildings too", "Carlos has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum."),
+            ("Holiday lets", "Glass cleaned between guests, so every stay starts with a clear view."),
             ("Gutters and fascias as well", "Add gutter clearing, fascias or render cleaning to the same visit.")],
-           "job-flats", "Clearing the gutters on a four-storey block of flats from the ground with a gutter vac", photo_cls="pure-photo-tall"),
-      FAQ_COMM, "What business customers say", None)
+           "job-pole-townhouse", "Top-floor windows reached from the ground with a water-fed pole", photo_cls="pure-photo-tall"),
+      FAQ_COMM, "What business customers say", None,
+      figure=hero_photo("job-flats", "Cleaning a four-storey block of flats from the ground with a water-fed pole"))
 
     service_page("gutters", "Gutters &amp; fascias",
-      "Gutter Cleaning Felixstowe &amp; Ipswich | Fascias &amp; Soffits | Y &amp; V",
-      "Gutter clearing, downpipe unblocking and fascia and soffit cleaning in Felixstowe, Ipswich, Woodbridge and Kesgrave. Before and after photos on request.",
-      "Gutter, fascia &amp; soffit cleaning in Felixstowe, Ipswich &amp; Woodbridge",
-      "Blocked gutters overflow, cause damp and stain your walls. Yeray clears them out, unblocks the downpipes, then washes fascias, soffits and the outside of the gutters back to clean white.",
+      "Gutter Cleaning Felixstowe, Woodbridge &amp; Ipswich | Fascias &amp; Soffits | Y &amp; V",
+      "Gutter clearing, downpipe unblocking and fascia and soffit cleaning in Felixstowe, Woodbridge, Ipswich, Martlesham, Kesgrave and Colchester. Before and after photos on request.",
+      "Gutter, fascia &amp; soffit cleaning in Felixstowe, Woodbridge &amp; Ipswich",
+      "Blocked gutters overflow, cause damp and stain your walls. Carlos clears them out, unblocks the downpipes, then washes fascias, soffits and the outside of the gutters back to clean white.",
       ("What’s included", ["Gutters emptied of leaves, moss and silt", "Downpipes and outlets checked and unblocked", "Fascias and soffits washed", "Outside of the gutters cleaned back to white", "Before and after photos on request", "The mess cleared up afterwards"]),
       ("Autumn is the time to book", "Once the leaves are down, a clear keeps rainwater flowing through the winter instead of spilling down your walls.", "Book a gutter clear"),
       pure("signs", "Signs your gutters need clearing", "Most homes need a clear once a year. These are the signs it’s overdue.",
            [("Overflowing in the rain", "Water spilling over the edge instead of running to the downpipe."),
             ("Plants and moss", "Grass, weeds or moss growing out of the gutter."),
             ("Damp walls", "Stains, damp patches or green streaks on the walls below.")],
-           "job-gutter-before-after", "A gutter full of leaves and moss before clearing, and the same gutter clean afterwards", photo_cls="pure-photo-natural"),
-      FAQ_GUTTERS, "What customers say about their gutters", "gutters")
+           "job-gutter-vac", "Clearing gutters from the ground with a gutter vac", photo_cls="pure-photo-tall"),
+      FAQ_GUTTERS, "What customers say about their gutters", "gutters",
+      figure=hero_photo("job-gutter-before-after", "A gutter full of leaves and moss before clearing, and the same gutter clean afterwards"),
+      areas=[{"@type": "City", "name": t[1]} for t in TOWNS] + [{"@type": "City", "name": "Ipswich"}])
 
     service_page("conservatory", "Conservatories",
-      "Conservatory Cleaning Ipswich &amp; Felixstowe | Roof &amp; Glass | Y &amp; V",
-      "Conservatory roof, glass and frame cleaning in Ipswich, Felixstowe, Woodbridge and Kesgrave. Moss, algae and bird mess removed safely.",
-      "Conservatory cleaning in Ipswich, Felixstowe &amp; Woodbridge",
-      "A green or grubby conservatory roof lets in less light and spoils the view. Yeray cleans the roof, glass and frames, glass or polycarbonate, so it feels like a bright room again.",
+      "Conservatory Cleaning Felixstowe &amp; Woodbridge | Roof &amp; Glass | Y &amp; V",
+      "Conservatory roof, glass and frame cleaning in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester. Moss, algae and bird mess removed safely.",
+      "Conservatory cleaning in Felixstowe &amp; Woodbridge",
+      "A green or grubby conservatory roof lets in less light and spoils the view. Carlos cleans the roof, glass and frames, glass or polycarbonate, so it feels like a bright room again.",
       ("What’s included", ["Glass or polycarbonate roof cleaned", "Moss, algae and bird mess removed", "Roof gutters and finials cleaned", "All glass and uPVC frames washed", "Nobody walks on your roof", "Add your windows on the same visit"]),
       ("Under trees?", "Conservatories under trees go green fastest. A clean once or twice a year keeps on top of it.", "Get a conservatory price"),
       pure("light", "Let the light back in", "Algae and dirt on a conservatory roof filter the light and make the room feel dull. A proper clean lifts the whole space.",
            [("Gentle on roofs", "Soft brushes and pure water, so polycarbonate isn’t scratched or cracked."),
             ("Frames back to white", "uPVC frames and roof bars are cleaned, not just the glass."),
             ("One visit", "Combine it with your windows, gutters and fascias in a single visit.")],
-           "job-back-garden", "Windows and patio doors cleaned at the back of a family home"),
-      FAQ_CONS, "What customers say", None)
+           "job-van", "The Y &amp; V Window Cleaning van out on a job"),
+      FAQ_CONS, "What customers say", None,
+      figure=hero_photo("job-back-garden", "Glass doors and windows cleaned at the back of a family home"))
 
     service_page("render", "Render cleaning",
-      "Render Cleaning Felixstowe, Ipswich &amp; Woodbridge | Soft Wash | Y &amp; V",
-      "Render cleaning in Felixstowe, Ipswich, Woodbridge and Kesgrave. Soft washing removes algae, black mould and lichen from K-Rend, silicone, monocouche and painted render.",
-      "Render cleaning in Felixstowe, Ipswich &amp; Woodbridge",
-      "Green algae, black mould and lichen make render look tired fast, especially near the coast. Yeray soft washes it away with low pressure and a biocide that kills the growth at the root, so your walls look new again and stay that way.",
+      "Render Cleaning Suffolk &amp; Essex | Felixstowe, Ipswich, Woodbridge | Soft Wash | Y &amp; V",
+      "Render cleaning across Suffolk and north Essex, up to an hour from Felixstowe: Ipswich, Woodbridge, Stowmarket, Colchester and more. Soft washing removes algae, black mould and lichen.",
+      "Render cleaning across Suffolk &amp; north Essex",
+      "Green algae, black mould and lichen make render look tired fast, especially near the coast. Carlos soft washes it away with low pressure and a biocide that kills the growth at the root. Render cleaning covers up to an hour from Felixstowe: along the A14, up the A12 past Woodbridge and down the A12 into Essex.",
       ("What’s included", ["A look at your render to choose the right treatment", "Plants, windows and doors protected first", "Low-pressure soft wash, never a jet wash", "Biocide that kills algae, mould and lichen at the root", "A thorough rinse of windows, sills and paths", "Before and after photos"]),
       ("Selling or letting?", "Clean render is one of the quickest ways to lift kerb appeal before photos go online or a viewing.", "Get a render price"),
       pure("soft-wash", "Why render is soft washed, not jet washed",
@@ -228,45 +232,61 @@ def services():
            [("K-Rend and silicone", "Thin-coat silicone and K-Rend are treated gently so the finish and colour stay intact."),
             ("Monocouche and painted render", "Coloured through-render and painted sand and cement render are cleaned without stripping."),
             ("Pebble dash", "Pebble dash and textured finishes are cleaned right into the surface.")],
-           "job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits", photo_cls="pure-photo-natural", sub="Signs your render needs cleaning",
+           "job-van", "The Y &amp; V Window Cleaning van out on a job", sub="Signs your render needs cleaning",
            sub_ticks=["Green patches, especially on north-facing walls", "Black spots or streaks under sills and gutters", "Orange or grey lichen spreading across the wall", "Render that looks darker than when it was new"]),
-      FAQ_RENDER, "What customers say", None)
+      FAQ_RENDER, "What customers say", None,
+      figure=hero_photo("job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits"),
+      areas=[{"@type": "City", "name": t[1]} for t in TOWNS] + [{"@type": "City", "name": "Ipswich"}, {"@type": "AdministrativeArea", "name": "Suffolk"}, {"@type": "AdministrativeArea", "name": "Essex"}])
 
     service_page("solar", "Solar panels",
-      "Solar Panel Cleaning Ipswich &amp; Felixstowe | Y &amp; V Window Cleaning",
-      "Solar panel cleaning in Ipswich, Felixstowe, Woodbridge and Kesgrave. Pure water and soft brushes remove dirt, salt and bird mess safely.",
-      "Solar panel cleaning in Ipswich, Felixstowe &amp; Woodbridge",
-      "Dirt, salt film from the sea air and bird mess sit on your panels and cut the light reaching them. Yeray cleans them with pure water and a soft brush, with no detergents left behind.",
+      "Solar Panel Cleaning Felixstowe &amp; Woodbridge | Y &amp; V Window Cleaning",
+      "Solar panel cleaning in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester. Pure water and soft brushes remove dirt, salt and bird mess safely.",
+      "Solar panel cleaning in Felixstowe &amp; Woodbridge",
+      "Dirt, salt film from the sea air and bird mess sit on your panels and cut the light reaching them. Carlos cleans them with pure water and a soft brush, with no detergents left behind.",
       ("What’s included", ["Panels cleaned with purified water", "Soft brush, no detergents or chemicals", "Bird mess and lichen removed", "Frames and edges cleaned", "Cleaned from the ground where possible", "Add your windows on the same visit"]),
       ("Near the coast?", "Panels in Felixstowe, Walton and the Trimleys pick up salt film faster, so they benefit from a clean more often.", "Get a solar panel price"),
       pure("pure-solar", "Clean panels, nothing left behind", "Purified water leaves nothing on the glass to dry into spots, so panels are left completely clear.",
            [("No chemicals", "Nothing that could harm the panel coating or void a warranty."),
             ("Gentle", "Soft brushes designed for solar glass."),
             ("Combined visits", "Clean the panels, windows and gutters in a single visit.")],
-           "job-pole-sky", "A carbon water-fed pole extended up against a blue sky", photo_cls="pure-photo-natural"),
-      FAQ_SOLAR, "What customers say", None)
+           "job-pole-townhouse", "A water-fed pole reaching the top of a three-storey house", photo_cls="pure-photo-tall"),
+      FAQ_SOLAR, "What customers say", None,
+      figure=hero_photo("job-pole-sky", "A carbon water-fed pole reaching up against a blue sky"))
 
 # ================================================================= TOWN PAGES
-def towns():
-    for slug, name, lat, lon, district, intro, local in TOWNS:
+def town_page(slug, name, district, intro, local, kind="windows"):
+    if kind == "windows":
         page = f"window-cleaning-{slug}.html"
         title = f"Window Cleaner {name} | Gutters, Render &amp; Conservatories | Y &amp; V"
-        desc = f"Window cleaning in {name} ({district}): windows, gutters, fascias, conservatories, render and solar panels. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes from Yeray."
-        svc_schema = {"@context": "https://schema.org", "@type": "Service", "name": f"Window cleaning in {name}", "serviceType": "Window cleaning",
-                      "url": BASE + page, "provider": {"@id": BASE + "#business"}, "areaServed": {"@type": "Place", "name": name}}
-        faqs = [(f"Do you cover all of {name}?", f"Yes. Yeray covers all of {name} ({district}) and the surrounding area from his base at Martlesham Heath."),
-                (f"How much is window cleaning in {name}?", "It depends on the size of the house and how many windows there are. Send a photo or fill in the form and you’ll get a price, usually the same day.")] + FAQ_GENERAL[:2]
-        cards = "".join(f'''
-          <li class="who-card">{icon(s[0], "who-icon")}<h3><a href="{s[1]}">{s[3]}</a></h3><p>{s[4]}</p></li>''' for s in SERVICES)
-        s = head(page, title, desc, "page-town", [crumbs_schema(f"{name}", page), svc_schema, faq_schema(faqs)])
-        s += header()
-        s += "\n  <main id=\"main\">\n"
-        s += page_hero(name, f"Window cleaner in {name}", intro)
-        s += proof()
-        s += f'''    <section class="section who" id="services" aria-labelledby="who-title">
+        desc = f"Window cleaning in {name} ({district}): windows, gutters, fascias, conservatories, render and solar panels. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes from Carlos."
+        h1 = f"Window cleaner in {name}"
+        svc = SERVICES
+        faqs = [(f"Do you cover all of {name}?", f"Yes. {name} ({district}) is on Carlos’s regular round."),
+                (f"How much is window cleaning in {name}?", "It depends on the size of the house and how many windows there are. Text a photo or fill in the form and you’ll get a price, usually the same day.")] + FAQ_GENERAL[:2]
+        stype = "Window cleaning"
+    else:
+        page = f"gutter-cleaning-{slug}.html"
+        title = f"Gutter &amp; Render Cleaning {name} | Fascias &amp; Soffits | Y &amp; V"
+        desc = f"Gutter clearing, fascia and soffit cleaning and render soft washing in {name} ({district}). 5.0 from {REVIEW_COUNT} Google reviews. Free quotes from Carlos."
+        h1 = f"Gutter &amp; render cleaning in {name}"
+        svc = [x for x in SERVICES if x[0] in ("gutters", "render")]
+        faqs = [(f"Do you clean windows in {name}?", f"Not at the moment. Window cleaning rounds are in {WIN_AREA}. Gutters, fascias, soffits and render are covered in {name}."),
+                (f"How much is gutter cleaning in {name}?", "It depends on the length of guttering and the height of the house. Text a photo or fill in the form and you’ll get a price, usually the same day.")] + [FAQ_RENDER[1], FAQ_GUTTERS[1]]
+        stype = "Gutter cleaning"
+    svc_schema = {"@context": "https://schema.org", "@type": "Service", "name": f"{stype} in {name}", "serviceType": stype,
+                  "url": BASE + page, "provider": {"@id": BASE + "#business"}, "areaServed": {"@type": "Place", "name": name}}
+    cards = "".join(f'''
+          <li class="who-card">{icon(x[0], "who-icon")}<h3><a href="{x[1]}">{x[3]}</a></h3><p>{x[4]}</p></li>''' for x in svc)
+    s = head(page, title, desc, "page-town", [crumbs_schema(f"{name}", page), svc_schema, faq_schema(faqs)])
+    s += header()
+    s += "\n  <main id=\"main\">\n"
+    fig = None if kind == "windows" else hero_photo("job-gutter-vac", "Clearing gutters from the ground with a gutter vac")
+    s += page_hero(name, h1, intro, figure=fig)
+    s += proof()
+    s += f'''    <section class="section who" id="services" aria-labelledby="who-title">
       <div class="wrap">
         <div class="section-head">
-          <h2 id="who-title">What Yeray cleans in {name}</h2>
+          <h2 id="who-title">What Carlos cleans in {name}</h2>
           <p>{local}</p>
         </div>
         <ul class="who-grid" role="list">{cards}
@@ -274,14 +294,22 @@ def towns():
       </div>
     </section>
 '''
-        lead = next(r for r in REVIEWS if r[0] == "Lily S.") if slug not in ("ipswich", "felixstowe") else next(r for r in REVIEWS if r[0] == ("Laura H." if slug == "ipswich" else "F.O.G."))
-        s += reviews_section("What local customers say", f"Rated 5.0 from {REVIEW_COUNT} Google reviews across Ipswich, Felixstowe and Woodbridge.", lead, [r for r in pick(n=5) if r != lead][:3])
-        s += steps()
-        s += areas_section(f"{name} is one of the areas Yeray covers from Martlesham Heath. These are the others.", "Other areas we cover", current=slug)
-        s += faq_section(faqs)
-        s += quote_section(f"{name} page", checked="windows", copy=f"Tell us about your home in {name} and what you’d like cleaned. Yeray will get back to you with a price, from photos or a quick visit. There’s no obligation.")
-        s += "  </main>\n" + footer()
-        write(page, s)
+    lead_name = {"ipswich": "Paul G.", "felixstowe": "F.O.G."}.get(slug, "Lily S.")
+    lead = next(r for r in REVIEWS if r[0] == lead_name)
+    s += reviews_section("What local customers say", f"Rated 5.0 from {REVIEW_COUNT} Google reviews.", lead, [r for r in pick(n=5) if r != lead][:3])
+    s += steps()
+    s += areas_section(f"{name} is one of the areas Carlos covers. These are the others.", "Other areas we cover", current=slug)
+    s += faq_section(faqs)
+    s += quote_section(f"{name} page", checked="windows" if kind == "windows" else "gutters", copy=f"Tell us about your home in {name} and what you’d like cleaned. Carlos will get back to you with a price, from photos or a quick visit. There’s no obligation.")
+    s += "  </main>\n" + footer()
+    write(page, s)
+
+def towns():
+    for slug, name, lat, lon, district, intro, local in TOWNS:
+        town_page(slug, name, district, intro, local)
+    town_page("ipswich", "Ipswich", IPSWICH[4],
+        "Window cleaning rounds don’t run in Ipswich, but gutters, fascias, soffits and render are covered across the town, from Victorian terraces around Christchurch Park to the newer estates at Ravenswood.",
+        "Blocked gutters cleared and downpipes unblocked, fascias and soffits washed back to white, and green or black render soft washed clean.", kind="gutters")
 
 # ================================================================= REVIEWS
 def reviews():
@@ -291,7 +319,7 @@ def reviews():
         chips += f'<button type="button" class="filter-chip" data-filter="{t}" aria-pressed="false">{l} <span>{counts[t]}</span></button>'
     wall = "".join(review_li(r, card=True) for r in REVIEWS)
     title = f"Reviews | 5.0 from {REVIEW_COUNT} Google Reviews | Y &amp; V Window Cleaning"
-    desc = f"Read what customers in Ipswich, Felixstowe and Woodbridge say about Y & V Window Cleaning. Rated 5.0 from {REVIEW_COUNT} Google reviews."
+    desc = f"Read what customers in Felixstowe, Woodbridge and beyond say about Y & V Window Cleaning. Rated 5.0 from {REVIEW_COUNT} Google reviews."
     s = head("reviews.html", title, desc, "page-reviews", [crumbs_schema("Reviews", "reviews.html")])
     s += header("reviews.html")
     s += f'''
@@ -301,7 +329,7 @@ def reviews():
         <div>
           <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Reviews</p>
           <h1 id="page-title">Customer reviews</h1>
-          <p class="lede">A selection of what customers around Ipswich, Felixstowe and Woodbridge have said on Google, word for word. You can read all {REVIEW_COUNT} on Google.</p>
+          <p class="lede">A selection of what customers around Felixstowe, Woodbridge and beyond have said on Google, word for word. You can read all {REVIEW_COUNT} on Google.</p>
           <div class="cover-actions" data-hero-actions>
             <a class="btn btn-ink btn-lg" href="#quote">Get a free quote</a>
             <a class="btn btn-line btn-lg" href="{GMAPS}" target="_blank" rel="noopener">See them on Google</a>
@@ -354,7 +382,7 @@ def faq_page():
         </div>'''
     uniq = list(dict(allq).items())
     jump = "".join(f'<li><a href="#{g}">{n}</a></li>' for g, n, _ in groups)
-    s = head("faq.html", "Questions &amp; Answers | Y &amp; V Window Cleaning", "Answers about window, gutter, conservatory, render and solar panel cleaning around Ipswich, Felixstowe and Woodbridge, plus how booking and payment work.", "page-faq", [crumbs_schema("FAQs", "faq.html"), faq_schema(uniq)])
+    s = head("faq.html", "Questions &amp; Answers | Y &amp; V Window Cleaning", "Answers about window, gutter, conservatory, render and solar panel cleaning around Felixstowe and Woodbridge, plus how booking and payment work.", "page-faq", [crumbs_schema("FAQs", "faq.html"), faq_schema(uniq)])
     s += header()
     s += f'''
   <main id="main">
@@ -362,7 +390,7 @@ def faq_page():
       <div class="wrap">
         <p class="crumbs"><a href="index.html">Home</a> <span aria-hidden="true">/</span> FAQs</p>
         <h1 id="page-title">Questions and answers</h1>
-        <p class="lede">Everything people usually ask about windows, gutters, conservatories, render, solar panels and booking. Can’t see yours? Call {PHONE}.</p>
+        <p class="lede">Everything people usually ask about windows, gutters, conservatories, render, solar panels and booking. Can’t see yours? Call or text {PHONE}.</p>
         <ul class="faq-jump" role="list" data-hero-actions>{jump}</ul>
       </div>
     </section>
@@ -390,19 +418,19 @@ def simple_hero(crumb, h1, lede, actions):
 '''
 
 def contact():
-    s = head("contact.html", "Contact &amp; Free Quote | Y &amp; V Window Cleaning", f"Get a free window, gutter, conservatory or render cleaning quote in Ipswich, Felixstowe or Woodbridge. Call or WhatsApp {PHONE}, or email Yeray.", "page-contact", [crumbs_schema("Contact", "contact.html")])
+    s = head("contact.html", "Contact &amp; Free Quote | Y &amp; V Window Cleaning", f"Get a free window, gutter, conservatory or render cleaning quote in Felixstowe, Woodbridge, Martlesham, Kesgrave or Colchester. Call or text {PHONE}.", "page-contact", [crumbs_schema("Contact", "contact.html")])
     s += header("contact.html")
     s += "\n  <main id=\"main\">\n" + simple_hero("Contact", "Get a free quote",
-        f'Tell us a little about your home or building and Yeray will get back to you with a price. Prefer to talk? Call or WhatsApp <a href="tel:{TEL}">{PHONE}</a>, or email <a href="mailto:{EMAIL}">{EMAIL}</a>.',
-        f'<a class="btn btn-ink btn-lg" href="tel:{TEL}">Call {PHONE}</a>\n          <a class="btn btn-line btn-lg" href="{WA}" target="_blank" rel="noopener">WhatsApp Yeray</a>')
-    s += quote_section("Contact page", checked="windows", title="Send us the details", copy="Tick what you need and tell us about the property. Yeray can quote from photos or pop round to have a look, with no obligation.")
+        f'Tell us a little about your home or building and Carlos will get back to you with a price. Prefer to talk? Call or text <a href="tel:{TEL}">{PHONE}</a>, which is how Carlos keeps in touch with customers. WhatsApp is fine for a first message too.',
+        f'<a class="btn btn-ink btn-lg" href="tel:{TEL}">Call or text {PHONE}</a>\n          <a class="btn btn-line btn-lg" href="{WA}" target="_blank" rel="noopener">WhatsApp Carlos</a>')
+    s += quote_section("Contact page", checked="windows", title="Send us the details", copy="Tick what you need and tell us about the property. Carlos can quote from photos or pop round to have a look, with no obligation.")
     s += "  </main>\n" + footer()
     write("contact.html", s)
 
 def notfound():
     s = head("404.html", "Page not found | Y &amp; V Window Cleaning", "That page couldn’t be found.", "page-404", robots="noindex")
     s += header()
-    s += "\n  <main id=\"main\">\n" + simple_hero(None, "We couldn’t find that page", f"It may have moved. Head back to the home page, ask for a quote, or call Yeray on {PHONE}.",
+    s += "\n  <main id=\"main\">\n" + simple_hero(None, "We couldn’t find that page", f"It may have moved. Head back to the home page, ask for a quote, or call or text Carlos on {PHONE}.",
         '<a class="btn btn-ink btn-lg" href="index.html">Go to the home page</a>\n          <a class="btn btn-line btn-lg" href="contact.html">Get a free quote</a>')
     s += quote_section("404 page") + "  </main>\n" + footer()
     s = s.replace('href="index.html"', 'href="/yvwindowcleaning/index.html"')  # 404 can be served from any path
@@ -425,7 +453,7 @@ def privacy():
     </div>
 
     <h2>Who we are</h2>
-    <p>{esc(NAME)} cleans windows, gutters, fascias, conservatories, render and solar panels for homes and businesses around Felixstowe, Ipswich, Woodbridge and Colchester, from Martlesham Heath. We are responsible for the information described on this page.</p>
+    <p>{esc(NAME)} cleans windows, gutters, fascias, conservatories, render and solar panels for homes and businesses around Felixstowe, Woodbridge, Ipswich and Colchester, from Felixstowe. We are responsible for the information described on this page.</p>
     <p>You can reach us at <a href="mailto:{EMAIL}">{EMAIL}</a> or on <a href="tel:{TEL}">{PHONE}</a>.</p>
 
     <h2>When you ask for a quote</h2>
@@ -468,9 +496,9 @@ def privacy():
 
 def extras():
     pages = ["", "window-cleaning.html", "commercial-window-cleaning.html", "gutter-cleaning.html", "conservatory-cleaning.html", "render-cleaning.html",
-             "solar-panels.html", "reviews.html", "faq.html", "contact.html", "privacy.html"] + [f"window-cleaning-{t[0]}.html" for t in TOWNS]
+             "solar-panels.html", "reviews.html", "faq.html", "contact.html", "privacy.html", "gutter-cleaning-ipswich.html"] + [f"window-cleaning-{t[0]}.html" for t in TOWNS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for p in pages: sm += f"  <url><loc>{BASE}{p}</loc><lastmod>2026-12-14</lastmod></url>\n"
+    for p in pages: sm += f"  <url><loc>{BASE}{p}</loc><lastmod>2026-12-18</lastmod></url>\n"
     write("sitemap.xml", sm + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
     write(".nojekyll", "")

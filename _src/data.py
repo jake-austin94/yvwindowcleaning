@@ -9,9 +9,9 @@ GMAPS = "https://www.google.com/maps?cid=6921421867341435876"
 REVIEW_COUNT = 110
 INSTAGRAM = "https://www.instagram.com/yvwindowcleaning/"
 HOURS = "Monday to Friday, 9am to 5pm"
-HOME = (52.0620, 1.2739)  # Martlesham Heath
+HOME = (51.963, 1.351)  # Felixstowe, where Carlos is based
 
-# Real Google reviews (5 star, local, none naming anyone other than Yeray), text verbatim.
+# Real Google reviews (5 star, local), text verbatim. Customers know him as Carlos, so reviews naming him by his other name are left out.
 # (name, year, tags, text)
 REVIEWS = [
  ("Karl M.", 2026, "windows", "Very professional, friendly and fast. I would highly recommend Y & V Window Cleaning"),
@@ -62,58 +62,54 @@ REVIEWS = [
  ("Charlie C.", 2024, "", "Did a tricky job well - thanks"),
  ("Monika K.", 2024, "", "Very professional service, done a great job 👏"),
 ]
-# Joylie's review names Carlos: drop it (Jake: name only Yeray).
-REVIEWS = [r for r in REVIEWS if "Carlos" not in r[3]]
+REVIEWS = [r for r in REVIEWS if "Yeray" not in r[3]]
 
 SERVICES = [
  # key, page, nav label, title, short blurb, form value
  ("windows", "window-cleaning.html", "Windows", "Window cleaning", "Regular or one-off cleans for houses, bungalows and flats. Glass, frames and sills done every visit, with a text the night before.", "Window cleaning"),
- ("commercial", "commercial-window-cleaning.html", "Commercial", "Commercial window cleaning", "Shops, offices, schools, holiday lets and rental portfolios on a schedule that suits you.", "Commercial window cleaning"),
+ ("commercial", "commercial-window-cleaning.html", "Commercial", "Commercial window cleaning", "Holiday lets, gyms, letting agents and local businesses on a schedule that suits you.", "Commercial window cleaning"),
  ("gutters", "gutter-cleaning.html", "Gutters", "Gutters, fascias &amp; soffits", "Gutters cleared and checked, then fascias and soffits washed back to clean white.", "Gutters, fascias and soffits"),
  ("conservatory", "conservatory-cleaning.html", "Conservatories", "Conservatory cleaning", "Glass, frames and polycarbonate or glass roofs cleaned of moss, algae and bird mess.", "Conservatory cleaning"),
  ("render", "render-cleaning.html", "Render", "Render cleaning", "Green algae, black mould and lichen soft washed off K-Rend, silicone, monocouche and painted render.", "Render cleaning"),
  ("solar", "solar-panels.html", "Solar", "Solar panel cleaning", "Dirt, salt film and bird mess removed with pure water, so your panels work as hard as they can.", "Solar panel cleaning"),
 ]
 
-# Towns: slug, name, lat, lon, district, unique intro, nearby
+# Window cleaning rounds: slug, name, lat, lon, district, unique intro, local detail.
+# Carlos only takes new window work where he already has rounds: Felixstowe (IP11), Woodbridge (IP12),
+# Kesgrave and Martlesham Heath (IP5) and Colchester. Felixstowe first, then Woodbridge.
 TOWNS = [
  ("felixstowe", "Felixstowe", 51.963, 1.351, "IP11",
-  "Felixstowe takes the full force of the North Sea. Salt spray and sand leave a film on glass that ordinary rain never shifts, which is why homes along the seafront and up through Old Felixstowe and Walton tend to need a regular clean more than most.",
-  "Customers have used Yeray at their Felixstowe home and kept him on when they moved to Ipswich, so the round has run between the two for years."),
- ("ipswich", "Ipswich", 52.059, 1.155, "IP1 to IP4",
-  "From Victorian terraces around Christchurch Park to newer estates at Ravenswood and the flats along the Waterfront, Ipswich has every kind of window and gutter there is. Yeray covers the whole town, including Kesgrave and Rushmere on the east side.",
-  "Many of Y &amp; V’s reviews come from Ipswich homes and rentals, some of them going back more than seven years."),
+  "Felixstowe takes the full force of the North Sea. Salt spray and sand leave a film on glass that ordinary rain never shifts, which is why homes along the seafront and up through Old Felixstowe and Walton look their best on a regular clean.",
+  "Carlos is based in Felixstowe, so this is home ground and the busiest round. Homes, holiday lets and businesses all over town are cleaned on the same regular round."),
  ("woodbridge", "Woodbridge", 52.094, 1.318, "IP12",
-  "Woodbridge’s period houses, riverside cottages along the Deben and newer homes out towards Melton all get cleaned on the same round. Tall sash windows and old cast-iron gutters are handled with care.",
-  "Yeray has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum, and some Melton customers have been with him for around six years."),
- ("kesgrave", "Kesgrave", 52.063, 1.233, "IP5",
-  "Kesgrave and Grange Farm are a few minutes from Yeray’s base at Martlesham Heath, so they are some of the easiest places to fit in a regular clean or a quick gutter clear after a storm.",
-  "Modern estates mean lots of uPVC, so fascias, soffits and conservatory roofs that have gone green are some of the most popular jobs here."),
- ("martlesham-heath", "Martlesham Heath", 52.062, 1.274, "IP5",
-  "Y &amp; V Window Cleaning is based at Martlesham Heath, so Martlesham, Martlesham Heath and Brightwell are home ground. Short-notice cleans before a house viewing or an inspection are usually easy to fit in here.",
-  "Bay windows and windows behind Juliet balconies are no trouble with a water-fed pole from the ground."),
- ("trimley-st-martin", "Trimley St Martin", 51.993, 1.318, "IP11",
-  "Trimley St Martin sits between Ipswich and Felixstowe on the A14 side of the peninsula, and is covered on the same days as the Felixstowe round.",
-  "Homes here catch the wind and salt off the estuary, so a regular clean every four to eight weeks keeps glass and frames looking right."),
- ("trimley-st-mary", "Trimley St Mary", 51.979, 1.317, "IP11",
-  "Trimley St Mary, from the village centre down towards the Orwell foreshore, is covered on the same round as Felixstowe and Trimley St Martin.",
-  "Bungalows and family homes here are ideal for a combined window, gutter and fascia clean in one visit."),
+  "Woodbridge’s period houses, riverside cottages along the Deben and newer homes out towards Melton are all on the same round. Tall sash windows and old cast-iron gutters are handled with care.",
+  "Carlos has cleaned the windows and cleared the gutters at the Woodbridge Tide Mill Museum, and some Melton customers have been with him for around six years. Larger country properties in IP12 are welcome too."),
  ("walton", "Walton", 51.970, 1.335, "IP11",
   "Walton, on the north side of Felixstowe, is part of the regular Felixstowe round, so a clean is easy to fit around your week.",
   "Older houses and newer estates alike get frames and sills wiped every visit, not just the glass."),
- ("rushmere-st-andrew", "Rushmere St Andrew", 52.067, 1.208, "IP4 and IP5",
-  "Rushmere St Andrew sits between Ipswich and Kesgrave, right on the route from Yeray’s base, so it is one of the easiest areas to book.",
-  "Large detached homes and bungalows here often add a gutter clear or a conservatory roof clean to their window round."),
- ("nacton", "Nacton", 52.020, 1.237, "IP10",
-  "Nacton and the homes along the Orwell south of the A14 are covered on the way to the Felixstowe round.",
-  "Rural and tree-lined properties mean gutters fill up quickly, so an autumn gutter clear is a popular add-on here."),
- ("bucklesham", "Bucklesham", 52.022, 1.274, "IP10",
-  "Bucklesham and the nearby villages of Levington, Kirton and Brightwell are a short drive from Martlesham Heath and covered regularly.",
-  "Farmhouses and larger rural homes are quoted individually, from photos or a free visit."),
- ("grundisburgh", "Grundisburgh", 52.111, 1.245, "IP13",
-  "Grundisburgh, Burgh and the villages north of Woodbridge are covered from Martlesham Heath, around fifteen minutes away.",
-  "Period cottages and homes around the village green get the same careful clean, with frames, sills and doors included."),
+ ("trimley-st-martin", "Trimley St Martin", 51.993, 1.318, "IP11",
+  "Trimley St Martin, on the A14 side of the peninsula, is covered on the same days as the Felixstowe round.",
+  "Homes here catch the wind and salt off the estuary, so a regular clean keeps glass and frames looking right."),
+ ("trimley-st-mary", "Trimley St Mary", 51.979, 1.317, "IP11",
+  "Trimley St Mary, from the village centre down towards the Orwell foreshore, is covered on the same round as Felixstowe and Trimley St Martin.",
+  "Bungalows and family homes here are ideal for a combined window, gutter and fascia clean in one visit."),
+ ("melton", "Melton", 52.104, 1.338, "IP12",
+  "Melton, just up the Deben from Woodbridge, is covered on the Woodbridge round.",
+  "Some Melton customers have been on the round for around six years, with gutters and fascias added when they need doing."),
+ ("martlesham-heath", "Martlesham Heath", 52.062, 1.274, "IP5",
+  "Martlesham, Martlesham Heath and Brightwell sit between Felixstowe and Woodbridge and are part of the regular round. Short-notice cleans before a house viewing or an inspection are often possible here.",
+  "Bay windows and windows behind Juliet balconies are no trouble with a water-fed pole."),
+ ("kesgrave", "Kesgrave", 52.063, 1.233, "IP5",
+  "Kesgrave and Grange Farm are on the same round as Martlesham Heath, so they are easy places to fit in a regular clean or a quick gutter clear after a storm.",
+  "Modern estates mean lots of uPVC, so fascias, soffits and conservatory roofs that have gone green are some of the most popular jobs here."),
+ ("colchester", "Colchester", 51.889, 0.901, "CO1 to CO4",
+  "Carlos runs a regular window cleaning round in Colchester, so homes across the town can join it with a clean on the same days as their neighbours.",
+  "Gutters, fascias, conservatories and render can be added to the same visit. Render cleaning covers the rest of north Essex too."),
 ]
+MAP_SKIP = {"colchester"}  # too far west to sit on the map; mentioned underneath it instead
 
-# Job photos from Yeray's Google profile: name -> (width, height, generated widths)
+# Ipswich: no window cleaning, but gutters, fascias and render are covered there.
+IPSWICH = ("ipswich", "Ipswich", 52.059, 1.155, "IP1 to IP4")
+
+# Job photos from Carlos's Google profile: name -> (width, height, generated widths)
 PHOTOS = {"job-gutter-vac": [765, 1020, [320, 480, 640, 765]], "job-gutter-before-after": [1020, 1020, [320, 480, 640, 800, 1020]], "job-render-before-after": [1275, 1020, [320, 480, 640, 800, 1024, 1275]], "job-van": [1360, 765, [320, 480, 640, 800, 1024, 1280, 1360]], "job-pole-sky": [1055, 1020, [320, 480, 640, 800, 1024, 1055]], "job-flats": [855, 1020, [320, 480, 640, 800, 855]], "job-pole-house": [765, 1020, [320, 480, 640, 765]], "job-back-garden": [1360, 1020, [320, 480, 640, 800, 1024, 1280, 1360]], "job-pole-townhouse": [765, 1020, [320, 480, 640, 765]], "job-lego": [636, 635, [320, 480, 636]], "bark-2021": [406, 380, [320, 406]]}

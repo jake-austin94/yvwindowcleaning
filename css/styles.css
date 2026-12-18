@@ -983,3 +983,74 @@ h3 { font-weight: 700; font-size: 1.22rem; line-height: 1.3; letter-spacing: -0.
 .gallery-grid img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius); display: block; }
 .gallery-grid figcaption { margin-top: .5rem; font-size: .92rem; color: var(--muted); line-height: 1.4; }
 @media (max-width: 700px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; } }
+
+/* =========================================================
+   December 2026 feedback: business name, service collage, service photos
+   ========================================================= */
+/* Show the business name beside the logo */
+.brand .brand-text { position: static !important; width: auto; height: auto; overflow: visible; clip: auto; }
+.brand { gap: .6rem; }
+.brand-name { font-size: 1.35rem; color: var(--navy-800); }
+.brand-sub { color: var(--blue); font-weight: 700; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
+.footer-brand .brand-name { color: #fff; font-size: 1.6rem; }
+.footer-brand .brand-sub { color: var(--sky); }
+@media (max-width: 1440px) { .site-nav ul { gap: 1rem; } .site-nav a { font-size: .94rem; } }
+
+/* Home hero: business name, then a collage of the services */
+.hero-brand { display: flex; align-items: center; gap: .9rem; margin-bottom: 1.4rem; color: #fff; }
+.hero-brand img { height: 64px; width: auto; }
+.hero-brand > span { font-weight: 800; font-size: clamp(1.7rem, 3vw, 2.3rem); letter-spacing: -.02em; line-height: 1; }
+.hero-brand > span span { display: block; margin-top: .35rem; font-size: .42em; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--sky); }
+.hero-home .cover h1 { max-width: 14ch; }
+.hero-home .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+
+.collage ul {
+  list-style: none; display: grid; gap: .75rem;
+  grid-template-columns: 1.15fr 1fr; grid-template-rows: repeat(3, minmax(150px, 1fr));
+  height: clamp(480px, 46vw, 620px);
+}
+.collage-windows { grid-row: 1 / 3; }
+.collage-tile a {
+  position: relative; display: block; height: 100%; overflow: hidden; border-radius: var(--radius);
+  text-decoration: none; color: #fff; box-shadow: 0 18px 36px -18px rgba(2, 10, 22, .7);
+  outline-offset: 4px;
+}
+.collage-tile picture, .collage-tile img { display: block; width: 100%; height: 100%; }
+.collage-tile img { object-fit: cover; transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
+.collage-gutters img { object-position: 50% 35%; }
+.collage-render img { object-position: 50% 30%; }
+.collage-tile a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(7, 26, 46, .85)); }
+.collage-tile a:hover img { transform: scale(1.05); }
+.collage-label { position: absolute; z-index: 1; left: 1rem; right: 1rem; bottom: .85rem; font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; }
+.collage-label span { color: var(--sky); }
+.collage-windows .collage-label { font-size: 1.35rem; }
+@media (max-width: 900px) {
+  .hero-home .hero-grid { grid-template-columns: 1fr; }
+  .collage ul { height: auto; grid-template-columns: 1fr 1fr; grid-template-rows: none; grid-auto-rows: 170px; }
+  .collage-windows { grid-row: span 2; }
+}
+@media (max-width: 520px) {
+  .collage ul { grid-auto-rows: 140px; gap: .5rem; }
+  .collage-label { font-size: .98rem; left: .75rem; bottom: .65rem; }
+  .collage-windows .collage-label { font-size: 1.1rem; }
+  .hero-brand img { height: 52px; }
+}
+
+/* Service pages: a photo of that service instead of the window */
+.hero-photo { margin: 0; justify-self: center; width: 100%; max-width: 520px; }
+.hero-photo img { display: block; width: 100%; height: auto; max-height: 620px; object-fit: cover; border-radius: 22px; box-shadow: 0 30px 50px -20px rgba(2, 10, 22, .65); border: 6px solid #fff; }
+@media (max-width: 900px) { .hero-photo { max-width: 460px; } .hero-photo img { max-height: 420px; } }
+
+/* Area map and list: Ipswich is gutters and render only */
+.a-town-alt circle { fill: #fff; stroke: var(--navy-800); stroke-width: 2.5; stroke-dasharray: 3 3; }
+.a-town-alt text + text { font-size: 13px; font-weight: 600; fill: #5D7189; }
+.town-note { display: block; font-size: .8em; font-weight: 600; color: var(--muted); }
+
+/* Mobile bar now has Call, Text, WhatsApp and Free quote */
+@media (max-width: 900px) {
+  .action-bar { grid-template-columns: 1fr 1fr 1.25fr 1.25fr; gap: .4rem; padding-inline: .5rem; }
+  .action-bar a { font-size: .88rem; gap: .3rem; }
+}
+@media (max-width: 380px) { .action-bar svg { display: none; } }
+.hero-home .cover h1 { max-width: 15ch; font-size: clamp(2.4rem, 4.6vw, 3.9rem); }
+@media (max-width: 420px) { .site-header .brand-name { font-size: 1.15rem; } .site-header .brand-sub { font-size: .66rem; } .site-header .brand-logo { height: 40px; } }
