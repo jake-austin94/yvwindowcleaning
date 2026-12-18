@@ -114,7 +114,7 @@ def home():
     <!-- ============ BLUE BAND ============ -->
     <section class="blue-band" aria-labelledby="band-title">
       <div class="wrap band-grid">
-        <h2 id="band-title">Your local Felixstowe window cleaner</h2>
+        <h2 id="band-title">Your local window cleaner</h2>
         <ul role="list">
           <li>Regular rounds in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester</li>
           <li>Every window cleaned with a water-fed pole and pure water</li>
