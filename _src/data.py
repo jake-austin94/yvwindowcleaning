@@ -15,7 +15,7 @@ HOME = (51.963, 1.351)  # Felixstowe, where Carlos is based
 # (name, year, tags, text)
 REVIEWS = [
  ("Dean J.", 2026, "gutters", "Carlos did a great job cleaning our very full gutters. We will use him again for sure."),
- ("Michelle J.", 2026, "windows", "Carlos is super reliable and always does a great job. Would highly recommend"),
+ ("Michelle J.", 2026, "", "Carlos is super reliable and always does a great job. Would highly recommend"),
  ("Jayne W.", 2026, "gutters", "Carlos always does a great job, he usually cleans our gutters out once a year. Great service and reasonably priced."),
  ("Annette O.", 2025, "", "Fantastic service! Always prompt, tidy and so friendly! Thanks Carlos!"),
  ("Karl M.", 2026, "windows", "Very professional, friendly and fast. I would highly recommend Y & V Window Cleaning"),
