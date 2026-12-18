@@ -17,6 +17,7 @@ STAR = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.6 5.4 5.9
 STARS = '<span class="stars" role="img" aria-label="5 out of 5 stars">' + STAR * 5 + '</span>'
 PHONE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
 MAIL_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17v11h-17Z M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'
+SMS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4Z M8 10.5h.01 M12 10.5h.01 M16 10.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>'
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.6A8 8 0 1 1 8.3 19Z M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.6-2-1-1 .9a4.5 4.5 0 0 1-2.3-2.3l.9-1-1-2Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>'
 
 ICONS = {
@@ -43,8 +44,8 @@ def picture(name, widths, w, h, alt, sizes, cls="", lazy=True, maxw=None):
 
 VAN_W = [320, 480, 640, 800, 1024, 1280, 1600]
 ARCH = "M24 200A176 176 0 0 1 376 200V596H24Z"
-def arch_window(interactive=False, alt="Yeray cleaning upstairs windows with a water-fed pole"):
-    """The arched sash window from the TM site, with Yeray's photo as the view through the glass."""
+def arch_window(interactive=False, alt="Carlos cleaning windows with a water-fed pole"):
+    """The arched sash window from the TM site, with Carlos's photo as the view through the glass."""
     uid = "h" if interactive else "p"
     view = f'''<svg class="window-view" viewBox="-20 0 440 640" preserveAspectRatio="xMidYMid meet" role="img" aria-label="{esc(alt)}">
               <defs><clipPath id="glass-clip-{uid}"><path d="{ARCH}"/></clipPath></defs>
@@ -118,11 +119,11 @@ def business_schema():
      "image": BASE + "images/og-image.jpg", "logo": BASE + "images/icon-512.png",
      "address": {"@type": "PostalAddress", "streetAddress": "The Chase, Martlesham Heath", "addressLocality": "Ipswich", "postalCode": "IP5 3QT", "addressRegion": "Suffolk", "addressCountry": "GB"},
      "geo": {"@type": "GeoCoordinates", "latitude": 52.0620513, "longitude": 1.2738904},
-     "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS] + [{"@type": "City", "name": "Colchester"}, {"@type": "AdministrativeArea", "name": "Essex"}],
+     "areaServed": [{"@type": "City", "name": t[1]} for t in TOWNS] + [{"@type": "City", "name": "Ipswich"}, {"@type": "AdministrativeArea", "name": "Suffolk"}, {"@type": "AdministrativeArea", "name": "Essex"}],
      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "5.0", "reviewCount": str(REVIEW_COUNT)},
      "sameAs": [GMAPS, INSTAGRAM],
      "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "17:00"}],
-     "founder": {"@type": "Person", "name": "Yeray"},
+     "founder": {"@type": "Person", "name": "Carlos"},
      "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Cleaning services", "itemListElement": [
         {"@type": "Offer", "itemOffered": {"@type": "Service", "name": html.unescape(s[3]), "url": BASE + s[1]}} for s in SERVICES]},
     }
@@ -205,13 +206,13 @@ def header(current=None):
 
 def footer():
     svc = "".join(f'<li><a href="{s[1]}">{s[3]}</a></li>' for s in SERVICES)
-    towns = "".join(f'<li><a href="window-cleaning-{t[0]}.html">{t[1]}</a></li>' for t in TOWNS)
+    towns = "".join(f'<li><a href="window-cleaning-{t[0]}.html">{t[1]}</a></li>' for t in TOWNS) + '<li><a href="gutter-cleaning-ipswich.html">Ipswich (gutters &amp; render)</a></li>' 
     return f'''
   <footer class="site-footer">
     <div class="wrap footer-grid footer-grid-4">
       <div class="footer-brand">
         {brand(white=True)}
-        <p>Window, gutter, fascia, conservatory, render and solar panel cleaning from Martlesham Heath, across Felixstowe, Ipswich, Woodbridge and the villages in between, plus Colchester and north Essex.</p>
+        <p>Window, gutter, fascia, conservatory, render and solar panel cleaning from Felixstowe, across Woodbridge, Martlesham, Kesgrave and Colchester. Gutters in Ipswich too, and render cleaning across Suffolk and north Essex.</p>
       </div>
       <div>
         <h2 class="footer-heading">Services</h2>
@@ -224,8 +225,9 @@ def footer():
       <div>
         <h2 class="footer-heading">Get in touch</h2>
         <ul class="footer-links" role="list">
-          <li><a href="tel:{TEL}">{PHONE}</a></li>
-          <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp Yeray</a></li>
+          <li><a href="tel:{TEL}">Call {PHONE}</a></li>
+          <li><a href="sms:{TEL}">Text {PHONE}</a></li>
+          <li><a href="{WA}" target="_blank" rel="noopener">WhatsApp Carlos</a></li>
           <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
           <li><a href="{INSTAGRAM}" target="_blank" rel="noopener">Instagram</a></li>
           <li>{HOURS}</li>
@@ -237,12 +239,13 @@ def footer():
       </div>
     </div>
     <div class="wrap footer-base">
-      <p>&copy; <span data-year>2026</span> {esc(NAME)}. Martlesham Heath, Ipswich, Suffolk.</p>
+      <p>&copy; <span data-year>2026</span> {esc(NAME)}. Felixstowe, Suffolk.</p>
     </div>
   </footer>
 
   <div class="action-bar" data-action-bar>
     <a href="tel:{TEL}">{PHONE_SVG}Call</a>
+    <a href="sms:{TEL}">{SMS_SVG}Text</a>
     <a href="{WA}" target="_blank" rel="noopener">{WA_SVG}WhatsApp</a>
     <a class="action-bar-primary" href="#quote">Free quote</a>
   </div>
@@ -260,14 +263,14 @@ def cover_note():
 def cover_actions(primary="Get a free quote"):
     return f'''<div class="cover-actions" data-hero-actions>
             <a class="btn btn-ink btn-lg" href="#quote">{primary}</a>
-            <a class="btn btn-line btn-lg" href="tel:{TEL}">Call {PHONE}</a>
+            <a class="btn btn-line btn-lg" href="tel:{TEL}">Call or text {PHONE}</a>
           </div>'''
 
 def proof():
     return f'''    <section class="proof" aria-label="Why customers trust Y &amp; V">
       <ul class="wrap proof-list" role="list">
         <li><strong>5.0 on Google</strong><span>from {REVIEW_COUNT} reviews</span></li>
-        <li><strong>A text the night before</strong><span>so you know when Yeray is coming</span></li>
+        <li><strong>A text the night before</strong><span>so you know when Carlos is coming</span></li>
         <li><strong>Pay by bank transfer</strong><span>no need to find cash</span></li>
         <li><strong>10+ years</strong><span>in the trade</span></li>
       </ul>
@@ -308,7 +311,7 @@ def reviews_section(title, sub, lead, rest):
     </section>
 '''
 
-SIMON = next(r for r in REVIEWS if r[0] == "Simon C.")
+JOYLIE = next(r for r in REVIEWS if r[0] == "Joylie B.")
 
 # ---------------------------------------------------------------- shared sections
 def steps():
@@ -322,17 +325,17 @@ def steps():
           <li class="stop">
             <span class="stop-mark" aria-hidden="true">1</span>
             <h3>Ask for a quote</h3>
-            <p>Fill in the form, call, or send Yeray a WhatsApp with a photo of the house and what you need cleaned.</p>
+            <p>Fill in the form, call or text, or send Carlos a WhatsApp with a photo of the house and what you need cleaned.</p>
           </li>
           <li class="stop">
             <span class="stop-mark" aria-hidden="true">2</span>
             <h3>Get your price</h3>
-            <p>Yeray quotes from photos or pops round to have a look. No obligation either way, and the price you’re quoted is the price you pay.</p>
+            <p>Carlos quotes from photos or pops round to have a look. No obligation either way, and the price you’re quoted is the price you pay.</p>
           </li>
           <li class="stop">
             <span class="stop-mark" aria-hidden="true">3</span>
             <h3>Book in</h3>
-            <p>Choose a one-off clean or a regular round every four, six or eight weeks, on a day that suits you.</p>
+            <p>Choose a one-off clean or join the regular round, and Carlos will suggest how often suits your home.</p>
           </li>
           <li class="stop">
             <span class="stop-mark" aria-hidden="true">4</span>
@@ -342,7 +345,7 @@ def steps():
         </ol>
         <div class="steps-cta">
           <a class="btn btn-ink btn-lg" href="#quote">Start with a free quote</a>
-          <p>or call <a href="tel:{TEL}">{PHONE}</a></p>
+          <p>or call or text <a href="tel:{TEL}">{PHONE}</a></p>
         </div>
       </div>
     </section>
@@ -370,7 +373,7 @@ def faq_section(faqs, title="Questions people ask"):
 PROPERTY = ["House or bungalow", "Flat or apartment", "Holiday let or rental", "Shop or business premises", "Office", "School or community building", "Other"]
 
 def quote_section(page_label, checked=None, title="Get a free quote", copy=None):
-    copy = copy or "Tell us a little about your home or building and what you’d like cleaned. Yeray will get back to you with a price, from photos or a quick visit. There’s no obligation."
+    copy = copy or "Tell us a little about your home or building and what you’d like cleaned. Carlos will get back to you with a price, from photos or a quick visit. There’s no obligation."
     chips = "".join(f'<label class="chip"><input type="checkbox" name="services" value="{s[5]}"{" checked" if s[0] == checked else ""}><span>{s[3]}</span></label>' for s in SERVICES)
     opts = "".join(f"<option>{o}</option>" for o in PROPERTY)
     return f'''    <section class="section quote" id="quote" aria-labelledby="quote-title">
@@ -380,8 +383,8 @@ def quote_section(page_label, checked=None, title="Get a free quote", copy=None)
           <p>{copy}</p>
           <div class="direct-contact">
             <p class="direct-label">Rather talk? Lines are open {HOURS}.</p>
-            <a class="direct-link" href="tel:{TEL}">{PHONE_SVG}<span>Call {PHONE}</span></a>
-            <a class="direct-link" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp Yeray</span></a>
+            <a class="direct-link" href="tel:{TEL}">{PHONE_SVG}<span>Call or text {PHONE}</span></a>
+            <a class="direct-link" href="{WA}" target="_blank" rel="noopener">{WA_SVG}<span>WhatsApp Carlos</span></a>
             <a class="direct-link" href="mailto:{EMAIL}">{MAIL_SVG}<span>{EMAIL}</span></a>
           </div>
         </div>
@@ -413,14 +416,14 @@ def quote_section(page_label, checked=None, title="Get a free quote", copy=None)
                 <p class="field-error" id="f-email-error" hidden></p>
               </div>
               <div class="field">
-                <label for="f-phone">Phone <span class="optional">(optional)</span></label>
-                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+                <label for="f-phone">Mobile number</label>
+                <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
                 <p class="field-error" id="f-phone-error" hidden></p>
               </div>
             </div>
             <fieldset class="field">
               <legend>How often?</legend>
-              <div class="chips"><label class="chip"><input type="radio" name="frequency" value="Every 4 weeks"><span>Every 4 weeks</span></label><label class="chip"><input type="radio" name="frequency" value="Every 8 weeks"><span>Every 8 weeks</span></label><label class="chip"><input type="radio" name="frequency" value="One-off"><span>One-off</span></label><label class="chip"><input type="radio" name="frequency" value="Not sure yet"><span>Not sure yet</span></label></div>
+              <div class="chips"><label class="chip"><input type="radio" name="frequency" value="Regular"><span>Regular</span></label><label class="chip"><input type="radio" name="frequency" value="One-off"><span>One-off</span></label><label class="chip"><input type="radio" name="frequency" value="Not sure yet"><span>Not sure yet</span></label></div>
             </fieldset>
             <div class="field-row">
               <div class="field">
@@ -464,8 +467,8 @@ def quote_section(page_label, checked=None, title="Get a free quote", copy=None)
           <div class="quote-success" data-success hidden tabindex="-1">
             <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <h3 data-success-title>Thanks. Your request is in.</h3>
-            <p data-success-body>Yeray will be in touch soon with a price.</p>
-            <p>If it’s urgent, call <a href="tel:{TEL}">{PHONE}</a>.</p>
+            <p data-success-body>Carlos will be in touch soon with a price.</p>
+            <p>If it’s urgent, call or text <a href="tel:{TEL}">{PHONE}</a>.</p>
             <button type="button" class="link-button" data-reset>Send another request</button>
           </div>
         </div>
@@ -477,7 +480,8 @@ def quote_section(page_label, checked=None, title="Get a free quote", copy=None)
 def area_map(highlight=None):
     lat0, lon0 = HOME
     k = math.cos(math.radians(lat0))
-    lats = [t[2] for t in TOWNS]; lons = [t[3] for t in TOWNS]
+    pts = [t for t in TOWNS if t[0] not in MAP_SKIP] + [IPSWICH]
+    lats = [t[2] for t in pts]; lons = [t[3] for t in pts]
     W, H, pad = 720, 640, 70
     span_x = (max(lons) - min(lons)) * k; span_y = max(lats) - min(lats)
     scale = min((W - 2 * pad - 120) / span_x, (H - 2 * pad) / span_y)
@@ -486,25 +490,28 @@ def area_map(highlight=None):
     cx, cy = (round(v) for v in xy(lat0, lon0))
     mile_px = scale / 69.0
     parts = []
-    for miles in (2, 5, 8):
+    for miles in (3, 6, 10):
         r = miles * mile_px
-        parts.append(f'<circle class="a-ring" cx="{cx}" cy="{cy}" r="{r:.0f}"/><text class="a-ring-label" x="{cx}" y="{cy + r + 16:.0f}" text-anchor="middle">{miles} miles</text>')
-    labels = {"felixstowe": "start", "walton": "start", "trimley-st-mary": "end", "trimley-st-martin": "start", "ipswich": "middle",
-              "woodbridge": "start", "kesgrave": "middle", "rushmere-st-andrew": "end", "nacton": "end", "bucklesham": "start", "grundisburgh": "middle"}
-    for slug, name, lat, lon, *_ in TOWNS:
-        if slug == "martlesham-heath": continue
+        parts.append(f'<circle class="a-ring" cx="{cx}" cy="{cy}" r="{r:.0f}"/><text class="a-ring-label" x="{cx}" y="{cy - r - 8:.0f}" text-anchor="middle">{miles} miles</text>')
+    labels = {"walton": "end", "trimley-st-mary": "end", "trimley-st-martin": "end", "ipswich": "middle",
+              "woodbridge": "end", "melton": "start", "kesgrave": "middle", "martlesham-heath": "start"}
+    for slug, name, lat, lon, *_ in pts:
+        if slug == "felixstowe": continue
         x, y = xy(lat, lon)
         a = labels.get(slug, "middle")
         tx = x + (14 if a == "start" else -14 if a == "end" else 0)
         ty = y + (26 if a == "middle" else 5)
         if slug == "kesgrave": ty = y - 14
-        big = " a-town-big" if slug in ("felixstowe", "ipswich", "woodbridge") or slug == highlight else ""
+        if slug == "ipswich":
+            parts.append(f'<a href="gutter-cleaning-ipswich.html"><g class="a-town a-town-alt"><circle cx="{x:.0f}" cy="{y:.0f}" r="6"/><text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{a}">Ipswich</text><text class="a-ring-label" x="{tx:.0f}" y="{ty + 20:.0f}" text-anchor="{a}">gutters &amp; render</text></g></a>')
+            continue
+        big = " a-town-big" if slug == "woodbridge" or slug == highlight else ""
         parts.append(f'<a href="window-cleaning-{slug}.html"><g class="a-town{big}"><circle cx="{x:.0f}" cy="{y:.0f}" r="6"/><text x="{tx:.0f}" y="{ty:.0f}" text-anchor="{a}">{name}</text></g></a>')
-    parts.append(f'<g class="a-town a-home"><circle class="a-home-ring" cx="{cx}" cy="{cy}" r="18"/><circle cx="{cx}" cy="{cy}" r="9"/><text x="{cx + 26}" y="{cy + 7}" text-anchor="start">Martlesham Heath</text></g>')
+    parts.append(f'<a href="window-cleaning-felixstowe.html"><g class="a-town a-home"><circle class="a-home-ring" cx="{cx}" cy="{cy}" r="18"/><circle cx="{cx}" cy="{cy}" r="9"/><text x="{cx + 26}" y="{cy + 7}" text-anchor="start">Felixstowe</text></g></a>')
     return f'''        <figure class="area-map">
 <svg class="area-map-svg" viewBox="0 0 720 640" role="img" aria-labelledby="map-title map-desc">
 <title id="map-title">Map of the area we cover</title>
-<desc id="map-desc">Martlesham Heath in the middle, with Ipswich to the west, Woodbridge and Grundisburgh to the north, and Felixstowe, Walton and the Trimleys to the south east, shown at their real positions with rings at two, five and eight miles.</desc>
+<desc id="map-desc">Felixstowe, where Carlos is based, with Walton and the Trimleys beside it, Martlesham Heath and Kesgrave to the north west, and Woodbridge and Melton to the north, shown at their real positions with rings at three, six and ten miles. Ipswich is marked for gutters and render only.</desc>
 <defs><radialGradient id="area-glow" cx="{cx}" cy="{cy}" r="360" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#12A6DC" stop-opacity=".16"/><stop offset="1" stop-color="#12A6DC" stop-opacity="0"/></radialGradient></defs>
 <circle cx="{cx}" cy="{cy}" r="360" fill="url(#area-glow)"/>
 {chr(10).join(parts)}
@@ -512,8 +519,9 @@ def area_map(highlight=None):
         </figure>'''
 
 def areas_section(intro=None, title="Where we work", current=None):
-    intro = intro or "Based at Martlesham Heath and covering Felixstowe, Ipswich, Woodbridge and the villages in between, and Colchester and north Essex too. Nearby but not on the list? Ask anyway and we’ll let you know."
+    intro = intro or "Carlos is based in Felixstowe and runs regular window cleaning rounds there, in Woodbridge, Martlesham, Kesgrave and Colchester. Gutters and fascias are covered in Ipswich as well, and render cleaning reaches up to an hour away, along the A14, up the A12 and into Essex. Not on the list? Ask anyway and we’ll let you know."
     lis = "".join(f'\n            <li><a href="window-cleaning-{t[0]}.html">{t[1]}</a></li>' for t in TOWNS if t[0] != current)
+    if current != "ipswich": lis += '\n            <li><a href="gutter-cleaning-ipswich.html">Ipswich <span class="town-note">gutters &amp; render</span></a></li>' 
     return f'''    <section class="section areas" id="areas" aria-labelledby="areas-title">
       <div class="wrap areas-grid">
         <div class="areas-copy">
@@ -531,7 +539,27 @@ def areas_section(intro=None, title="Where we work", current=None):
 def write(name, content):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f: f.write(content)
 
-def page_hero(crumb, h1, lede, extra="", photo_alt=None, photo=None):
+def hero_photo(name, alt, cls=""):
+    """A service photo in the hero, in place of the arched window."""
+    return f'''<figure class="hero-photo{(" " + cls) if cls else ""}">
+          {picture(name, [], 0, 0, alt, "(max-width: 900px) 90vw, 520px", lazy=False)}
+        </figure>'''
+
+def window_figure():
+    """The interactive arched window with the digital squeegee (window cleaning page)."""
+    return f'''<figure class="hero-window" data-window>
+          {arch_window(interactive=True)}
+
+          <figcaption class="window-caption" data-window-caption aria-live="polite">
+            <span data-caption-text>Run your cursor over the glass to clean it.</span>
+            <button type="button" class="link-button" data-finish hidden>let Carlos do it</button>
+            <span class="window-reset">
+              <button type="button" class="btn btn-line btn-sm" data-dirty hidden>Make it dirty again</button>
+            </span>
+          </figcaption>
+        </figure>'''
+
+def page_hero(crumb, h1, lede, extra="", figure=None):
     return f'''    <section class="hero page-hero" id="top" aria-labelledby="page-title">
       <div class="wrap hero-grid">
         <div class="cover">
@@ -541,9 +569,7 @@ def page_hero(crumb, h1, lede, extra="", photo_alt=None, photo=None):
           {extra}{cover_actions()}
           {cover_note()}
         </div>
-        <figure class="hero-window">
-          {arch_window()}
-        </figure>
+        {figure or ('<figure class="hero-window">' + arch_window() + '</figure>')}
       </div>
     </section>
 '''

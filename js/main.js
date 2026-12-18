@@ -407,7 +407,7 @@
       setCaption(canHover
         ? "Run your cursor over the glass to clean it, or"
         : "Swipe across the glass to clean it, or", "finish");
-      finishBtn.textContent = "let Yeray do it";
+      finishBtn.textContent = "let Carlos do it";
     }
 
     function toClean() {
@@ -417,11 +417,11 @@
       squeegee.style.opacity = "0";
       canvas.style.transition = reduceMotion ? "none" : "opacity .6s ease";
       canvas.style.opacity = "0";
-      setCaption("That's how Yeray leaves your glass every time.", "dirty");
+      setCaption("That's how Carlos leaves your glass every time.", "dirty");
       rinse(runGleam);
     }
 
-    // Let Yeray do it: squeegee the whole window, top to bottom
+    // Let Carlos do it: squeegee the whole window, top to bottom
     function finish() {
       if (state !== "dirty") return;
       if (reduceMotion) { toClean(); return; }
@@ -539,8 +539,26 @@
   var PREVIEW = /^localhost$|^127\./.test(location.hostname);
   var loadedAt = Date.now();
 
-  // Postcode districts around Felixstowe, Ipswich, Woodbridge and Colchester; anything else gets a gentle note, not a block
-  var COVERED = ["IP1", "IP2", "IP3", "IP4", "IP5", "IP6", "IP8", "IP9", "IP10", "IP11", "IP12", "IP13", "CO1", "CO2", "CO3", "CO4", "CO5", "CO6", "CO7", "CO11"];
+  // Where each service is covered. Anything outside gets a gentle note, never a block:
+  // Carlos would rather hear about it and explain, or pass it on.
+  // Windows (and conservatories, solar, commercial): existing rounds only, Felixstowe IP11, Woodbridge IP12,
+  // Kesgrave and Martlesham Heath IP5, and Colchester. Gutters and fascias: the same plus Ipswich.
+  // Render: up to an hour away, along the A14, up the A12 and down the A12 into Essex.
+  var WINDOW_AREA = ["IP5", "IP11", "IP12", "CO1", "CO2", "CO3", "CO4"];
+  var GUTTER_AREA = WINDOW_AREA.concat(["IP1", "IP2", "IP3", "IP4"]);
+  function coverage(district) {
+    var d = (district || "").toUpperCase();
+    return {
+      windows: WINDOW_AREA.indexOf(d) !== -1,
+      gutters: GUTTER_AREA.indexOf(d) !== -1,
+      render: /^(IP|CO)\d/.test(d) || /^CM([0-9]|77)$/.test(d)
+    };
+  }
+  function serviceArea(value) {
+    if (/gutter/i.test(value)) return "gutters";
+    if (/render/i.test(value)) return "render";
+    return "windows";
+  }
   var POSTCODE_RE = /^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/i;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -589,9 +607,10 @@
 
     if (!chosenServices().length) bad("services", "Tick at least one thing you'd like cleaned.", form.querySelector('input[name="services"]'));
     if (!field("name").value.trim()) bad("name", "Enter your name.");
-    if (!email) bad("email", "Enter your email so Yeray can reply.");
+    if (!email) bad("email", "Enter your email so Carlos can reply.");
     else if (!EMAIL_RE.test(email)) bad("email", "Check the email address. It doesn't look quite right.");
-    if (phone && phone.replace(/\D/g, "").length < 10) bad("phone", "Check the number. It looks a few digits short.");
+    if (!phone) bad("phone", "Enter your mobile number so Carlos can text you.");
+    else if (phone.replace(/\D/g, "").length < 10) bad("phone", "Check the number. It looks a few digits short.");
     if (!field("property").value) bad("property", "Choose the type of property.");
     if (!field("houseNumber").value.trim()) bad("houseNumber", "Enter the building or house number or name.");
     if (!field("street").value.trim()) bad("street", "Enter the street name.");
@@ -628,20 +647,24 @@
     var postcodeInput = field("postcode");
     var postcodeHint = document.getElementById("f-postcode-hint");
     postcodeInput.addEventListener("input", function () { clearError("postcode"); });
-    postcodeInput.addEventListener("blur", function () {
+    function areaHint() {
       var v = postcodeInput.value.trim();
-      if (!v) { postcodeHint.hidden = true; return; }
-      if (POSTCODE_RE.test(v)) {
-        postcodeInput.value = formatPostcode(v);
-        var district = postcodeInput.value.split(" ")[0];
-        if (COVERED.indexOf(district) === -1) {
-          postcodeHint.textContent = "That's outside our usual area, but send it anyway and we'll let you know.";
-          postcodeHint.hidden = false;
-        } else {
-          postcodeHint.hidden = true;
-        }
+      if (!v || !POSTCODE_RE.test(v)) { postcodeHint.hidden = true; return; }
+      postcodeInput.value = formatPostcode(v);
+      var district = postcodeInput.value.split(" ")[0];
+      var cov = coverage(district);
+      var chosen = chosenServices();
+      if (!chosen.length) chosen = ["Window cleaning"];
+      var missing = chosen.filter(function (c) { return !cov[serviceArea(c)]; });
+      if (missing.length) {
+        postcodeHint.textContent = district + " is outside our usual area for " + missing.join(", ").toLowerCase() + ", but send it anyway and Carlos will let you know.";
+        postcodeHint.hidden = false;
+      } else {
+        postcodeHint.hidden = true;
       }
-    });
+    }
+    postcodeInput.addEventListener("blur", areaHint);
+    form.addEventListener("change", function (e) { if (e.target.name === "services") areaHint(); });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -733,9 +756,14 @@
         checkInput.focus();
         return;
       }
-      if (COVERED.indexOf(district) !== -1) {
+      var cov = coverage(district);
+      if (cov.windows) {
         checkResult.innerHTML = '<span class="yes">Yes, ' + district + ' is in our area.</span> ' + QUOTE_LINK;
         presentForm(district);
+      } else if (cov.gutters) {
+        checkResult.innerHTML = '<span class="near">' + district + ' is covered for gutters, fascias and render cleaning,</span> but not window cleaning at the moment. ' + QUOTE_LINK;
+      } else if (cov.render) {
+        checkResult.innerHTML = '<span class="near">' + district + ' is covered for render cleaning.</span> For anything else, ask and we’ll let you know. ' + QUOTE_LINK;
       } else {
         checkResult.innerHTML = '<span class="near">' + district + ' is outside our usual area.</span> Ask anyway and we’ll let you know. ' + QUOTE_LINK;
       }
@@ -749,7 +777,7 @@
       if (pc && POSTCODE_RE.test(pc)) { field("postcode").value = formatPostcode(pc); clearError("postcode"); }
       var note = form.querySelector("[data-area-ok]");
       if (note) {
-        note.textContent = "Good news: " + district + " is in our area. Fill in the details below and Yeray will get back to you with a price.";
+        note.textContent = "Good news: " + district + " is in our area. Fill in the details below and Carlos will get back to you with a price.";
         note.hidden = false;
       }
       var card = document.querySelector(".quote-card");
@@ -800,7 +828,7 @@
     document.querySelector("[data-success-title]").textContent =
       first ? "Thanks, " + first + ". Your request is in." : "Thanks. Your request is in.";
     document.querySelector("[data-success-body]").textContent =
-      phone ? "Yeray will get back to you on " + phone + " with a price." : "Yeray will be in touch soon with a price.";
+      phone ? "Carlos will text or call you on " + phone + " with a price." : "Carlos will be in touch soon with a price.";
     form.hidden = true;
     successPanel.hidden = false;
     successPanel.focus();
