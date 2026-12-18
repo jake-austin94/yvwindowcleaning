@@ -621,9 +621,9 @@ def pure(sec_id, title, lede, points, photo_name="van-side", alt="The Y & V Wind
 '''
 
 GALLERY = GALLERY_PHOTOS
-def gallery(title="Recent jobs", sub="A few photos from the round. More on Instagram."):
+def gallery(title="Recent jobs", sub="A few photos from the round. More on Instagram.", photos=None):
     items = "".join(f'''
-          <li><figure>{picture(n, [], 0, 0, alt, "(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 380px")}<figcaption>{esc(alt)}</figcaption></figure></li>''' for n, alt in GALLERY)
+          <li><figure>{picture(n, [], 0, 0, alt, "(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 380px")}<figcaption>{esc(alt)}</figcaption></figure></li>''' for n, alt in (photos or GALLERY))
     return f'''    <section class="section gallery" id="recent-jobs" aria-labelledby="gallery-title">
       <div class="wrap">
         <div class="section-head">
