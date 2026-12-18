@@ -535,8 +535,8 @@
   var statusEl = document.querySelector("[data-form-status]");
   var submitBtn = document.querySelector("[data-submit]");
   var ENDPOINT = "https://foner.app.n8n.cloud/webhook/yv-contact-form-5c2e81b4";
-  // Preview copy: the form checks everything but sends nothing, on localhost and on the hidden /mockup/ pages.
-  var PREVIEW = /^localhost$|^127\./.test(location.hostname) || /\/mockup\//.test(location.pathname);
+  // Preview copy: the form checks everything but sends nothing when run on localhost.
+  var PREVIEW = /^localhost$|^127\./.test(location.hostname);
   var loadedAt = Date.now();
 
   // Where each service is covered. Anything outside gets a gentle note, never a block:
@@ -894,4 +894,15 @@
       });
     });
   }
+})();
+
+/* Seasonal wording: cards marked data-season show their winter text from November to January. */
+(function () {
+  var m = new Date().getMonth();
+  if (m !== 10 && m !== 11 && m !== 0) return;
+  document.querySelectorAll("[data-season]").forEach(function (el) {
+    var h = el.querySelector("[data-season-h]"), p = el.querySelector("[data-season-p]");
+    if (h && el.dataset.winterH) h.textContent = el.dataset.winterH;
+    if (p && el.dataset.winterP) p.textContent = el.dataset.winterP;
+  });
 })();

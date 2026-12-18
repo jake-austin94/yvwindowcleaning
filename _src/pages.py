@@ -20,7 +20,7 @@ FAQ_WINDOWS = [
  ("What if I’m not happy with the clean?", "Tell Carlos and he’ll come back and put it right."),
 ] + FAQ_GENERAL[:3]
 FAQ_GUTTERS = [
- ("How often should gutters be cleared?", "At least once a year for most homes, ideally after the autumn leaves are down. Homes near trees may need it twice."),
+ ("How often should gutters be cleared?", "At least once a year for most homes, ideally once the leaves have dropped. Homes near trees may need it twice."),
  ("Can you clear a blocked downpipe?", "Yes. Blocked downpipes and gutter outlets are cleared as part of the job."),
  ("Do you clean fascias and soffits too?", "Yes. Fascias, soffits and the outside of the gutters can be washed at the same visit, so the whole roofline looks clean."),
  ("Can I see the results?", "Yes. Ask for before and after photos and Carlos will send them over."),
@@ -72,103 +72,19 @@ def home():
              ("render", "render-cleaning.html", "Render cleaning", "job-render-before-after", "Render on a house gable before and after a soft wash")]
     collage = "".join(f'''
             <li class="collage-tile collage-{k}"><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 900px) 50vw, 300px", lazy=False)}<span class="collage-label">{label}<span aria-hidden="true"> →</span></span></a></li>''' for k, href, label, img, alt in tiles)
-    s = head("index.html", title, desc, "page-index", [business_schema(), faq_schema(faqs)])
-    s += header()
-    s += f'''
-  <main id="main">
-    <!-- ============ HERO ============ -->
-    <section class="hero hero-home" id="top" aria-labelledby="hero-title">
-      <div class="wrap hero-grid">
-        <div class="cover">
-          <p class="hero-brand"><img src="images/yv-logo-white.png" alt="" width="323" height="400"><span>Y &amp; V <span>Window Cleaning</span></span></p>
-          <h1 id="hero-title">Your home, cleaned from the roof line down.</h1>
-          <p class="lede">Windows, gutters, fascias, conservatories and render, cleaned for homes and businesses in {AREA_LINE}. Choose a service to see what’s included, or check we cover your postcode.</p>
-
-          <form class="check" data-check novalidate>
-            <label class="check-label" for="c-postcode">Is your home in our area?</label>
-            <div class="check-row">
-              <input id="c-postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. IP11 7AB" aria-describedby="c-result">
-              <button class="btn btn-ink" type="submit">Check</button>
-            </div>
-            <p class="check-result" id="c-result" data-check-result aria-live="polite"></p>
-          </form>
-
-          {cover_actions()}
-          {cover_note()}
-        </div>
-
-        <nav class="collage" aria-label="Our services">
-          <ul role="list">{collage}
-          </ul>
-        </nav>
-      </div>
-    </section>
-
-{proof()}
-    <section class="section services" id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <div class="section-head">
-          <h2 id="services-title">What we clean</h2>
-          <p>Most customers start with their windows and add the rest when it needs doing. Tick anything you’d like priced and it goes straight onto your quote.</p>
-        </div>
-        <div class="key-panel">
-          <ul class="key key-links" role="list">{keys}
-          </ul>
-        </div>
-      </div>
-    </section>
-{pure("render", "Green or black render? It can look new again.",
-      "Algae, black mould and lichen take hold on render all along the Suffolk and Essex coast. Carlos soft washes it off with low pressure and a biocide that kills the growth at the root, so the walls stay clean for years, not weeks.",
-      [("No high pressure", "Soft washing won’t blow out silicone render, crack paint or force water behind the walls."),
-       ("Kills it at the root", "The treatment keeps working after the visit, so the wall often looks better still a few weeks later."),
-       ("Every type of render", "K-Rend, silicone, monocouche, acrylic, painted render and pebble dash.")],
-      "job-render-before-after", "Render on a house gable before and after a soft wash, cleaned in two visits",
-      btn=("render-cleaning.html", "Render cleaning"), photo_cls="pure-photo-natural")}
-{reviews_section(f"Rated 5.0 by {REVIEW_COUNT} customers", "Homeowners, landlords and businesses in Felixstowe, Woodbridge and beyond. Every review is on Google.", next(r for r in REVIEWS if r[0] == "Joylie B."), [r for r in REVIEWS if r[0] != "Joylie B."][:9])}
-{gallery()}
-{steps()}
-{areas_section()}
-{faq_section(faqs)}
-{quote_section("Home page", checked="windows")}  </main>
-'''
-    s += footer()
-    write("index.html", s)
-
-def home_mockup():
-    keys = ""
-    for i, s in enumerate(SERVICES):
-        keys += f'''
-          <li class="key-row{" key-lead" if i == 0 else ""}">
-            {icon(s[0])}
-            <div class="key-text">
-              <h3>{s[3]}</h3>
-              <p>{s[4]}</p>
-              <a class="key-more" href="{s[1]}">Find out more<span aria-hidden="true"> →</span></a>
-            </div>
-            <button type="button" class="key-add" data-service="{s[5]}" aria-pressed="{"true" if i == 0 else "false"}"><span class="key-box" aria-hidden="true"></span><span class="key-add-label">{"On my quote" if i == 0 else "Add to my quote"}</span></button>
-          </li>'''
-    faqs = FAQ_GENERAL + [FAQ_RENDER[1]]
-    title = "Window, Gutter &amp; Render Cleaning Felixstowe &amp; Woodbridge | Y &amp; V Window Cleaning"
-    desc = f"Y & V Window Cleaning: windows, gutters, fascias, conservatories and render cleaned in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes."
-    tiles = [("windows", "window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole"),
-             ("gutters", "gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before clearing, and clean afterwards"),
-             ("fascias", "gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning the gutters and fascias of a brick house from the ground"),
-             ("conservatory", "conservatory-cleaning.html", "Conservatories", "job-back-garden", "Glass doors and windows at the back of a family home"),
-             ("render", "render-cleaning.html", "Render cleaning", "job-render-before-after", "Render on a house gable before and after a soft wash")]
-    collage = "".join(f'''
-            <li class="collage-tile collage-{k}"><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 900px) 50vw, 300px", lazy=False)}<span class="collage-label">{label}<span aria-hidden="true"> →</span></span></a></li>''' for k, href, label, img, alt in tiles)
     TILES = [("window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole", "Regular rounds or one-off cleans, frames and sills included"),
              ("gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before and after clearing", "Gutters emptied and downpipes unblocked"),
-             ("gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning gutters and fascias on a brick house", "Washed back to clean white"),
-             ("conservatory-cleaning.html", "Conservatories", "job-back-garden", "Glass doors and windows at the back of a family home", "Roofs, glass and frames, without walking on them"),
-             ("render-cleaning.html", "Render cleaning", "job-render-before-after", "Render before and after a soft wash", "Algae and black mould soft washed away")]
+             ("gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-reach", "Reaching awkward gutters above a porch roof", "Washed back to clean white"),
+             ("conservatory-cleaning.html", "Conservatories", "job-conservatory-ba", "A conservatory roof before and after cleaning", "Roofs, glass and frames, without walking on them"),
+             ("render-cleaning.html", "Render cleaning", "job-render-clean", "Render before and after a soft wash", "Algae and black mould soft washed away"),
+             ("commercial-window-cleaning.html", "Commercial", "job-woodyard", "Carlos cleaning the windows of a café and flats", "Holiday lets, gyms, shops and letting agents")]
     s = head("index.html", title, desc, "page-index", [business_schema(), faq_schema(faqs)])
     s += header()
     s += f'''
   <main id="main">
     <!-- ============ HERO: full-width photo ============ -->
     <section class="hero hero-photo-bg" id="top" aria-labelledby="hero-title">
-      {picture("job-pole-house", [], 0, 0, "", "100vw", "hero-bg", lazy=False)}
+      {picture("job-carlos-red-door", [], 0, 0, "", "100vw", "hero-bg", lazy=False)}
       <div class="wrap">
         <div class="cover">
           <p class="hero-brand"><img src="images/yv-logo-white.png" alt="" width="323" height="400"><span>Y &amp; V <span>Window Cleaning</span></span></p>
@@ -316,7 +232,8 @@ def services():
       "Gutter, fascia &amp; soffit cleaning in Felixstowe, Woodbridge &amp; Ipswich",
       "Blocked gutters overflow, cause damp and stain your walls. Carlos clears them out, unblocks the downpipes, then washes fascias, soffits and the outside of the gutters back to clean white.",
       ("What’s included", ["Gutters emptied of leaves, moss and silt", "Downpipes and outlets checked and unblocked", "Fascias and soffits washed", "Outside of the gutters cleaned back to white", "Before and after photos on request", "The mess cleared up afterwards"]),
-      ("Autumn is the time to book", "Once the leaves are down, a clear keeps rainwater flowing through the winter instead of spilling down your walls.", "Book a gutter clear"),
+      ("Book a clear once a year", "Most homes need their gutters cleared once a year, and twice if they sit under trees. Book any time and Carlos will fit you in on his next visit to your area.", "Book a gutter clear",
+       ("Winter is the time to book", "With the leaves down, a clear now keeps rainwater flowing through the wet months instead of spilling down your walls.")),
       pure("signs", "Signs your gutters need clearing", "Most homes need a clear once a year. These are the signs it’s overdue.",
            [("Overflowing in the rain", "Water spilling over the edge instead of running to the downpipe."),
             ("Plants and moss", "Grass, weeds or moss growing out of the gutter."),
@@ -621,29 +538,9 @@ def extras():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     for p in pages: sm += f"  <url><loc>{BASE}{p}</loc><lastmod>2026-12-18</lastmod></url>\n"
     write("sitemap.xml", sm + "</urlset>\n")
-    write("robots.txt", f"User-agent: *\nAllow: /\nDisallow: /mockup/\n\nSitemap: {BASE}sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
     write(".nojekyll", "")
 
 home(); services(); towns(); reviews(); faq_page(); contact(); notfound(); privacy(); extras()
-
-# ================================================================= /mockup/ preview
-# The proposed homepage (and cleaned-up render photo) under /mockup/, hidden from search
-# and unlinked, so Jake and Carlos can look at it on the real address before it goes live.
-import build as _b
-os.makedirs(os.path.join(OUT, "mockup"), exist_ok=True)
-_real_write = _b.write
-def _mock_write(name, content):
-    if name.endswith(".xml") or name.endswith(".txt") or name.startswith(".") or name == "404.html": return
-    c = content.replace('<script src="js/analytics.js', '<script data-off src="js/analytics.js')
-    c = re.sub(r'<script data-off src="js/analytics.js[^>]*></script>\n?', '', c)
-    c = c.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <meta name="robots" content="noindex, nofollow">', 1)
-    c = re.sub(r'(?<=[\s",(])(css|js|images|assets)/', r'../\1/', c)
-    c = c.replace('="favicon.ico"', '="../favicon.ico"')
-    _real_write(os.path.join("mockup", name), c)
-_b.write = _mock_write
-MOCK["on"] = True
-globals()["write"] = _mock_write
-home_mockup(); services(); towns(); reviews(); faq_page(); contact(); privacy()
-_b.write = _real_write
 
 print("built", len([f for f in os.listdir(OUT) if f.endswith(".html")]), "pages")
