@@ -189,7 +189,7 @@ def service_page(key, crumb, title, desc, h1, lede, inc, card, middle, faqs, rev
     s += included(*inc, *card)
     s += middle
     s += reviews_section(rev_title, f"Every one of Y &amp; V’s {REVIEW_COUNT} Google reviews averages out at five stars.", lead, rest)
-    s += gallery("Recent window cleaning jobs", "Homes, flats and businesses, all cleaned with a water-fed pole. More on Instagram.", WINDOW_GALLERY) if key == "windows" else gallery()
+    s += gallery("Recent window cleaning jobs", "Homes, flats and businesses, all cleaned with a water-fed pole. More on Instagram.", WINDOW_GALLERY) if key == "windows" else gallery("Recent gutter &amp; fascia jobs", "Gutters cleared, fascias and soffits washed back to white. More on Instagram.", GUTTER_GALLERY) if key == "gutters" else gallery()
     s += steps()
     s += faq_section(faqs)
     s += quote_section(html.unescape(crumb) + " page", checked=key)

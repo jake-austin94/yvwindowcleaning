@@ -129,7 +129,9 @@ PHOTOS = {"job-gutter-vac": [765, 1020, [320, 480, 640, 765]], "job-gutter-befor
     "job-windows-cottage": [1200, 1600, [320, 480, 640, 800, 1024, 1200]], "job-highrise-close": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
     "job-office-window": [1200, 1600, [320, 480, 640, 800, 1024, 1200]],
     "job-fascia-main": [550, 558, [320, 480, 550]], "job-fascia-ba": [1200, 1200, [320, 480, 640, 800, 1024, 1200]],
-    "job-fascia-ba2": [1200, 1200, [320, 480, 640, 800, 1024, 1200]]}
+    "job-fascia-ba2": [1200, 1200, [320, 480, 640, 800, 1024, 1200]],
+    "job-fascia-ba3": [1000, 500, [320, 480, 640, 800, 1000]], "job-fascia-ba4": [1200, 396, [320, 480, 640, 800, 1024, 1200]],
+    "job-fascia-ba5": [900, 600, [320, 480, 640, 800, 900]]}
 
 # Carlos's newer photos (Dec 2026) replace older ones, matched by alt text so each spot gets its own photo.
 PHOTO_SWAP = {
@@ -152,6 +154,15 @@ WINDOW_GALLERY = [
     ("job-highrise", "Cleaning the windows of a seven-storey block with a water-fed pole"),
     ("job-highrise-close", "Working up the side of a tall block of flats"),
     ("job-office-window", "Cleaning a glass office front with a water-fed pole"),
+]
+# Gutter, fascia and soffit page. A third item "wide" spans two columns and shows the whole photo.
+GUTTER_GALLERY = [
+    ("job-fascia-ba4", "Fascias and gutters before and after cleaning", "wide"),
+    ("job-fascia-ba2", "Fascias and gutters green with algae, then washed back to white"),
+    ("job-fascia-ba5", "Gutters and soffits on a brick house before and after cleaning", "wide"),
+    ("job-gutter-plants", "Plants pulled out of a blocked gutter"),
+    ("job-fascia-ba3", "Fascias and soffits above a window before and after cleaning", "wide"),
+    ("job-gutter-grass-ba", "A gutter full of grass and moss before and after clearing"),
 ]
 GALLERY_PHOTOS = [
     ("job-fascia-ba2", "Fascias and gutters green with algae, then washed back to white"),
