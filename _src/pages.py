@@ -67,14 +67,14 @@ def home():
     desc = f"Y & V Window Cleaning: windows, gutters, fascias, conservatories and render cleaned in Felixstowe, Woodbridge, Martlesham, Kesgrave and Colchester. 5.0 from {REVIEW_COUNT} Google reviews. Free quotes."
     tiles = [("windows", "window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole"),
              ("gutters", "gutter-cleaning.html", "Gutter cleaning", "job-gutter-before-after", "A gutter full of moss before clearing, and clean afterwards"),
-             ("fascias", "gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning the gutters and fascias of a brick house from the ground"),
+             ("fascias", "gutter-cleaning.html#fascias", "Fascias &amp; soffits", "job-gutter-vac", "Cleaning the gutters and fascias of a brick house from the ground"),
              ("conservatory", "conservatory-cleaning.html", "Conservatories", "job-back-garden", "Glass doors and windows at the back of a family home"),
              ("render", "render-cleaning.html", "Render cleaning", "job-render-before-after", "Render on a house gable before and after a soft wash")]
     collage = "".join(f'''
             <li class="collage-tile collage-{k}"><a href="{href}">{picture(img, [], 0, 0, alt, "(max-width: 900px) 50vw, 300px", lazy=False)}<span class="collage-label">{label}<span aria-hidden="true"> →</span></span></a></li>''' for k, href, label, img, alt in tiles)
     TILES = [("window-cleaning.html", "Window cleaning", "job-pole-house", "Carlos cleaning windows with a water-fed pole", "Regular rounds or one-off cleans, frames and sills included"),
              ("gutter-cleaning.html", "Gutter cleaning", "job-gutters-main", "A gutter full of leaves waiting to be cleared", "Gutters emptied and downpipes unblocked"),
-             ("gutter-cleaning.html#signs", "Fascias &amp; soffits", "job-gutter-reach", "Reaching awkward gutters above a porch roof", "Washed back to clean white"),
+             ("gutter-cleaning.html#fascias", "Fascias &amp; soffits", "job-fascia-main", "A fascia and downpipe before and after cleaning", "Washed back to clean white"),
              ("conservatory-cleaning.html", "Conservatories", "job-conservatory-main", "A clean white conservatory roof with sparkling glass", "Roofs, glass and frames, without walking on them"),
              ("render-cleaning.html", "Render cleaning", "job-render-clean", "Render before and after a soft wash", "Algae and black mould soft washed away"),
              ("commercial-window-cleaning.html", "Commercial", "job-woodyard", "Carlos cleaning the windows of a café and flats", "Holiday lets, gyms, shops and letting agents")]
@@ -238,7 +238,12 @@ def services():
            [("Overflowing in the rain", "Water spilling over the edge instead of running to the downpipe."),
             ("Plants and moss", "Grass, weeds or moss growing out of the gutter."),
             ("Damp walls", "Stains, damp patches or green streaks on the walls below.")],
-           "job-gutter-vac", "Clearing gutters from the ground with a gutter vac", photo_cls="pure-photo-tall"),
+           "job-gutter-vac", "Clearing gutters from the ground with a gutter vac", photo_cls="pure-photo-tall")
+      + pure("fascias", "Fascias &amp; soffits washed back to white", "Fascias, soffits and the outside of your gutters go green and grey over time, especially under trees and near the coast. Carlos washes them back to clean white from the ground.",
+           [("Algae and black streaks", "Green and black build-up washed off uPVC fascias, soffits and gutter fronts."),
+            ("Downpipes too", "Downpipes and gutter brackets cleaned at the same time, so everything matches."),
+            ("Same visit as your gutters", "Have your gutters cleared and the fascias washed in one visit.")],
+           "job-fascia-ba", "Grubby fascias and gutters before cleaning, and bright white afterwards"),
       FAQ_GUTTERS, "What customers say about their gutters", "gutters",
       figure=hero_photo("job-gutter-before-after", "A gutter full of leaves and moss before clearing, and the same gutter clean afterwards"),
       areas=[{"@type": "City", "name": t[1]} for t in TOWNS] + [{"@type": "City", "name": "Ipswich"}])
