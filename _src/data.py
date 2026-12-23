@@ -1,5 +1,5 @@
 # Content data for the Y & V Window Cleaning site generator
-BASE = "https://jake-austin94.github.io/yvwindowcleaning/"
+BASE = "https://yvwindowcleaning.co.uk/"
 NAME = "Y & V Window Cleaning"
 PHONE = "07770 148 543"
 TEL = "+447770148543"
