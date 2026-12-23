@@ -476,9 +476,8 @@ def notfound():
     s += "\n  <main id=\"main\">\n" + simple_hero(None, "We couldn’t find that page", f"It may have moved. Head back to the home page, ask for a quote, or call or text Carlos on {PHONE}.",
         '<a class="btn btn-ink btn-lg" href="index.html">Go to the home page</a>\n          <a class="btn btn-line btn-lg" href="contact.html">Get a free quote</a>')
     s += quote_section("404 page") + "  </main>\n" + footer()
-    s = s.replace('href="index.html"', 'href="/yvwindowcleaning/index.html"')  # 404 can be served from any path
-    for d in ('css/', 'js/', 'images/', 'assets/', 'favicon.ico', 'contact.html', 'privacy.html', 'reviews.html', 'faq.html'):
-        s = s.replace(f'="{d}', f'="/yvwindowcleaning/{d}')
+    # 404 can be served from any path, so its local links start from the site root
+    s = re.sub(r'(href|src)="(?=(?:css|js|images|assets)/|favicon\.ico|[\w-]+\.html)', r'\1="/', s)
     write("404.html", s)
 
 def privacy():
@@ -541,7 +540,7 @@ def extras():
     pages = ["", "window-cleaning.html", "commercial-window-cleaning.html", "gutter-cleaning.html", "conservatory-cleaning.html", "render-cleaning.html",
              "solar-panels.html", "reviews.html", "faq.html", "contact.html", "privacy.html", "gutter-cleaning-ipswich.html"] + [f"window-cleaning-{t[0]}.html" for t in TOWNS]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    for p in pages: sm += f"  <url><loc>{BASE}{p}</loc><lastmod>2026-12-18</lastmod></url>\n"
+    for p in pages: sm += f"  <url><loc>{BASE}{p}</loc><lastmod>2026-12-23</lastmod></url>\n"
     write("sitemap.xml", sm + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
     write(".nojekyll", "")
