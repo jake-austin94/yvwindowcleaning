@@ -994,6 +994,8 @@ h3 { font-weight: 700; font-size: 1.22rem; line-height: 1.3; letter-spacing: -0.
 .brand-sub { color: var(--blue); font-weight: 700; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; }
 .footer-brand .brand-name { color: #fff; font-size: 1.6rem; }
 .footer-brand .brand-sub { color: var(--sky); }
+.footer-brand { min-width: 0; }
+.footer-badge { margin-top: 1.5rem; }
 @media (max-width: 1440px) { .site-nav ul { gap: 1rem; } .site-nav a { font-size: .94rem; } }
 
 /* Home hero: business name, then a collage of the services */
@@ -1070,12 +1072,13 @@ h3 { font-weight: 700; font-size: 1.22rem; line-height: 1.3; letter-spacing: -0.
 .hero-trust .stars svg { width: 16px; height: 16px; }
 
 .badge-strip { background: #fff; border-bottom: 1px solid var(--line); }
-.badge-strip ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; padding-block: 1.3rem; }
+.badge-strip ul { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr) minmax(0, 260px); align-items: center; gap: 1rem; padding-block: 1.3rem; }
 .badge-strip li { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; text-align: center; font-weight: 700; font-size: .9rem; color: var(--navy-800); }
 .badge-big { font-weight: 800; font-size: 1.9rem; line-height: 1; color: var(--blue); }
 .badge-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sky-pale); color: var(--blue); font-size: 1.2rem; }
 .badge-img { width: 48px; height: auto; }
-@media (max-width: 760px) { .badge-strip ul { grid-template-columns: repeat(2, 1fr); } .badge-strip li:last-child { grid-column: 1 / -1; } }
+@media (max-width: 1000px) { .badge-strip ul { grid-template-columns: repeat(5, 1fr); } .badge-strip .badge-top-rated { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .badge-strip ul { grid-template-columns: repeat(2, 1fr); } .badge-strip li:nth-child(5) { grid-column: 1 / -1; } }
 
 .blue-band { color: #fff; background: linear-gradient(100deg, #1F5FA8 0%, #2B8BD6 55%, #3FA8E3 100%); padding-block: clamp(2.5rem, 5vw, 3.75rem); }
 .band-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }

@@ -205,6 +205,9 @@ def header(current=None):
   </header>
 '''
 
+# Badge code supplied by TopRatedWindowCleaners.co.uk, kept exactly as given.
+TOP_RATED_BADGE = '''<div style="display:inline-block;text-align:center"><a href="https://topratedwindowcleaners.co.uk/england/suffolk/martlesham-heath/yandv-window-cleaning-martlesham-heath/" target="_blank" rel="noopener"><img src="https://topratedwindowcleaners.co.uk/badge/yandv-window-cleaning-martlesham-heath/standard.svg" alt="Y&amp;V Window Cleaning on TopRatedWindowCleaners.co.uk" width="340" height="90" style="display:block;max-width:100%;height:auto;margin:0 auto;border:0"></a><a href="https://topratedwindowcleaners.co.uk/" target="_blank" rel="nofollow noopener" style="display:block;font:11px/1.8 Arial,Helvetica,sans-serif;color:inherit;text-decoration:none">TopRatedWindowCleaners.co.uk</a></div>'''
+
 def footer():
     svc = "".join(f'<li><a href="{s[1]}">{s[3]}</a></li>' for s in SERVICES)
     towns = "".join(f'<li><a href="window-cleaning-{t[0]}.html">{t[1]}</a></li>' for t in TOWNS) + '<li><a href="gutter-cleaning-ipswich.html">Ipswich (gutters &amp; render)</a></li>' 
@@ -214,6 +217,7 @@ def footer():
       <div class="footer-brand">
         {brand(white=True)}
         <p>Window, gutter, fascia, conservatory, render and solar panel cleaning from Felixstowe, across Woodbridge, Martlesham, Kesgrave and Colchester. Gutters in Ipswich too, and render cleaning across Suffolk and north Essex.</p>
+        <div class="footer-badge">{TOP_RATED_BADGE}</div>
       </div>
       <div>
         <h2 class="footer-heading">Services</h2>
