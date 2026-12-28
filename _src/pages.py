@@ -108,6 +108,7 @@ def home():
         <li><span class="badge-big">10+</span><span>years in the trade</span></li>
         <li><span class="badge-icon" aria-hidden="true">✉</span><span>A text the night before</span></li>
         <li><span class="badge-icon" aria-hidden="true">£</span><span>Pay by bank transfer</span></li>
+        <li class="badge-top-rated">{TOP_RATED_BADGE}</li>
       </ul>
     </section>
 
