@@ -518,7 +518,8 @@ def privacy():
       <li>GitHub Pages serves the website itself.</li>
       <li>n8n passes your enquiry from the form to us and keeps a copy so none are lost.</li>
       <li>Google delivers the email we receive.</li>
-      <li>Supabase stores the visit counts, on servers in Ireland.</li>
+      <li>foner provides the private app where we see visit counts and quote requests, and looks after the website for us.</li>
+      <li>Supabase stores the visit counts and quote requests for that app, on servers in Ireland.</li>
       <li>WhatsApp, if you choose to message us there.</li>
     </ul>
     <p>We do not sell your details, and we do not pass them to anyone else for their own marketing.</p>

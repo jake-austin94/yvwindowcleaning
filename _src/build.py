@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import *
 
 OUT = sys.argv[1]
-TODAY = "14 December 2026"
+TODAY = "29 December 2026"
 
 def esc(s): return html.escape(s, quote=True)
 
