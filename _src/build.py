@@ -600,7 +600,7 @@ def included(title, ticks, card_h, card_p, card_btn, winter=None):
     </section>
 '''
 
-def pure(sec_id, title, lede, points, photo_name="van-side", alt="The Y & V Window Cleaning van", sub=None, sub_ticks=None, btn=None, photo_cls=""):
+def pure(sec_id, title, lede, points, photo_name="job-van", alt="The Y & V Window Cleaning van", sub=None, sub_ticks=None, btn=None, photo_cls=""):
     pts = "".join(f'''
             <div>
               <dt><span class="callout callout-tick" aria-hidden="true"></span>{a}</dt>
